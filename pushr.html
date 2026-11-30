@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>푸시업 카운터</title>
+<style>
+:root{--u:min(calc(100vw/430),calc(100svh/932));color-scheme:dark;
+ --bg:#000;--txt:#fff;--mut:#ffffff80;--c1:#262628;--c2:#1c1c1e;--edge:#ffffff14;--hl:#ffffff26;--chip:#ffffff12;--sheet:#000000e6;
+ --ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;
+ --wide:"Unbounded","Arial Black",var(--ui)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--txt);font-family:var(--ui);overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{width:min(100vw,calc(var(--u)*540));height:100svh;margin:auto;position:relative;overflow:hidden;font-size:calc(var(--u)*16)}
+.bg{position:fixed;inset:0;z-index:0;background:#000}
+.num{font-family:var(--wide);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.glass{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--edge);
+ box-shadow:inset 0 1px 0 var(--hl),0 .5em 1.5em #0009;border-radius:1.9em;position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#ffffff10 0,#ffffff00 45%)}
+.mut{color:var(--mut)}
+
+.home{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:.7em;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 1em) 1em calc(env(safe-area-inset-bottom) + 7em)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:.4em .3em .6em}
+.logo{font-family:var(--wide);font-weight:800;font-size:1.7em;letter-spacing:-.05em}
+.top .r{display:flex;align-items:center;gap:.7em}
+.pill{display:flex;align-items:center;gap:.45em;font-size:.82em;font-weight:600;padding:.75em 1.2em;border-radius:1.4em;color:#ffffffb3}
+.gear{width:2.6em;height:2.6em;display:grid;place-items:center;color:#fff}
+.gear .ic{width:1.9em;height:1.9em}
+.ic{width:1.35em;height:1.35em}
+.hero{flex:1.35;min-height:8em;display:flex;flex-direction:column;border-radius:2em}
+.hero .big{flex:1;display:flex;align-items:center;gap:.75em;padding:0 1.3em}
+.hero .big .num{font-size:3.6em;line-height:1}
+.hero .big b{font-weight:600;line-height:1.3;font-size:1.05em}.hero .big b span{display:block;font-weight:600}
+.stats{display:flex;justify-content:space-around;padding:1em .5em 1.1em;background:#ffffff0d}
+.stats div{text-align:center}.stats .num{font-size:1.3em;color:#ffffff66}.stats small{display:block;font-size:.72em;color:#ffffff5c;margin-top:.45em}
+.week{padding:1.1em 1.1em 1.2em}
+.week .h{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:.9em;padding:0 .1em}
+.fire{display:flex;align-items:center;gap:.5em;font-weight:800}
+#streak{font-family:var(--wide);font-weight:800}
+.days{display:flex;justify-content:space-between}
+.d{width:2.75em;display:flex;flex-direction:column;align-items:center;gap:.55em;padding:.3em 0 .75em;border-radius:2em;font-size:.82em;color:var(--mut);font-weight:500}
+.d i{width:2.3em;height:2.3em;border-radius:50%;background:#ffffff0f;display:grid;place-items:center}
+.d svg{stroke:#fff;display:none}
+.d.on{background:#fff;color:#000;font-weight:700}
+.d.on i{background:#1c1c1e}
+.d.on svg{display:block}
+.d.today:not(.on) i{box-shadow:0 0 0 1.5px #ffffff59}
+.tot{padding:1.2em 1.3em 1.3em;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(180deg,#151516,#0e0e0f)}
+.tot>div:first-child{display:flex;flex-direction:column;gap:1em;font-weight:600}
+.tot .num{font-size:2.1em;line-height:1}
+.globe{width:3.3em;height:3.3em;border-radius:50%;background:#ffffff0a;border:1px solid #ffffff22;display:grid;place-items:center}
+.globe .ic{width:1.8em;height:1.8em}
+.row{flex:1.15;min-height:9em;display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.goal,.set{display:flex;flex-direction:column;justify-content:flex-end;padding:1em;text-align:left;border-radius:2em}
+.goal{align-items:center;justify-content:center}
+.goal svg{width:100%;aspect-ratio:1;position:relative}
+.goal .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:.3em}
+.goal .c .num{font-size:2.3em}.goal small,.set small{font-size:.74em;color:var(--mut)}
+.goal .c small{margin-top:.6em;letter-spacing:.02em}
+.goal .lb{position:absolute;bottom:.9em;left:0;right:0;text-align:center}
+.set{position:relative}
+.set b{font-weight:700;font-size:1.05em;margin-bottom:.2em}
+.set .lk{position:absolute;left:1.2em;top:1.2em;width:2.3em;height:2.3em;color:#ffffff33}
+#knob{transform-origin:50px 50px;transition:transform 1s cubic-bezier(.32,.72,0,1)}
+.bar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 1em);display:flex;justify-content:center;align-items:center;gap:2.4em;z-index:3;padding-right:2.5em}
+.start{padding:1.3em 2.8em;border-radius:2em;font-weight:600;font-size:1.05em;color:#fff;background:linear-gradient(180deg,#323235,#1f1f21);border:1px solid #ffffff1f;
+ box-shadow:inset 0 1px 0 #ffffff33,0 .6em 1.6em #000c}
+.hbtn{width:3.4em;height:3.4em;display:grid;place-items:center;color:#ffffffd9}
+
+.sheet{position:absolute;inset:0;background:var(--sheet);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
+ transform:translateY(100%);visibility:hidden;will-change:transform;transition:transform .55s cubic-bezier(.32,.72,0,1),visibility 0s .55s;padding:calc(env(safe-area-inset-top) + .6em) 1em calc(env(safe-area-inset-bottom) + 2em);overflow-y:auto;z-index:5}
+.sheet.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.32,.72,0,1),visibility 0s}
+.grab{display:block;margin:0 auto;padding:.3em 2em;color:var(--mut)}
+.sheet h1{font-size:1.8em;font-weight:700;letter-spacing:-.03em;margin:.5em .2em .7em}
+.g{display:flex;justify-content:space-between;align-items:center;font-size:.75em;color:var(--mut);margin:1.4em .3em .6em}
+.g span:last-child{background:var(--chip);padding:.5em .9em;border-radius:1em}
+.it{display:flex;align-items:center;justify-content:space-between;padding:.9em 1.1em;margin-bottom:.55em;border-radius:1.5em}
+.it .num{font-size:1.3em}.it .l{display:flex;align-items:center;gap:.8em}.it b{font-weight:600;display:block;font-size:.95em}.it small{color:var(--mut);font-size:.72em}
+.chip{background:#fff;color:#000;border-radius:2em;padding:.45em .95em;font-weight:700;font-size:.82em}
+.empty-msg{text-align:center;color:var(--mut);margin:2.5em 0;font-size:.95em;line-height:1.6}
+
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-bottom:1em}
+.acts button{padding:1em;font-weight:600;text-align:center;border-radius:1.5em}
+.acts .pri{background:#fff;color:#000}
+.gc{display:flex;align-items:center;justify-content:space-between;padding:1em 1.2em;margin-bottom:.6em;width:100%;text-align:left;border-radius:1.6em}
+.gc b{font-weight:650;display:block}.gc small{color:var(--mut);font-size:.75em;letter-spacing:.04em}
+.back{display:flex;align-items:center;gap:.4em;color:var(--mut);font-size:.9em;padding:.4em .2em}
+.code{display:inline-flex;align-items:center;gap:.5em;padding:.55em 1em;border-radius:2em;font-weight:700;letter-spacing:.08em;margin:0 .2em .9em}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);padding:.25em;border-radius:2em;margin-bottom:.9em}
+.seg button{padding:.6em 0;border-radius:2em;font-size:.82em;font-weight:600;color:var(--mut);position:relative;z-index:1}
+.seg button.on{background:#fff;color:#000}
+.rk{padding:.85em 1em;margin-bottom:.55em;border-radius:1.5em;width:100%;text-align:left;display:block}
+.rk.me{border-color:#ffffff66;box-shadow:inset 0 1px 0 var(--hl),0 0 0 1px #ffffff40,0 .5em 1.5em #0009}
+.rk .t{display:flex;align-items:center;gap:.8em}
+.rk .p{width:1.7em;text-align:center;font-weight:800;font-size:1.1em}
+.rk .n{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .num{font-size:1.1em}
+.rk .b{height:.4em;border-radius:1em;background:var(--chip);margin:.7em 0 0 2.5em;overflow:hidden}
+.rk .b i{display:block;height:100%;border-radius:1em;background:#fff}
+.rk .rc{margin:.8em 0 0 2.5em;font-size:.78em;color:var(--mut);display:flex;flex-direction:column;gap:.35em}
+.rk .rc div{display:flex;justify-content:space-between}
+.leave{display:block;margin:1.5em auto 0;color:#ff5a5f;font-size:.85em;font-weight:600;padding:.6em 1em}
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6.5em);transform:translate(-50%,2em);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.32,.72,0,1);padding:.8em 1.3em;border-radius:2em;font-size:.88em;font-weight:600;z-index:20;white-space:nowrap;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.wo{position:absolute;inset:0;background:#000;z-index:9;display:none;color:#fff}
+.wo.on{display:block}
+.wo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.5}
+.wo .st{position:absolute;left:1em;right:1em;top:calc(env(safe-area-inset-top) + 1.2em);text-align:center;font-size:.9em;padding:.7em 1em;border-radius:1.4em;width:fit-content;margin:auto;max-width:92%}
+.wo .st:empty{display:none}
+.wo .cnt{position:absolute;left:0;right:0;top:30%;text-align:center}
+.wo .cnt .num{font-size:7em;line-height:1;display:block;text-shadow:0 .1em .5em #0008}
+.wo .tm{position:absolute;left:0;right:0;top:calc(30% + 9em);text-align:center;color:#ffffffcc;font-size:1.1em;font-weight:600}
+.wo .end{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 1.5em);padding:1.1em 2.8em;border-radius:2em;font-weight:600;color:#fff}
+.wo .bump{animation:b .25s}@keyframes b{40%{transform:scale(1.12)}}
+.home>*{animation:rise .8s cubic-bezier(.32,.72,0,1) both}
+.home>:nth-child(2){animation-delay:.06s}.home>:nth-child(3){animation-delay:.12s}.home>:nth-child(4){animation-delay:.18s}.home>:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.pill,.gear,.hbtn,.set,.start,.acts button,.gc,.rk,.seg button,.back,.chip{transition:transform .35s cubic-bezier(.32,.72,0,1),background .3s,color .3s}
+.pill:active,.gear:active,.hbtn:active,.set:active,.start:active,.acts button:active,.gc:active,.rk:active{transform:scale(.95)}
+#arc{transition:stroke-dasharray 1s cubic-bezier(.32,.72,0,1)}
+.rk .b i{transition:width .9s cubic-bezier(.32,.72,0,1)}
+.rk .rc{animation:fi .4s cubic-bezier(.32,.72,0,1)}
+#gbody.fade{animation:fi .45s cubic-bezier(.32,.72,0,1)}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.wo.on{animation:fi .4s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <div class="bg"></div>
+  <main class="home" id="home">
+    <div class="top"><span class="logo">pushr</span>
+      <div class="r"><button class="pill glass" id="grp" aria-label="그룹"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.5-3.200 3-5 6-5s5.500 1.800 6 5"/><circle cx="17" cy="9" r="2.400"/><path d="M17 14c2.200.2 3.600 1.700 4 4"/></svg>그룹</button>
+        <button class="gear" id="gear" aria-label="일일 목표 설정"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13a7.600 7.600 0 0 0 0-2l2-1.600-2-3.400-2.400 1a7.400 7.400 0 0 0-1.700-1L15 3.400h-4l-.3 2.600a7.400 7.400 0 0 0-1.700 1l-2.400-1-2 3.400 2 1.600a7.600 7.600 0 0 0 0 2l-2 1.600 2 3.400 2.400-1a7.400 7.400 0 0 0 1.700 1l.3 2.600h4l.3-2.600a7.400 7.400 0 0 0 1.700-1l2.400 1 2-3.400z"/></svg></button></div></div>
+    <section class="glass hero"><div class="big"><span class="num" id="today">0</span><b>팔굽혀펴기<span>오늘</span></b></div>
+      <div class="stats"><div><span class="num" id="sw">0</span><small>이번 주</small></div><div><span class="num" id="sm">0</span><small>이번 달</small></div><div><span class="num" id="sa">0</span><small>지금까지</small></div></div></section>
+    <section class="glass week"><div class="h"><span>이번 주</span><span class="fire"><svg width="16" height="18" viewBox="0 0 16 18" fill="#fff"><path d="M8 0c.6 3-3.400 4.600-3.400 8.400 0 1 .4 1.800 1.100 2.300C5.500 9 6.300 8 7 7.400c.1 1.400 1.800 1.900 1.800 3.400 0 .6-.3 1.100-.8 1.500 2.300-.4 3.800-2.200 3.800-4.400C11.800 5 9 3.200 8 0zM8 18c-3.300 0-5.600-2.400-5.600-5.200 0-1.300.5-2.300 1.100-3.100.1 2.700 2.300 4 4.500 4s3.900-1.300 3.900-3.300c1.100.9 1.700 2.200 1.700 3.200C13.600 15.600 11.300 18 8 18z" transform="scale(.9)"/></svg><span id="streak">0</span></span></div>
+      <div class="days" id="days"></div></section>
+    <section class="glass tot"><div><span>누적 푸시업</span><span class="num" id="all">0</span></div><div class="globe"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div></section>
+    <div class="row">
+      <section class="glass goal"><svg viewBox="0 0 100 100"><g transform="rotate(135 50 50)" fill="none" stroke-linecap="round"><circle cx="50" cy="50" r="42" stroke="#000" stroke-width="14" stroke-dasharray="197.92 999"/><circle cx="50" cy="50" r="42" stroke="#2c2c2e" stroke-width="10" stroke-dasharray="197.92 999"/><circle id="arc" cx="50" cy="50" r="42" stroke="#fff" stroke-width="10" stroke-dasharray="0 999"/></g><g id="knob" style="transform:rotate(135deg)"><circle cx="92" cy="50" r="6.4" fill="#fff"/></g></svg>
+        <div class="c"><span class="num" id="gv">0</span><small id="gt">/ 30</small></div><small class="lb">일일 목표</small></section>
+      <button class="glass set" id="goalBtn"><svg class="lk" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12zm0 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg><b>목표 바꾸기</b><small>하루 목표 횟수를 정해요</small></button>
+    </div>
+  </main>
+  <div class="bar"><button class="start" id="start">운동 시작</button>
+    <button class="hbtn" id="hist" aria-label="기록 보기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="6" rx="1.500"/><rect x="4" y="14" width="16" height="6" rx="1.500"/></svg></button></div>
+
+  <section class="sheet" id="sheet" aria-label="기록">
+    <button class="grab" data-close="sheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
+    <h1>운동 기록</h1><div id="list"></div></section>
+
+  <section class="sheet" id="gsheet" aria-label="그룹">
+    <button class="grab" data-close="gsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
+    <div id="gbody"></div></section>
+
+  <div class="toast glass" id="toast"></div>
+
+  <section class="wo" id="wo"><video id="v" playsinline muted></video>
+    <div class="st glass" id="st"></div>
+    <div class="cnt"><span class="num" id="cn">0</span></div><div class="tm num" id="tm">0:00</div>
+    <button class="end glass" id="end">운동 끝내기</button></section>
+</div>
+
+<script type="module">
+const MP="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const $=s=>document.querySelector(s), K="pushup.v1";
+let L; try{L=JSON.parse(localStorage.getItem(K))}catch{} L=L&&L.sets?L:{sets:[],goal:30}; L.groups??=[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch{}};
+const key=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const sum=a=>a.reduce((s,x)=>s+x.n,0), fmt=n=>n.toLocaleString("ko-KR");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const tw=(el,to)=>{const from=el._v??0;el._v=to;cancelAnimationFrame(el._r);if(RM||from===to){el.textContent=fmt(to);return}
+  const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=fmt(Math.round(from+(to-from)*(1-Math.pow(1-p,4))));if(p<1)el._r=requestAnimationFrame(f)};el._r=requestAnimationFrame(f)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tt; const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
+
+function render(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth(), dt=now.getDate(), wd=now.getDay();
+  const ws=new Date(y,m,dt-wd).getTime(), ms=new Date(y,m,1).getTime(), S=L.sets;
+  const today=sum(S.filter(s=>key(s.t)===key(now)));
+  tw($("#today"),today);
+  tw($("#sw"),sum(S.filter(s=>s.t>=ws)));
+  tw($("#sm"),sum(S.filter(s=>s.t>=ms)));
+  tw($("#sa"),sum(S));tw($("#all"),sum(S));
+  const has=new Set(S.map(s=>key(s.t)));
+  $("#days").innerHTML=["일","월","화","수","목","금","토"].map((n,i)=>{
+    const k=key(new Date(y,m,dt-wd+i)), on=has.has(k), td=i===wd;
+    return `<div class="d${on?" on":""}${td?" today":""}${td&&!on?" empty":""}"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 7.500l2.500 2.500L11 4"/></svg></i>${n}</div>`}).join("");
+  let k=0,d=new Date(y,m,dt); if(!has.has(key(d)))d.setDate(d.getDate()-1);
+  while(has.has(key(d))){k++;d.setDate(d.getDate()-1)} $("#streak").textContent=k;
+  const g=L.goal; tw($("#gv"),today); $("#gt").textContent="/ "+fmt(g);
+  {const f=Math.min(1,today/g);requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#arc").style.strokeDasharray=`${f*197.92} 999`;$("#knob").style.transform=`rotate(${135+f*270}deg)`}))}
+  const by={}; [...S].reverse().forEach(s=>(by[key(s.t)]??=[]).push(s));
+  const ks=Object.keys(by).sort((a,b)=>b-a);
+  $("#list").innerHTML=ks.length?ks.map(k=>{const A=by[k],d=new Date(A[0].t),isT=+k===key(now);
+    return `<div class="g"><span>${isT?"오늘":(d.getMonth()+1)+"월 "+d.getDate()+"일"}</span><span>${fmt(sum(A))}회</span></div>`+
+    A.map(s=>`<div class="glass it"><div class="l"><span class="num">${s.n}</span><div><b>팔굽혀펴기</b><small>1 세트</small></div></div><span class="chip">${s.sec}초</span></div>`).join("")}).join("")
+    :`<p class="empty-msg">아직 기록이 없어요.<br>운동을 시작해서 첫 세트를 채워보세요.</p>`;
+}
+render();
+
+const open=id=>$("#"+id).classList.add("open"), shut=id=>{$("#"+id).classList.remove("open"); if(id==="gsheet")leaveView()};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
+$("#hist").onclick=()=>open("sheet");
+const setGoal=()=>{const v=parseInt(prompt("하루 목표 횟수",L.goal),10); if(v>0&&v<=1000){L.goal=v;save();render()}};
+$("#goalBtn").onclick=$("#gear").onclick=setGoal;
+
+// ── 그룹 (Supabase) ──
+const SB_URL="https://qshgvcbcvumdzyyvpswx.supabase.co", SB_KEY="sb_publishable_9MLuge-dBiQdKny-OCwVVg_haowe7e3";
+const sbOK=()=>!!(SB_URL&&SB_KEY);
+const sb=async(path,{method="GET",body,prefer}={})=>{
+  const r=await fetch(SB_URL.replace(/\/$/,"")+"/rest/v1/"+path,{method,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(prefer?{Prefer:prefer}:{})},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw new Error(await r.text()); const t=await r.text(); return t?JSON.parse(t):null};
+let cur=null, rows=[], per="today", openU=null, pollT=null;
+const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const genCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>CH[x%36]).join("");
+if(!L.uid){L.uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");save()}
+const nick=()=>{if(!L.nick){const n=(prompt("그룹에서 쓸 이름","나")||"").trim().slice(0,12); L.nick=n||"나"; save()} return L.nick};
+function mine(c){
+  const days={}, cut=key(Date.now()-62*864e5);
+  L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)days[k]=(days[k]||0)+s.n});
+  return {code:c,uid:L.uid,name:L.nick||"나",days,total:sum(L.sets),recent:L.sets.slice(-8).reverse(),upd:Date.now()};
+}
+const push=c=>sb("members?on_conflict=code,uid",{method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:mine(c)}).catch(()=>{});
+const score=(r,p)=>{const d=r.days||{},n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate(),wd=n.getDay();
+  if(p==="total")return r.total||0;
+  const f=p==="today"?key(n):p==="week"?key(new Date(y,m,dd-wd)):key(new Date(y,m,1));
+  return Object.entries(d).reduce((s,[k,v])=>+k>=f?s+v:s,0)};
+function leaveView(){clearInterval(pollT);pollT=null;cur=null;rows=[];openU=null}
+async function pull(first){
+  if(!cur)return; const c=cur;
+  try{const R=await sb(`members?code=eq.${c}&select=*`); if(c!==cur)return;
+    if(first||JSON.stringify(R)!==JSON.stringify(rows)){rows=R;drawG(first)}}
+  catch{if(first)toast("불러오지 못했어요")}
+}
+async function create(){
+  const name=(prompt("그룹 이름")||"").trim().slice(0,20); if(!name)return; nick();
+  try{let c; for(let i=0;i<6;i++){c=genCode(); if(!(await sb(`groups?code=eq.${c}&select=code`)).length)break}
+    await sb("groups",{method:"POST",prefer:"return=minimal",body:{code:c,name,owner:L.uid}});
+    L.groups.push({c,name}); save(); await push(c); openG(c); toast("그룹을 만들었어요")}
+  catch{toast("그룹을 만들지 못했어요")}
+}
+async function join(){
+  const c=(prompt("그룹 코드 (예: #A1B2C3)")||"").replace(/[^a-z0-9]/gi,"").toUpperCase(); if(!c)return;
+  if(c.length!==6)return toast("코드는 영문·숫자 6자리예요");
+  try{const g=await sb(`groups?code=eq.${c}&select=name`); if(!g.length)return toast("없는 코드예요"); nick();
+    if(!L.groups.some(x=>x.c===c)){L.groups.push({c,name:g[0].name});save()}
+    await push(c); openG(c)}catch{toast("참여하지 못했어요")}
+}
+async function openG(c){
+  leaveView(); cur=c; rows=[]; drawG(true);
+  await push(c); await pull(true);
+  pollT=setInterval(()=>document.hidden||pull(),4000);
+}
+async function leave(){
+  const c=cur; if(!c||!confirm("이 그룹에서 나갈까요?"))return;
+  L.groups=L.groups.filter(g=>g.c!==c); save();
+  sb(`members?code=eq.${c}&uid=eq.${L.uid}`,{method:"DELETE"}).catch(()=>{});
+  leaveView(); drawG(true);
+}
+function drawG(anim=true){
+  const B=$("#gbody");
+  if(anim){B.classList.remove("fade");void B.offsetWidth;B.classList.add("fade")}
+  if(!sbOK()){B.innerHTML=`<h1>그룹</h1><p class="empty-msg">그룹을 쓰려면 파일 상단의 SB_URL, SB_KEY에<br>Supabase 정보를 넣어주세요.</p>`;return}
+  if(!cur){
+    B.innerHTML=`<h1>그룹</h1><div class="acts"><button class="glass pri" id="gNew">그룹 만들기</button><button class="glass" id="gJoin">코드로 참여</button></div>`+
+    (L.groups.length?L.groups.map(g=>`<button class="glass gc" data-c="${esc(g.c)}"><div><b>${esc(g.name)}</b><small>#${esc(g.c)}</small></div><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M2 2l6 6-6 6"/></svg></button>`).join("")
+    :`<p class="empty-msg">참여 중인 그룹이 없어요.<br>그룹을 만들거나 친구의 코드를 입력해 보세요.</p>`);
+    $("#gNew").onclick=create; $("#gJoin").onclick=join;
+    B.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>openG(b.dataset.c)); return;
+  }
+  const g=L.groups.find(x=>x.c===cur)||{name:"그룹"};
+  const R=[...rows].sort((a,b)=>score(b,per)-score(a,per)), top=Math.max(1,...R.map(r=>score(r,per)));
+  const P=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
+  B.innerHTML=`<button class="back" id="gBack"><svg width="9" height="15" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2L2 8l6 6"/></svg>그룹</button>
+   <h1>${esc(g.name)}</h1>
+   <button class="glass code" id="gCode">#${esc(cur)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+   <div class="glass seg">${P.map(([k,n])=>`<button data-p="${k}" class="${k===per?"on":""}">${n}</button>`).join("")}</div>`+
+   (R.length?R.map((r,i)=>{const sc=score(r,per),me=r.uid===L.uid,o=openU===r.uid,pc=sc/top*100;
+     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span><span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span><span class="num">${fmt(sc)}</span></div>
+      <div class="b"><i data-w="${pc}" style="width:${anim?0:pc}%"></i></div>`+
+      (o?`<div class="rc">${(r.recent||[]).length?(r.recent).map(s=>{const d=new Date(s.t);return `<div><span>${d.getMonth()+1}/${d.getDate()}</span><span>${+s.n||0}회 · ${+s.sec||0}초</span></div>`}).join(""):`<div><span>아직 기록이 없어요</span></div>`}</div>`:"")+`</button>`}).join("")
+   :`<p class="empty-msg">참여자를 불러오는 중…</p>`)+
+   `<button class="leave" id="gLeave">그룹 나가기</button>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>B.querySelectorAll(".b i").forEach(i=>i.style.width=i.dataset.w+"%")));
+  $("#gBack").onclick=()=>{leaveView();drawG(true)};
+  $("#gCode").onclick=async()=>{try{await navigator.clipboard.writeText("#"+cur);toast("코드를 복사했어요")}catch{toast("#"+cur)}};
+  $("#gLeave").onclick=leave;
+  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=b.dataset.p;drawG(false)});
+  B.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.u?null:b.dataset.u;drawG(false)});
+}
+$("#grp").onclick=()=>{drawG(true);open("gsheet")};
+
+// ── 운동 ──
+let fl, stream, wake, running=false, manual=false, n=0, t0=0, lo=null, hi=null, sm=null, st="up", lastCount=0, lastT=-1;
+const v=$("#v"), msg=t=>$("#st").textContent=t;
+async function model(){
+  if(fl)return; const {FaceLandmarker,FilesetResolver}=await import(MP+"/vision_bundle.mjs"); const f=await FilesetResolver.forVisionTasks(MP+"/wasm");
+  const o=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numFaces:1});
+  try{fl=await FaceLandmarker.createFromOptions(f,o("GPU"))}catch{fl=await FaceLandmarker.createFromOptions(f,o("CPU"))}
+}
+async function start(){
+  $("#wo").classList.add("on"); n=0; lo=hi=sm=null; st="up"; manual=false; $("#cn").textContent=0; $("#tm").textContent="0:00"; msg("카메라를 켜는 중…");
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false}); v.srcObject=stream; await v.play()}
+  catch{manual=true; msg("카메라를 켤 수 없어요. 권한을 허용하고 https 또는 localhost에서 열어주세요. 숫자를 탭하면 직접 셀 수 있어요")}
+  if(!manual){msg("인식 모델을 불러오는 중…");
+    try{await model(); msg("기기를 양손 사이 바닥에 두고 시작하세요")}
+    catch{manual=true; msg("인식 모델을 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 숫자를 탭하면 직접 셀 수 있어요")}}
+  try{wake=await navigator.wakeLock?.request("screen")}catch{}
+  running=true; t0=Date.now(); loop();
+}
+function loop(){
+  if(!running)return;
+  if(!manual&&fl&&v.currentTime!==lastT){lastT=v.currentTime;
+    const p=fl.detectForVideo(v,performance.now()).faceLandmarks[0];
+    if(p)step(Math.abs(p[454].x-p[234].x)); else msg("얼굴이 화면에 보이지 않아요");
+  }
+  $("#tm").textContent=(s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0"))(Math.floor((Date.now()-t0)/1000));
+  requestAnimationFrame(loop);
+}
+function count(){n++;const c=$("#cn");c.textContent=n;c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function step(raw){
+  sm=sm===null?raw:sm+(raw-sm)*.5; const s=sm;
+  if(lo===null){lo=hi=s;return}
+  lo=s<lo?s:lo+(s-lo)*.005; hi=s>hi?s:hi+(s-hi)*.005;
+  const r=hi-lo; if(r<.05)return; msg("");
+  if(st==="up"&&s>lo+r*.7)st="down";
+  else if(st==="down"&&s<lo+r*.35){st="up"; const now=Date.now(); if(now-lastCount>400){lastCount=now;count()}}
+}
+function end(){
+  running=false; stream?.getTracks().forEach(t=>t.stop()); wake?.release?.().catch(()=>{}); wake=null; v.srcObject=null;
+  if(n>0){L.sets.push({t:Date.now(),n,sec:Math.max(1,Math.round((Date.now()-t0)/1000))});save(); L.groups.forEach(g=>push(g.c))}
+  $("#wo").classList.remove("on"); render();
+}
+$("#start").onclick=start; $("#end").onclick=end;
+$(".wo .cnt").onclick=()=>{if(running&&manual)count()};
+</script>
+</body>
+</html>
