@@ -21,7 +21,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:var(--txt);font-family:var(--ui)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.app{width:min(100vw,calc(var(--u)*540));height:100svh;margin:auto;position:relative;overflow:hidden;font-size:calc(var(--u)*16)}
+.app{width:min(100vw,calc(var(--u)*540));margin:0 auto;position:fixed;inset:0;overflow:hidden;font-size:calc(var(--u)*16)}
 .bg{position:fixed;inset:0;z-index:0;background:#000}
 .num{font-family:var(--wide);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .glass{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--edge);
@@ -327,7 +327,8 @@ button.xr:active{background:#ffffff0d}
 .sw{width:3.1em;height:1.9em;border-radius:1em;background:#ffffff26;position:relative;flex:none;transition:background .3s}
 .sw::after{content:"";position:absolute;top:.2em;left:.2em;width:1.5em;height:1.5em;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.32,.72,0,1),background .3s}
 .sw.on{background:#fff}.sw.on::after{background:#000;transform:translateX(1.2em)}
-#ssheet{z-index:6}
+#ssheet,#asheet{z-index:6}
+#asheet{background:#060607}
 
 /* ── 누적 카드 제거 후 재배치 ── */
 .home{gap:.8em}
@@ -486,6 +487,24 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
 .cal .lg span{display:flex;align-items:center;gap:.45em}
 .cal .lg i{width:.85em;height:.85em;border-radius:.3em}.cal .lg i.ok{background:#fff}.cal .lg i.has{background:#ffffff40}
 .calall{display:block;width:100%;padding:.85em;border-radius:1.5em;font-weight:600;font-size:.9em;margin:.6em 0 .2em;text-align:center}
+
+/* ── 친구 ── */
+.fdot{display:none;min-width:1.45em;height:1.45em;padding:0 .4em;border-radius:1em;font-style:normal;font-size:.85em;font-weight:800;align-items:center;justify-content:center;background:#fff;color:#000;margin-left:-.1em}
+.fdot.on{display:inline-flex}.fdot.live{background:#3ddc84;color:#04210f}
+.top .pill{padding:.75em 1em}.top .r{gap:.55em}
+.fa{width:2em;height:2em;border-radius:50%;display:grid;place-items:center;flex:none;background:#ffffff14;border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff33;color:#fff;transition:transform .3s var(--ez),background .3s}
+.fa svg{width:1.15em;height:1.15em}.fa:active{transform:scale(.88)}
+.fa.s-o{color:#ffffff80;background:#ffffff0a}.fa.s-f{background:#ffffff2e;color:#fff;border-color:#ffffff40}.fa.s-i{background:#fff;color:#000;border-color:#fff}
+.rk .t .fa{margin-right:.2em}
+.av{width:2.8em;height:2.8em;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;background:linear-gradient(180deg,#ffffff26,#ffffff0d);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff33}
+.av.live{box-shadow:0 0 0 2px #000,0 0 0 4px #3ddc84}.av.big{width:4.2em;height:4.2em;font-size:1.2em}
+.lv{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#3ddc84;margin-right:.45em;animation:lvp 1.6s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.35;transform:scale(.8)}}
+.lv-t{color:#3ddc84!important;font-weight:700}
+.gc .l{display:flex;align-items:center;gap:.8em}.gc .l b{display:block}
+.chip.off{background:#ffffff1f;color:#fff}.two{display:flex;gap:.4em}
+.pf{display:flex;align-items:center;gap:1em;margin:.4em .2em 1em}.pf h1{margin:0;font-size:1.7em}.pf small{color:var(--mut);font-weight:600}
+.pf-live{display:flex;align-items:center;padding:1em 1.2em;border-radius:1.5em;margin-bottom:.8em;color:#3ddc84}
 </style>
 
 </head>
@@ -495,6 +514,7 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
   <main class="home" id="home">
     <div class="top"><span class="logo">pushr</span>
       <div class="r"><button class="pill glass" id="grp" aria-label="그룹"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.5-3.200 3-5 6-5s5.500 1.800 6 5"/><circle cx="17" cy="9" r="2.400"/><path d="M17 14c2.200.2 3.600 1.700 4 4"/></svg>그룹</button>
+        <button class="pill glass" id="frd" aria-label="친구"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.5-3 3-5 6-5s5 1.6 5.500 4.500M18 8v6M15 11h6"/></svg>친구<i class="fdot" id="fdot"></i></button>
         <button class="gear" id="gear" aria-label="설정"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.200"/><path d="M19.400 13a7.600 7.600 0 0 0 0-2l2-1.600-2-3.400-2.400 1a7.400 7.400 0 0 0-1.700-1L15 3.400h-4l-.3 2.600a7.400 7.400 0 0 0-1.700 1l-2.400-1-2 3.400 2 1.600a7.600 7.600 0 0 0 0 2l-2 1.600 2 3.400 2.400-1a7.400 7.400 0 0 0 1.700 1l.3 2.600h4l.3-2.600a7.400 7.400 0 0 0 1.700-1l2.400 1 2-3.400z"/></svg></button></div></div>
     <section class="glass hero"><div class="big"><span class="num" id="today">0</span><b>PUSH UP<span>TODAY</span></b></div>
       <div class="stats"><div><span class="num" id="sw">0</span><small>이번 주</small></div><div><span class="num" id="sm">0</span><small>이번 달</small></div><div><span class="num" id="sa">0</span><small>지금까지</small></div></div></section>
@@ -528,9 +548,17 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
     <button class="grab" data-close="xsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="xbody"></div></section>
 
+  <section class="sheet" id="asheet" aria-label="계정">
+    <button class="grab" data-close="asheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
+    <div id="abody"></div></section>
+
   <section class="sheet" id="gsheet" aria-label="그룹">
     <button class="grab" data-close="gsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="gbody"></div></section>
+
+  <section class="sheet" id="fsheet" aria-label="친구">
+    <button class="grab" data-close="fsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
+    <div id="fbody"></div></section>
 
   <section class="sheet" id="ssheet" aria-label="일일 목표">
     <button class="grab" data-close="ssheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
@@ -598,6 +626,8 @@ const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/fac
 const $=s=>document.querySelector(s), K="pushup.v1";
 let L; try{L=JSON.parse(localStorage.getItem(K))}catch{} L=L&&L.sets?L:{sets:[],goal:30}; L.groups??=[];
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch{}};
+// 기록·설정이 바뀔 때: 저장 + (로그인돼 있으면) 계정에도 올림
+const commit=()=>{L.mt=Date.now();L.dirty=1;save();schedulePush()};
 const key=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const sum=a=>a.reduce((s,x)=>s+x.n,0), fmt=n=>n.toLocaleString("ko-KR");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -763,7 +793,7 @@ document.querySelectorAll("#gPre button").forEach(b=>b.onclick=()=>gSet(+b.datas
   const up=e=>{if(e.pointerId!==pid)return; pid=null; D.classList.remove("drag"); A.style.strokeDasharray=`${v2p(gv)*100} 200`};
   D.addEventListener("pointerup",up); D.addEventListener("pointercancel",up);
 })();
-$("#gSave").onclick=()=>{gIn.blur(); L.goal=gv; save(); render(); shut("ssheet"); if($("#xsheet").classList.contains("open"))drawSet(); toast("하루 목표를 "+fmt(gv)+"회로 바꿨어요")};
+$("#gSave").onclick=()=>{gIn.blur(); L.goal=gv; commit(); render(); shut("ssheet"); if($("#xsheet").classList.contains("open"))drawSet(); toast("하루 목표를 "+fmt(gv)+"회로 바꿨어요")};
 const openGoal=()=>{gSet(L.goal); open("ssheet")};
 $("#goalBtn").onclick=openGoal;
 
@@ -796,8 +826,8 @@ const CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // 헷갈리는 0/O, 1/I 제외
 const genCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>CH[x%CH.length]).join("");
 const normCode=s=>String(s||"").replace(/[^a-z0-9]/gi,"").toUpperCase();
 if(!L.uid){L.uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");save()}
-const setNick=n=>{n=String(n||"").trim().slice(0,12); if(n)L.nick=n; else L.nick||="나"; save()};
-const addG=(c,name)=>{const g=L.groups.find(x=>x.c===c); if(g)g.name=name; else L.groups.push({c,name}); save()};
+const setNick=n=>{n=String(n||"").trim().slice(0,12); if(n)L.nick=n; else L.nick||="나"; commit()};
+const addG=(c,name)=>{const g=L.groups.find(x=>x.c===c); if(g){if(g.name!==name){g.name=name;commit()}} else {L.groups.push({c,name});commit()}};
 function mine(c){
   const days={}, cut=key(Date.now()-62*864e5);
   L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)days[k]=(days[k]||0)+s.n});
@@ -849,12 +879,12 @@ async function join(raw,nm){
 function openG(c,pushed){
   leaveView(); gm="list"; cur=c; drawG(true);
   (pushed?Promise.resolve():push(c).catch(()=>{})).then(()=>pull(true));
-  pollT=setInterval(()=>document.hidden||pull(),4000);
+  pollT=setInterval(()=>document.hidden||pull(),4000); loadF();
 }
 async function leave(){
   const c=cur; if(!c)return;
   if(Date.now()>leaveArm){leaveArm=Date.now()+3000;const b=$("#gLeave");b.textContent="한 번 더 누르면 나가요";setTimeout(()=>{if(b.isConnected&&Date.now()>leaveArm)b.textContent="그룹 나가기"},3100);return}
-  L.groups=L.groups.filter(g=>g.c!==c); save();
+  L.groups=L.groups.filter(g=>g.c!==c); commit();
   sb(`members?code=eq.${c}&uid=eq.${L.uid}`,{method:"DELETE"}).catch(()=>{});
   leaveView(); drawG(true); toast("그룹에서 나왔어요");
 }
@@ -910,7 +940,7 @@ function drawG(anim=true){
    (gErr?`<p class="empty-msg">${esc(gErr)}</p><div class="acts" style="grid-template-columns:1fr"><button class="glass" id="gRetry">다시 시도</button></div>`
    :!loaded?`<p class="empty-msg">참여자를 불러오는 중…</p>`
    :R.length?R.map((r,i)=>{const sc=score(r,per),me=r.uid===L.uid,o=openU===r.uid,pc=sc/top*100;
-     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span><span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span><span class="num">${fmt(sc)}</span></div>
+     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span><span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span>${me?"":fIcon(r.uid)}<span class="num">${fmt(sc)}</span></div>
       <div class="b"><i data-w="${pc}" style="width:${anim?0:pc}%"></i></div>`+
       (o?`<div class="rc">${(Array.isArray(r.recent)?r.recent:[]).length?r.recent.map(s=>{const d=new Date(s.t);return `<div><span>${d.getMonth()+1}/${d.getDate()}</span><span>${+s.n||0}회 · ${+s.sec||0}초</span></div>`}).join(""):`<div><span>아직 기록이 없어요</span></div>`}</div>`:"")+`</button>`}).join("")
    :`<p class="empty-msg">아직 참여자가 없어요.<br>코드를 친구에게 보내 보세요.</p>`)+
@@ -924,6 +954,7 @@ function drawG(anim=true){
   $("#gRetry")&&($("#gRetry").onclick=()=>{gErr="";loaded=false;drawG(false);push(cur).catch(()=>{}).then(()=>pull(true))});
   B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=b.dataset.p;drawG(false)});
   B.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.u?null:b.dataset.u;drawG(false)});
+  B.querySelectorAll("[data-fu]").forEach(b=>b.onclick=e=>{e.stopPropagation();fTap(b.dataset.fu)});
 }
 $("#grp").onclick=()=>{gm="list";fErr="";drawG(true);open("gsheet")};
 // ── 설정 시트 ──
@@ -945,6 +976,7 @@ function drawSet(){
   const s=stats(), B=$("#xbody"), C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
   const kb=(()=>{try{return Math.max(1,Math.round((localStorage.getItem(K)||"").length/1024))}catch{return 0}})();
   B.innerHTML=`<h1>설정</h1>
+  ${acctHTML()}
   <p class="xl">나의 기록</p>
   <div class="xst">${C(fmt(s.total),"누적 횟수")}${C(fmt(s.days)+"일","운동한 날")}${C(fmt(s.bestDay),"하루 최고")}${C(fmt(s.bestSet),"한 세트 최고")}
     ${C(s.streak+"일","최장 연속")}${C(fmt(s.goalDays)+"일","목표 달성")}${C(fmt(s.avgDay),"하루 평균")}${C(s.avgSet,"세트 평균")}</div>
@@ -958,13 +990,14 @@ function drawSet(){
   <p class="xl">운동</p>
   <div class="glass xg">${SW("cam",!!L.cam,"카메라 화면 보기","운동할 때 내 모습을 배경에 보여줘요")}
     ${SW("noShake",!L.noShake,"흔들림 거르기","기기가 흔들릴 때는 세지 않아요")}
-    ${SW("noVib",!L.noVib,"진동","한 회 셀 때마다 짧게 울려요")}</div>
+    ${SW("noVib",!L.noVib,"진동","한 회 셀 때마다 짧게 울려요")}
+    ${SW("noLive",!L.noLive,"운동 중 친구에게 보이기","로그인했을 때 친구 목록에 ‘운동 중’으로 떠요")}</div>
   <p class="xl">데이터</p>
-  <div class="glass xg"><button class="xr" id="xExp"><b>기록 내보내기</b><span class="v">파일로 저장 ›</span></button>
-    <button class="xr" id="xImp"><b>기록 가져오기</b><span class="v">파일 선택 ›</span></button>
+  <div class="glass xg"><button class="xr" id="xExp"><b>기록 사진으로 저장</b><span class="v">전체 기록 ›</span></button>
+    <button class="xr" id="xImp"><b>백업 파일 가져오기</b><span class="v">파일 선택 ›</span></button>
     <button class="xr red" id="xWipe"><b>모든 기록 지우기</b><span class="v"></span></button></div>
   <p class="xl">앱 정보</p>
-  <div class="glass xg"><div class="xr"><b>버전</b><span class="v">pushr 1.3</span></div>
+  <div class="glass xg"><div class="xr"><b>버전</b><span class="v">pushr 1.4</span></div>
     <div class="xr"><b>카메라 권한</b><span class="v" id="xCam">확인 중…</span></div>
     <div class="xr"><b>참여 중인 그룹</b><span class="v">${L.groups.length}개</span></div>
     <div class="xr"><b>저장 공간</b><span class="v">${kb}KB</span></div>
@@ -974,19 +1007,13 @@ function drawSet(){
     const e=$("#xCam");if(e)e.textContent=t})();
   B.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.sw, sw=b.querySelector(".sw"), on=!sw.classList.contains("on"); sw.classList.toggle("on",on);
-    if(k==="cam")L.cam=on; else L[k]=!on; save(); if(k==="noVib"&&on)vib(15);
+    if(k==="cam")L.cam=on; else L[k]=!on; commit(); if(k==="noVib"&&on)vib(15);
   });
-  $("#xGoal").onclick=openGoal;
+  $("#xGoal").onclick=openGoal; bindAcct();
   const N=$("#xNick");
   N.addEventListener("keydown",e=>{if(e.key==="Enter")N.blur()});
   N.addEventListener("change",()=>{const o=L.nick;setNick(N.value);N.value=L.nick;if(o!==L.nick){pushAll();toast("이름을 바꿨어요")}});
-  $("#xExp").onclick=async()=>{
-    if(!L.sets.length)return toast("내보낼 기록이 없어요");
-    const n=new Date(), name=`pushr-${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}.json`;
-    const blob=new Blob([JSON.stringify({app:"pushr",v:1,goal:L.goal,sets:L.sets})],{type:"application/json"}), f=new File([blob],name,{type:"application/json"});
-    try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e?.name==="AbortError")return}
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("기록 파일을 저장했어요");
-  };
+  $("#xExp").onclick=exportImage;
   $("#xImp").onclick=()=>$("#xFile").click();
   $("#xFile").onchange=async e=>{
     const f=e.target.files[0]; e.target.value=""; if(!f)return;
@@ -994,14 +1021,14 @@ function drawSet(){
       const ok=A.filter(s=>s&&Number.isFinite(+s.t)&&+s.n>0).map(s=>({t:+s.t,n:Math.round(+s.n),sec:Math.max(1,Math.round(+s.sec||1))}));
       if(!ok.length)return toast("가져올 기록이 없는 파일이에요");
       const seen=new Set(L.sets.map(s=>s.t+"|"+s.n)), add=ok.filter(s=>!seen.has(s.t+"|"+s.n));
-      L.sets=[...L.sets,...add].sort((a,b)=>a.t-b.t); save(); render(); pushAll(); drawSet();
+      L.sets=[...L.sets,...add].sort((a,b)=>a.t-b.t); commit(); render(); pushAll(); drawSet();
       toast(add.length?fmt(add.length)+"개 세트를 가져왔어요":"이미 있는 기록이에요");
     }catch{toast("pushr 기록 파일이 아니에요")}
   };
   $("#xWipe").onclick=()=>{
     const v=$("#xWipe .v");
     if(Date.now()>wipeArm){wipeArm=Date.now()+3000;v.textContent="한 번 더 누르면 지워요";setTimeout(()=>{if(v.isConnected&&Date.now()>wipeArm)v.textContent=""},3100);return}
-    wipeArm=0; L.sets=[]; save(); render(); pushAll(); drawSet(); toast("모든 기록을 지웠어요");
+    wipeArm=0; L.sets=[]; commit(); render(); pushAll(); drawSet(); toast("모든 기록을 지웠어요");
   };
 }
 const openSet=()=>{drawSet();$("#xsheet").scrollTop=0;open("xsheet")};
@@ -1093,14 +1120,19 @@ function resetRun(){
 const CAMOPT={video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false};
 let camP=null;
 const camLive=()=>!!stream&&stream.getVideoTracks().some(t=>t.readyState==="live");
-function getCam(){
-  if(camLive()){stream.getTracks().forEach(t=>t.enabled=true);return Promise.resolve(stream)}
-  return camP??=navigator.mediaDevices.getUserMedia(CAMOPT).then(s=>{stream=s;return s}).finally(()=>{camP=null});
+async function getCam(){
+  if(camLive()){
+    stream.getTracks().forEach(t=>t.enabled=true);
+    const t=stream.getVideoTracks()[0];
+    if(t.muted)await new Promise(r=>{const f=()=>{t.removeEventListener("unmute",f);r()};t.addEventListener("unmute",f);setTimeout(f,1500)});   // 앱을 다녀온 뒤 잠깐 멈춘 트랙이 깨어나길 기다림
+    if(!t.muted||t.readyState==="live")return stream;
+  }
+  camP??=navigator.mediaDevices.getUserMedia(CAMOPT).then(s=>{stream=s;s.getVideoTracks().forEach(t=>t.addEventListener("ended",()=>{if(stream===s)stream=null}));return s}).finally(()=>{camP=null});
+  return camP;
 }
 function parkCam(){stream?.getTracks().forEach(t=>t.enabled=false);v.pause();v.srcObject=null}   // 끄지 않고 잠시 멈춤 → 다음 운동 때 다시 묻지 않음
-function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&!running)stopCam()});
-addEventListener("pagehide",stopCam);
+// 앱이 백그라운드로 가도 스트림을 끊지 않음(끊으면 돌아와서 권한을 또 물어봄). 카메라만 잠시 꺼 둠
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!running)stream?.getTracks().forEach(t=>t.enabled=false)});
 async function firstCam(){
   if(L.camAsked||!navigator.mediaDevices?.getUserMedia)return;
   L.camAsked=1; save();
@@ -1146,7 +1178,7 @@ async function begin(){
   try{wake=await navigator.wakeLock?.request("screen")}catch{}
   if(id!==sess){wake?.release?.().catch(()=>{});wake=null;return}
   W.classList.add("on"); msg(prepMsg); if(manual)setTimeout(()=>{if(running)msg("")},6000);
-  phase="run"; running=true; mark=Date.now(); t0w=mark; ui(); loop();
+  phase="run"; running=true; mark=Date.now(); t0w=mark; ui(); loop(); liveStart();
   pre.classList.add("fade"); await sleep(520); pre.classList.remove("on","in","hold","fade"); cl.innerHTML="";
 }
 function loop(){
@@ -1251,14 +1283,14 @@ async function armMotion(id){
     if(id!==sess)return; addEventListener("devicemotion",onMotion); accOn=true;
   }catch{}
 }
-function cleanup(){running=false;sess++;removeEventListener("devicemotion",onMotion);accOn=false;parkCam();wake?.release?.().catch(()=>{});wake=null}
+function cleanup(){liveStop();running=false;sess++;removeEventListener("devicemotion",onMotion);accOn=false;parkCam();wake?.release?.().catch(()=>{});wake=null}
 function closeWo(){phase="idle";W.classList.add("out");setTimeout(()=>W.classList.remove("on","out"),460)}
 
 function finish(){
   flush(); const t=tot(), now=Date.now(); cleanup();
   if(t>0){let acc=0;
     sets.forEach((n,i)=>{acc+=setAct[i]; if(n>0)L.sets.push({t:Math.min(now,t0w+acc),n,sec:Math.max(1,Math.round(setAct[i]/1000))})});
-    save(); pushAll();
+    commit(); pushAll();
     const d=new Date(t0w);
     last={tot:t,date:pad(d.getMonth()+1)+"월 "+pad(d.getDate()),time:pad(d.getHours())+":"+pad(d.getMinutes()),act:fd(Math.round(act/1e3)),rest:fd(Math.round(rest/1e3)),sets:sets.filter(n=>n>0).join(", ")};
     $("#sN").textContent=t; $("#sN").style.fontSize=t>=1000?"3em":t>=100?"3.8em":"";
@@ -1286,7 +1318,7 @@ $("#stage").onclick=()=>{
   if(manual)count();
 };
 W.addEventListener("click",e=>{if(ending&&!e.target.closest("#xb,#stage,#cam")){ending=false;ui()}});
-$("#cam").onclick=e=>{const on=W.classList.toggle("cam");e.currentTarget.classList.toggle("on",on);L.cam=on;save();toast(on?"카메라 화면 켜짐":"카메라 화면 꺼짐")};
+$("#cam").onclick=e=>{const on=W.classList.toggle("cam");e.currentTarget.classList.toggle("on",on);L.cam=on;commit();toast(on?"카메라 화면 켜짐":"카메라 화면 꺼짐")};
 $("#sun").onclick=e=>{W.classList.toggle("bright");e.currentTarget.classList.toggle("on")};
 $("#next").onclick=()=>$("#sum").classList.remove("on");
 $("#shr").onclick=async()=>{
@@ -1311,6 +1343,381 @@ $("#ig").onclick=async()=>{
       else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pushr.png";a.click();toast("이미지를 저장했어요")}}catch{}
   },"image/png");
 };
+// ══ 계정 (이메일 없이 아이디 + 비밀번호) · 클라우드 저장 ══
+const CLOUD_KEYS=["sets","goal","nick","cam","noShake","noVib","noLive","groups","uid"];
+const cloudDoc=()=>{const d={mt:L.mt||0};CLOUD_KEYS.forEach(k=>{if(L[k]!==undefined)d[k]=L[k]});return d};
+let syncT=0, syncing=false, syncAgain=false, syncErr="", am="in", aErr="", aU="", aBusy=false, outArm=0;
+const normU=s=>String(s||"").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
+async function rpc(fn,body){
+  const r=await sb("rpc/"+fn,{method:"POST",body});
+  if(r&&r.error==="SESSION")throw Object.assign(new Error("SESSION"),{session:true});
+  if(r&&r.error)throw new Error("USER:"+r.error);
+  return r;
+}
+const authErr=e=>{const m=String(e?.message||e), u=m.match(/USER:([^"\\}]+)/); if(u)return u[1].trim();
+  if(/PGRST202|Could not find the function/i.test(m))return "Supabase에 계정 SQL이 아직 없어요. pushr_account.sql을 실행해 주세요";
+  return why(e)};
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+function setSyncUI(){const e=$("#xSync"); if(!e)return;
+  e.textContent=syncing?"저장 중…":syncErr?syncErr:L.dirty?"저장 대기 중":L.synced?"저장됨 · "+hm(L.synced):"저장됨"}
+function schedulePush(ms=1200){if(!L.acct)return; clearTimeout(syncT); syncT=setTimeout(pushCloud,ms)}
+function syncFail(e){
+  if(e?.session){L.acct=null;save();toast("로그인이 만료됐어요. 다시 로그인해 주세요");if($("#xsheet").classList.contains("open"))drawSet();return}
+  syncErr=authErr(e);
+}
+async function pushCloud(){
+  if(!L.acct)return; if(syncing){syncAgain=true;return}
+  syncing=true; syncErr=""; setSyncUI(); const mt=L.mt||0;
+  try{await rpc("pushr_save",{p_token:L.acct.token,p_data:cloudDoc()}); if((L.mt||0)===mt)L.dirty=0; L.synced=Date.now(); save(); pushPub()}
+  catch(e){syncFail(e)}
+  finally{syncing=false; setSyncUI(); if(syncAgain){syncAgain=false;schedulePush(300)}}
+}
+// 클라우드 기록을 이 기기에 적용 (merge=true면 이 기기 기록과 합침)
+function applyCloud(d,merge){
+  const A=(Array.isArray(d.sets)?d.sets:[]).filter(s=>s&&Number.isFinite(+s.t)&&+s.n>0).map(s=>({t:+s.t,n:Math.round(+s.n),sec:Math.max(1,Math.round(+s.sec||1))}));
+  if(merge){const seen=new Set(L.sets.map(s=>s.t+"|"+s.n)); L.sets=[...L.sets,...A.filter(s=>!seen.has(s.t+"|"+s.n))].sort((a,b)=>a.t-b.t)}
+  else L.sets=A.sort((a,b)=>a.t-b.t);
+  if(Number.isFinite(+d.goal)&&+d.goal>0)L.goal=Math.min(10000,Math.round(+d.goal));
+  if(typeof d.nick==="string"&&d.nick)L.nick=d.nick.slice(0,12);
+  ["cam","noShake","noVib","noLive"].forEach(k=>{if(d[k]!==undefined)L[k]=!!d[k]});
+  const gs=new Map(); (merge?[...L.groups,...(d.groups||[])]:(d.groups||[])).forEach(g=>{if(g&&g.c)gs.set(String(g.c),{c:String(g.c),name:String(g.name||"그룹")})}); L.groups=[...gs.values()];
+  if(typeof d.uid==="string"&&d.uid)L.uid=d.uid;
+  save(); render(); if($("#xsheet").classList.contains("open"))drawSet();
+}
+// 앱을 열 때 · 다시 돌아올 때: 더 최근 쪽이 이김 (이 기기에 안 올라간 기록이 있으면 합침)
+async function syncNow(){
+  if(!L.acct||syncing||running||phase!=="idle")return;
+  syncing=true; syncErr=""; setSyncUI();
+  try{
+    const r=await rpc("pushr_load",{p_token:L.acct.token}), d=r.data||{}, cm=+d.mt||0, lm=L.mt||0;
+    if(cm>lm){
+      if(L.dirty){applyCloud(d,true);L.mt=Date.now();L.dirty=1;save()}
+      else{applyCloud(d,false);L.mt=cm;L.dirty=0;save();pushAll()}
+    }
+    if(L.dirty||cm<lm){await rpc("pushr_save",{p_token:L.acct.token,p_data:cloudDoc()}); L.dirty=0}
+    L.synced=Date.now(); save(); pushPub();
+  }catch(e){syncFail(e)}
+  finally{syncing=false; setSyncUI(); if(syncAgain){syncAgain=false;schedulePush(300)}}
+}
+function resetLocal(){
+  const keep={camAsked:L.camAsked,motionAsked:L.motionAsked};
+  leaveView(); L={sets:[],goal:30,groups:[],mt:0,...keep};
+  L.uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""); save();
+  render();
+}
+function acctHTML(){
+  if(!L.acct)return `<p class="xl">계정</p><div class="glass xg"><button class="xr" id="xAcc"><div><b>로그인 · 회원가입</b><small>이메일 없이 아이디만으로 기록을 보관해요</small></div><span class="v">›</span></button></div>`;
+  return `<p class="xl">계정</p><div class="glass xg"><div class="xr"><b>아이디</b><span class="v">${esc(L.acct.name)}</span></div>
+    <button class="xr" id="xSyncBtn"><b>저장 상태</b><span class="v" id="xSync"></span></button>
+    <button class="xr red" id="xOut"><b>로그아웃</b><span class="v"></span></button></div>`;
+}
+function bindAcct(){
+  setSyncUI();
+  $("#xAcc")&&($("#xAcc").onclick=()=>{aErr="";am="in";drawAuth();$("#asheet").scrollTop=0;open("asheet");setTimeout(()=>$("#aU")?.focus({preventScroll:true}),400)});
+  $("#xSyncBtn")&&($("#xSyncBtn").onclick=()=>{if(syncing)return; if(L.dirty)pushCloud(); else syncNow()});
+  $("#xOut")&&($("#xOut").onclick=async()=>{
+    const vEl=$("#xOut .v");
+    if(Date.now()>outArm){outArm=Date.now()+3000;vEl.textContent="한 번 더 누르면 로그아웃";setTimeout(()=>{if(vEl.isConnected&&Date.now()>outArm)vEl.textContent=""},3100);return}
+    outArm=0; vEl.textContent="저장하고 나가는 중…"; clearTimeout(syncT);
+    while(syncing)await sleep(100);
+    if(L.acct&&L.dirty)await pushCloud();
+    if(L.acct&&L.dirty){vEl.textContent="";return toast("저장하지 못한 기록이 있어요. 인터넷을 확인해 주세요")}
+    const tk=L.acct?.token; if(tk)sb("rpc/pushr_logout",{method:"POST",body:{p_token:tk}}).catch(()=>{});
+    resetLocal(); drawSet(); onAuthChange(); toast("로그아웃했어요 · 다시 로그인하면 기록이 돌아와요");
+  });
+}
+function drawAuth(){
+  const B=$("#abody"), up=am==="up";
+  B.innerHTML=`<h1>${up?"회원가입":"로그인"}</h1>
+  <div class="glass seg" style="grid-template-columns:1fr 1fr"><button data-m="in" class="${up?"":"on"}">로그인</button><button data-m="up" class="${up?"on":""}">회원가입</button></div>
+  <label class="glass fld"><small>아이디</small><input id="aU" maxlength="20" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="영문 소문자 · 숫자 · _ (3~20자)" value="${esc(aU)}"></label>
+  <label class="glass fld"><small>비밀번호</small><input id="aP" type="password" maxlength="72" autocomplete="${up?"new-password":"current-password"}" enterkeyhint="${up?"next":"go"}" placeholder="6자 이상"></label>
+  ${up?`<label class="glass fld"><small>비밀번호 확인</small><input id="aP2" type="password" maxlength="72" autocomplete="new-password" enterkeyhint="go" placeholder="한 번 더 입력"></label>`:""}
+  <p class="ferr" id="aErr">${esc(aErr)}</p>
+  <button class="gs-save" id="aGo">${up?"가입하고 기록 보관":"로그인"}</button>
+  <p class="gs-hint" style="margin-top:1.1em;line-height:1.7">${up?"이메일은 필요 없어요. 지금 이 기기의 기록도 함께 저장돼요.<br>비밀번호를 잊으면 되찾을 수 없으니 꼭 기억해 두세요.":"로그인하면 저장해 둔 기록을 이어서 쓸 수 있어요."}</p>`;
+  const U=$("#aU"), P=$("#aP"), P2=$("#aP2"), go=$("#aGo");
+  U.addEventListener("input",()=>{const p=U.selectionStart===U.value.length;U.value=normU(U.value);aU=U.value;if(p)U.selectionStart=U.selectionEnd=U.value.length});
+  U.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();P.focus()}});
+  P.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();P2?P2.focus():go.click()}});
+  P2?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
+  B.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(am===b.dataset.m)return;am=b.dataset.m;aErr="";drawAuth();setTimeout(()=>($("#aU").value?$("#aP"):$("#aU")).focus({preventScroll:true}),50)});
+  go.onclick=async()=>{
+    if(aBusy)return; const u=normU(U.value), p=P.value, label=go.textContent, E=$("#aErr");
+    const bad=m=>{aErr=m;E.textContent=m};
+    if(!/^[a-z0-9_]{3,20}$/.test(u))return bad("아이디는 영문 소문자·숫자·_ 3~20자로 입력해 주세요");
+    if(p.length<6)return bad("비밀번호는 6자 이상이에요");
+    if(up&&p!==P2.value)return bad("비밀번호가 서로 달라요");
+    aBusy=true; go.disabled=true; go.textContent=up?"가입하는 중…":"로그인하는 중…"; aErr=""; E.textContent="";
+    try{
+      if(up){
+        if(!L.mt)L.mt=Date.now();
+        const r=await rpc("pushr_signup",{p_user:u,p_pass:p,p_data:cloudDoc()});
+        L.acct={name:u,token:r.token}; L.dirty=0; L.synced=Date.now(); save();
+        toast("가입했어요 · 기록을 보관 중이에요");
+      }else{
+        const r=await rpc("pushr_login",{p_user:u,p_pass:p}), d=r.data||{}, had=L.sets.length>0;
+        L.acct={name:u,token:r.token}; applyCloud(d,had);
+        if(had)commit(); else{L.mt=+d.mt||0;L.dirty=0;L.synced=Date.now();save()}
+        pushAll(); toast(had?"이 기기의 기록과 합쳤어요":"기록을 불러왔어요");
+      }
+      aU=""; aErr=""; shut("asheet"); drawSet(); onAuthChange();
+    }catch(e){aErr=authErr(e);E.textContent=aErr;go.disabled=false;go.textContent=label}
+    finally{aBusy=false}
+  };
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(L.acct&&L.dirty){clearTimeout(syncT);pushCloud()}}
+  else syncNow();
+});
+
+// ══ 전체 기록 → 사진 한 장 (앱 UI와 같은 유리 느낌) ══
+async function exportImage(){
+  if(!L.sets.length)return toast("내보낼 기록이 없어요");
+  toast("사진을 만드는 중…");
+  try{await Promise.race([document.fonts.load("800 100px Unbounded"),sleep(1500)])}catch{}
+  const s=stats(), now=new Date(), todayK=key(now), CW=1080, CH=1920;
+  const by={}; L.sets.forEach(q=>{const k=key(q.t);by[k]=(by[k]||0)+q.n});
+  const c=document.createElement("canvas"); c.width=CW; c.height=CH; const x=c.getContext("2d");
+  const F="Unbounded,'Arial Black',sans-serif", S="-apple-system,'Apple SD Gothic Neo','Pretendard',sans-serif";
+  const path=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const txt=(t,X,Y,f,col,al="left")=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+  const glass=(X,Y,w,h,r)=>{
+    x.save();path(X,Y,w,h,r);x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=50;x.shadowOffsetY=18;
+    const f=x.createLinearGradient(0,Y,0,Y+h);f.addColorStop(0,"rgba(255,255,255,.11)");f.addColorStop(1,"rgba(255,255,255,.04)");x.fillStyle=f;x.fill();x.restore();
+    x.save();path(X,Y,w,h,r);x.clip();
+    const g=x.createLinearGradient(X,Y,X+w*.55,Y+h*.55);g.addColorStop(0,"rgba(255,255,255,.15)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(X,Y,w,h);
+    x.fillStyle="rgba(255,255,255,.26)";x.fillRect(X+r*.6,Y,w-r*1.2,2);x.restore();
+    x.save();path(X,Y,w,h,r);x.strokeStyle="rgba(255,255,255,.15)";x.lineWidth=2;x.stroke();x.restore();
+  };
+  // 숫자(Unbounded) + 단위(한글)
+  const VU=(num,unit,X,Y,size,al="left",col="#fff")=>{
+    x.font=`800 ${size}px ${F}`;const w1=x.measureText(num).width;
+    x.font=`700 ${Math.round(size*.52)}px ${S}`;const w2=unit?x.measureText(unit).width+Math.round(size*.18):0;
+    let sx=al==="center"?X-(w1+w2)/2:X;
+    txt(num,sx,Y,`800 ${size}px ${F}`,col);
+    if(unit)txt(unit,sx+w1+Math.round(size*.18),Y,`700 ${Math.round(size*.52)}px ${S}`,"rgba(255,255,255,.7)");
+  };
+  // 배경: 검정 + 천천히 번지는 흰빛
+  x.fillStyle="#000";x.fillRect(0,0,CW,CH);
+  [[-80,-60,900,.20],[1100,660,720,.15],[120,1930,860,.14],[900,1540,520,.11]].forEach(([cx,cy,r,a])=>{
+    const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,CW,CH)});
+  // 머리글
+  txt("pushr",60,140,`800 68px ${F}`,"#fff");
+  txt(ymd(now)+" 기준",1020,134,`600 30px ${S}`,"rgba(255,255,255,.55)","right");
+  // 히어로: 누적 횟수
+  glass(60,200,960,400,56);
+  txt("누적 푸쉬업",110,282,`700 34px ${S}`,"rgba(255,255,255,.7)");
+  const tn=fmt(s.total); let fs=190; x.font=`800 ${fs}px ${F}`; while(x.measureText(tn).width>860&&fs>60){fs-=6;x.font=`800 ${fs}px ${F}`}
+  txt(tn,106,452,`800 ${fs}px ${F}`,"#fff");
+  x.save();path(60,200,960,400,56);x.clip();x.fillStyle="rgba(255,255,255,.05)";x.fillRect(60,490,960,110);x.fillStyle="rgba(255,255,255,.1)";x.fillRect(60,490,960,2);x.restore();
+  const hh=Math.floor(s.time/3600), mm=Math.floor(s.time%3600/60), ss=s.time%60;
+  const tv=hh?[String(hh),"시간 "+mm+"분"]:mm?[String(mm),"분 "+ss+"초"]:[String(ss),"초"];
+  VU(fmt(s.days),"일",220,548,44,"center"); VU(fmt(s.sets),"세트",540,548,44,"center"); VU(tv[0],tv[1],860,548,44,"center");
+  [["운동한 날",220],["총 세트",540],["총 운동 시간",860]].forEach(([l,X])=>txt(l,X,586,`600 26px ${S}`,"rgba(255,255,255,.55)","center"));
+  // 통계 카드 8개
+  const fd0=s.first?k2d(s.first):null;
+  const cards=[[fmt(s.bestDay),"회","하루 최고"],[fmt(s.bestSet),"회","한 세트 최고"],[String(s.streak),"일","최장 연속"],[fmt(s.goalDays),"일","목표 달성"],
+    [fmt(s.avgDay),"회","하루 평균"],[String(s.avgSet),"회","세트 평균"],[s.pace?String(s.pace):"-",s.pace?"회/분":"","운동 속도"],[fd0?fd0.getFullYear()+"."+(fd0.getMonth()+1)+"."+fd0.getDate():"-","","첫 기록"]];
+  cards.forEach(([n,u,l],i)=>{
+    const X=60+(i%2)*492, Y=624+Math.floor(i/2)*174;
+    glass(X,Y,468,150,44);
+    VU(n,u,X+40,Y+90,i===7?40:56);
+    txt(l,X+40,Y+128,`700 27px ${S}`,"rgba(255,255,255,.55)");
+  });
+  // 최근 26주 달력
+  glass(60,1320,960,420,56);
+  txt("최근 26주",100,1382,`700 32px ${S}`,"#fff");
+  let rx=980;
+  const lg=(label,fill)=>{x.font=`600 24px ${S}`;const w=x.measureText(label).width;txt(label,rx,1380,`600 24px ${S}`,"rgba(255,255,255,.6)","right");
+    x.fillStyle=fill;path(rx-w-14-22,1380-20,22,22,6);x.fill();rx-=w+14+22+26};
+  lg("목표 달성","#fff"); lg("운동함","rgba(255,255,255,.42)");
+  const cols=26, cell=28, gap=6, gx=100, gy=1456;
+  const sun=new Date(now.getFullYear(),now.getMonth(),now.getDate()-now.getDay()), st0=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate()-7*(cols-1));
+  for(let ci=0;ci<cols;ci++){
+    const d0=new Date(st0.getFullYear(),st0.getMonth(),st0.getDate()+ci*7);
+    if(d0.getDate()<=7)txt((d0.getMonth()+1)+"월",gx+ci*(cell+gap),gy-18,`600 23px ${S}`,"rgba(255,255,255,.5)");
+    for(let r=0;r<7;r++){
+      const d=new Date(st0.getFullYear(),st0.getMonth(),st0.getDate()+ci*7+r), k=key(d); if(k>todayK)continue;
+      const v=by[k]||0, X=gx+ci*(cell+gap), Y=gy+r*(cell+gap);
+      x.fillStyle=v===0?"rgba(255,255,255,.08)":v>=L.goal?"#fff":`rgba(255,255,255,${(.28+.5*Math.min(1,v/L.goal)).toFixed(2)})`;
+      path(X,Y,cell,cell,8);x.fill();
+      if(k===todayK){x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=2.5;path(X-3,Y-3,cell+6,cell+6,10);x.stroke()}
+    }
+  }
+  txt("pushr · 내 푸쉬업 기록",540,1830,`600 28px ${S}`,"rgba(255,255,255,.35)","center");
+  const name=`pushr-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}.png`;
+  c.toBlob(async b=>{
+    if(!b)return toast("사진을 만들지 못했어요");
+    const f=new File([b],name,{type:"image/png"});
+    try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e?.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("사진을 저장했어요");
+  },"image/png");
+}
+if(L.acct)syncNow();
+
+// ══ 친구 · 운동 중 표시 ══
+let FRD=null, FS={}, frm="list", fru=null, frErr="", frTick=0, frArm=0, frBusy=false, frPollId=0, liveT=0;
+const frOpen=()=>$("#fsheet").classList.contains("open");
+async function frpc(fn,body={}){
+  try{return await rpc(fn,{p_token:L.acct.token,...body})}
+  catch(e){if(e?.session)syncFail(e);throw e}
+}
+const devId=u=>String(u||"").slice(0,6).toUpperCase();
+const normC=t=>String(t||"").toUpperCase().replace(/[^0-9A-F]/g,"").slice(0,6);
+const fName=f=>(f&&f.pub&&f.pub.nick)||(f&&(f.nick||f.username))||"";
+const I_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.5-3 3-5 6-5s5 1.6 5.500 4.500M18 8v6M15 11h6"/></svg>';
+const I_WAIT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
+const I_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.5-3 3-5 6-5 1.500 0 2.800.4 3.800 1.200M15.500 16.500l2 2 3.500-4"/></svg>';
+// 그룹 순위 줄에 들어가는 친구 아이콘: 추가 가능(+) · 요청함(시계) · 요청 받음(흰색 +) · 이미 친구(체크)
+function fIcon(uid){
+  const s=L.acct?FS[uid]:undefined, k=s==="friend"?"s-f":s==="out"?"s-o":s==="in"?"s-i":"s-n";
+  return `<span class="fa ${k}" role="button" data-fu="${esc(uid)}" aria-label="${k==="s-f"?"친구":k==="s-o"?"요청함":"친구 추가"}">${k==="s-f"?I_OK:k==="s-o"?I_WAIT:I_PLUS}</span>`;
+}
+async function fTap(uid){
+  if(!L.acct){toast("로그인하면 친구를 추가할 수 있어요");return}
+  const s=FS[uid];
+  if(s==="friend")return toast("이미 친구예요");
+  if(s==="out")return toast("요청을 보냈어요. 수락을 기다리고 있어요");
+  try{const r=await frpc("pushr_friend_request",{p_uid:uid}); FS[uid]=r.state; toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); vib(8); loadF(true)}
+  catch(e){toast(authErr(e))}
+}
+function setFDot(){
+  const e=$("#fdot"); if(!e)return;
+  const lv=FRD?FRD.friends.filter(f=>f.live).length:0, rq=FRD?FRD.incoming.length:0, n=lv||rq;
+  e.className="fdot"+(n?" on":"")+(lv?" live":""); e.textContent=n||"";
+}
+async function loadF(force){
+  if(!L.acct){FRD=null;FS={};setFDot();return}
+  try{
+    const r=await frpc("pushr_friend_list"), ch=JSON.stringify(r)!==JSON.stringify(FRD);
+    FRD=r; FS={}; frErr="";
+    (r.incoming||[]).forEach(x=>x.uid&&(FS[x.uid]="in")); (r.outgoing||[]).forEach(x=>x.uid&&(FS[x.uid]="out")); (r.friends||[]).forEach(x=>x.uid&&(FS[x.uid]="friend"));
+    setFDot();
+    if(ch||force){
+      if(frOpen()&&frm!=="add")drawF();
+      if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
+    }
+  }catch(e){
+    if(e?.session)return;
+    const m=authErr(e); if(m!==frErr){frErr=m; if(frOpen()&&frm==="list")drawF()}
+  }
+}
+function startFPoll(){
+  clearInterval(frPollId); if(!L.acct)return;
+  frPollId=setInterval(()=>{if(document.hidden||!L.acct)return; frTick++; if(frOpen()||frTick%4===0)loadF()},5000);
+}
+function onAuthChange(){
+  FRD=null;FS={};frm="list";setFDot();startFPoll();
+  if(L.acct){loadF();pushPub()} else if(frOpen())drawF();
+  if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
+}
+// 친구에게 보여줄 내 요약
+function mkPub(){
+  const by={}, cut=key(Date.now()-90*864e5); L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)by[k]=(by[k]||0)+s.n});
+  const st=stats();
+  return {uid:L.uid,nick:L.nick||L.acct?.name||"나",total:st.total,days:by,bestDay:st.bestDay,bestSet:st.bestSet,bestStreak:st.streak,dayCount:st.days,setCount:st.sets,goal:L.goal,time:st.time,first:st.first,recent:L.sets.slice(-10).reverse(),upd:Date.now()};
+}
+async function pushPub(){
+  if(!L.acct)return;
+  try{await rpc("pushr_set_pub",{p_token:L.acct.token,p_pub:mkPub()})}catch(e){if(e?.session)syncFail(e)}
+}
+function pstats(p){
+  const D=p.days||{}, n=new Date(), y=n.getFullYear(), m=n.getMonth(), dd=n.getDate(), wd=n.getDay();
+  const from=f=>Object.entries(D).reduce((s,[k,v])=>+k>=f?s+(+v||0):s,0);
+  let st=0, d=new Date(y,m,dd); if(!D[key(d)])d.setDate(d.getDate()-1); while(D[key(d)]){st++;d.setDate(d.getDate()-1)}
+  return {today:+D[key(n)]||0,week:from(key(new Date(y,m,dd-wd))),month:from(key(new Date(y,m,1))),streak:st};
+}
+const liveTxt=f=>f.paused?`휴식 중 · ${fmt(f.n)}회`:`운동 중 · ${fmt(f.n)}회${f.sets>1?" · "+f.sets+"세트":""}`;
+function drawF(){
+  const B=$("#fbody");
+  if(!L.acct){
+    B.innerHTML=`<h1>친구</h1><p class="empty-msg">친구 기능은 로그인이 필요해요.<br>이메일 없이 아이디만으로 가입할 수 있어요.</p><div class="acts" style="grid-template-columns:1fr"><button class="glass pri" id="fLogin">로그인 · 회원가입</button></div>`;
+    $("#fLogin").onclick=()=>{aErr="";am="in";drawAuth();$("#asheet").scrollTop=0;open("asheet")}; return;
+  }
+  if(frm==="add")return drawFAdd(B);
+  if(frm==="prof"&&FRD&&FRD.friends.some(f=>f.username===fru))return drawFProf(B);
+  frm="list";
+  const D=FRD;
+  let h=`<h1>친구</h1><div class="acts"><button class="glass pri" id="fAdd">친구 추가</button><button class="glass" id="fMe">내 기기 ID · ${devId(L.uid)}</button></div>`;
+  if(frErr)h+=`<p class="ferr">${esc(frErr)}</p>`;
+  if(!D){h+=frErr?"":`<p class="empty-msg">불러오는 중…</p>`}
+  else{
+    if(D.incoming.length)h+=`<p class="xl">받은 요청</p>`+D.incoming.map(x=>`<div class="glass it"><div class="l"><span class="av">${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))}</small></div></div><span class="two"><button class="chip" data-acc="${esc(x.username)}">수락</button><button class="chip off" data-dec="${esc(x.username)}">거절</button></span></div>`).join("");
+    const F=[...D.friends].sort((a,b)=>(b.live-a.live)||fName(a).localeCompare(fName(b),"ko"));
+    h+=`<p class="xl">친구 ${F.length}명${F.some(f=>f.live)?` · 운동 중 ${F.filter(f=>f.live).length}명`:""}</p>`;
+    h+=F.length?F.map(f=>{const ps=f.pub&&f.pub.days?pstats(f.pub):null;
+      return `<button class="glass gc fr" data-p="${esc(f.username)}"><div class="l"><span class="av${f.live?" live":""}">${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(f))}</b><small class="${f.live?"lv-t":""}">${f.live?`<i class="lv"></i>${liveTxt(f)}`:`#${esc(devId(f.uid))}${ps?` · 오늘 ${fmt(ps.today)}회`:""}`}</small></div></div><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M2 2l6 6-6 6"/></svg></button>`}).join("")
+      :`<p class="empty-msg">아직 친구가 없어요.<br>그룹에서 친구 아이콘을 누르거나 아이디로 추가해 보세요.</p>`;
+    if(D.outgoing.length)h+=`<p class="xl">보낸 요청</p>`+D.outgoing.map(x=>`<div class="glass it"><div class="l"><span class="av">${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))} · 수락 대기 중</small></div></div><button class="chip off" data-cancel="${esc(x.username)}">취소</button></div>`).join("");
+  }
+  B.innerHTML=h;
+  $("#fAdd").onclick=()=>{frm="add";frErr="";drawF()};
+  $("#fMe").onclick=async()=>{const t=`pushr 친구 기기 ID: ${devId(L.uid)}`;
+    try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(devId(L.uid));toast("기기 ID를 복사했어요")}catch{toast(devId(L.uid))}};
+  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{frm="prof";fru=b.dataset.p;drawF();$("#fsheet").scrollTop=0});
+  const act=(sel,fn,body,msg)=>B.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{if(frBusy)return;frBusy=true;
+    try{await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);vib(8);await loadF(true)}catch(e){toast(authErr(e))}finally{frBusy=false}});
+  act("[data-acc]","pushr_friend_respond",{p_accept:true},"친구가 됐어요");
+  act("[data-dec]","pushr_friend_respond",{p_accept:false},"요청을 거절했어요");
+  act("[data-cancel]","pushr_friend_remove",{},"요청을 취소했어요");
+}
+function drawFAdd(B){
+  B.innerHTML=`<button class="back" id="fBack">${BACK}친구</button><h1>친구 추가</h1>
+    <label class="glass fld"><small>친구 기기 ID (6자리)</small><input id="fU" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="예: A1B2C3"></label>
+    <p class="ferr" id="fE">${esc(frErr)}</p><button class="gs-save" id="fGo">요청 보내기</button>
+    <p class="gs-hint" style="margin-top:1.1em;line-height:1.7">기기 ID는 상대의 설정 맨 아래 또는<br>친구 화면의 ‘내 기기 ID’ 버튼에서 볼 수 있어요.<br>같은 그룹에 있는 사람은 그룹 순위에서<br>친구 아이콘을 눌러 바로 추가할 수 있어요.</p>`;
+  const U=$("#fU"), go=$("#fGo");
+  U.addEventListener("input",()=>{U.value=normC(U.value)});
+  U.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
+  $("#fBack").onclick=()=>{frm="list";frErr="";drawF()};
+  go.onclick=async()=>{
+    if(frBusy)return; const u=normC(U.value); if(u.length!==6){frErr="기기 ID 6자리를 입력해 주세요";$("#fE").textContent=frErr;return}
+    frBusy=true; go.disabled=true; go.textContent="보내는 중…"; $("#fE").textContent="";
+    try{const r=await frpc("pushr_friend_request",{p_code:u}); toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); frm="list";frErr="";await loadF(true);drawF()}
+    catch(e){frErr=authErr(e);$("#fE").textContent=frErr;go.disabled=false;go.textContent="요청 보내기"}
+    finally{frBusy=false}
+  };
+  setTimeout(()=>U.focus({preventScroll:true}),350);
+}
+function drawFProf(B){
+  const f=FRD.friends.find(x=>x.username===fru), p=f.pub||{}, has=p.days!=null, ps=has?pstats(p):null;
+  const C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
+  let h=`<button class="back" id="fBack">${BACK}친구</button>
+    <div class="pf"><span class="av big${f.live?" live":""}">${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><h1>${esc(fName(f))}</h1><small>#${esc(devId(f.uid))}</small></div></div>`;
+  if(f.live)h+=`<div class="glass pf-live"><i class="lv"></i><b>${liveTxt(f)}</b></div>`;
+  if(!has)h+=`<p class="empty-msg">아직 공유된 기록이 없어요.<br>친구가 앱을 열면 여기에 나타나요.</p>`;
+  else{
+    h+=`<div class="xst">${C(fmt(ps.today),"오늘")}${C(fmt(ps.week),"이번 주")}${C(fmt(ps.month),"이번 달")}${C(fmt(p.total||0),"누적 횟수")}
+      ${C(ps.streak+"일","현재 연속")}${C((p.bestStreak||0)+"일","최장 연속")}${C(fmt(p.bestDay||0),"하루 최고")}${C(fmt(p.bestSet||0),"한 세트 최고")}</div>
+      <div class="glass xg"><div class="xr"><b>일일 목표</b><span class="v">${fmt(p.goal||0)}회</span></div>
+      <div class="xr"><b>운동한 날</b><span class="v">${fmt(p.dayCount||0)}일</span></div>
+      <div class="xr"><b>총 운동 시간</b><span class="v">${fd(p.time||0)}</span></div>
+      <div class="xr"><b>첫 기록</b><span class="v">${p.first?ymd(k2d(p.first)):"-"}</span></div></div>`;
+    const R=Array.isArray(p.recent)?p.recent:[];
+    if(R.length)h+=`<p class="xl">최근 기록</p>`+R.map(s=>{const d=new Date(s.t);return `<div class="glass it"><div class="l"><span class="num">${+s.n||0}</span><div><b>푸쉬업</b><small>${d.getMonth()+1}월 ${d.getDate()}일 ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div></div><span class="chip">${+s.sec||0}초</span></div>`}).join("");
+  }
+  h+=`<button class="leave" id="fRem">친구 끊기</button>`;
+  B.innerHTML=h;
+  $("#fBack").onclick=()=>{frm="list";drawF()};
+  $("#fRem").onclick=async()=>{
+    const b=$("#fRem");
+    if(Date.now()>frArm){frArm=Date.now()+3000;b.textContent="한 번 더 누르면 친구를 끊어요";setTimeout(()=>{if(b.isConnected&&Date.now()>frArm)b.textContent="친구 끊기"},3100);return}
+    frArm=0; try{await frpc("pushr_friend_remove",{p_user:f.username});toast("친구를 끊었어요");frm="list";await loadF(true);drawF()}catch(e){toast(authErr(e))}
+  };
+}
+$("#frd").onclick=()=>{frm="list";frErr="";drawF();open("fsheet");$("#fsheet").scrollTop=0;loadF(true)};
+// 운동 중 신호: 카메라·센서로 세고 있는 동안 12초마다 보냄
+function liveSend(on){
+  if(!L.acct)return;
+  rpc("pushr_live",{p_token:L.acct.token,p_on:on,p_n:tot(),p_sets:sets.filter(n=>n>0).length,p_paused:paused}).catch(e=>{if(e?.session)syncFail(e)});
+}
+function liveStart(){clearInterval(liveT);liveT=0; if(!L.acct||L.noLive)return; liveSend(true); liveT=setInterval(()=>liveSend(true),12000)}
+function liveStop(){const was=liveT; clearInterval(liveT); liveT=0; if(was)liveSend(false)}
+addEventListener("pagehide",()=>{if(liveT&&L.acct){try{fetch(SB_URL+"/rest/v1/rpc/pushr_live",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:L.acct.token,p_on:false})})}catch{}}});
+if(L.acct){startFPoll();loadF();pushPub()}
+
 firstCam();
 </script>
 </body>
