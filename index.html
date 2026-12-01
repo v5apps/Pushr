@@ -530,6 +530,7 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
 .sl-h{justify-content:flex-start;color:#3ddc84}.sl-h small{margin-left:auto;color:var(--mut);font-weight:700}
 .hper{flex:none;font-size:.72em;font-weight:800;padding:.4em .85em;border-radius:1em;background:var(--chip);color:#fff}
 .hper:active{transform:scale(.92)}
+.sh .hper{width:auto;height:auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;word-break:keep-all;line-height:1.2;writing-mode:horizontal-tb}
 #socG{display:flex;flex-direction:column;flex:1;min-height:0}
 .hl,.sl-b{display:flex;flex-direction:column;gap:.15em;flex:1;min-height:0;position:relative}
 .hr,.lrow{display:flex;align-items:center;gap:.55em;width:100%;padding:.4em .5em;border-radius:1em;text-align:left;font-size:.92em}
@@ -538,7 +539,7 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
 .hr .n,.lrow b{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hr .num,.lrow .ln{font-weight:800;flex:none}.lrow .ln{font-size:.9em;transition:color .6s}
 .hr .lvd{display:none;width:.5em;height:.5em;border-radius:50%;background:#3ddc84;flex:none;animation:lvp 1.6s ease-in-out infinite}
-.hr.lv .lvd{display:block}
+.hr.hlv .lvd{display:block}
 .lrow{transition:transform .35s var(--ez),opacity .35s,max-height .4s var(--ez),padding .4s;max-height:3em}
 .lrow:active{transform:scale(.96)}
 .lrow .av{width:1.9em;height:1.9em;font-size:.85em}
@@ -637,7 +638,7 @@ html,body{background:#0b0b0c}
 .pfin .pf .av{animation:pfPop .8s var(--ez) .05s both}
 @keyframes pfPop{from{transform:scale(.6);opacity:0}60%{transform:scale(1.06)}}
 /* ── 이전 버튼: 글래스 UI ── */
-.back:not(.me-n){display:inline-flex;align-items:center;gap:.45em;padding:.65em 1.15em .65em .9em;margin:0 0 .5em;border-radius:2em;color:#fff;font-weight:700;font-size:.88em;
+.back:not(.me-n){display:inline-flex;align-items:center;gap:.45em;padding:.65em 1.15em .65em .9em;margin:0 0 .95em;border-radius:2em;color:#fff;font-weight:700;font-size:.88em;
  background:linear-gradient(180deg,#ffffff20,#ffffff0b);border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
  box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #ffffff12,0 .6em 1.6em #00000040}
 .back:not(.me-n):active{background:#ffffff40}
@@ -664,7 +665,7 @@ html,body{background:#0b0b0c}
 .cfm-a{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff1f}
 .cfm-a button{padding:1em .5em;font-size:.98em;font-weight:600;color:#fff;transition:background .2s}
 .cfm-a button+button{border-left:1px solid #ffffff1f;font-weight:700}
-.cfm-a button.d{color:#ff5a5f}
+.cfm-a button.dg{color:#ff5a5f}
 .cfm-a button:active{background:#ffffff1f}
 /* ── 하단 검은 영역 제거 · 버튼 아래로 ── */
 html,body{background:#000;min-height:100lvh}
@@ -725,7 +726,7 @@ html,body{background:#000;min-height:100lvh}
 @keyframes bgE{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.6}40%{transform:translate3d(-22vmax,-18vmax,0) scale(1.25);opacity:1}70%{transform:translate3d(20vmax,10vmax,0) scale(.9);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.bg i,.bg::before{animation:none!important}}
 /* ── 그룹 순위: 운동 중 점 맥박 제거 · 기간 선택 창 ── */
-.hr .lvd,.hr.lv .lvd{animation:none}
+.hr .lvd,.hr.hlv .lvd{animation:none}
 .perpop{width:auto;min-width:8.2em;padding:.4em;gap:.1em;animation:ppIn .34s var(--ez) both}
 .perpop.out{animation:ppOut .18s ease forwards}
 @keyframes ppIn{from{opacity:0;transform:scale(.72)}}
@@ -876,6 +877,46 @@ html,body{background:#000;min-height:100lvh}
 /* ── 움직이는 배경 제거: 떠다니는 빛 덩어리를 없애고 단색 검정 배경만 ── */
 .bg i{display:none;animation:none}
 .bg{background:#000}
+
+/* ── 숫자 자리별 롤링 · 운동 중 켜짐/꺼짐 부드럽게 ── */
+.od{display:inline-block;height:1.1em;line-height:1.1;overflow:hidden;vertical-align:-.22em;font-variant-numeric:tabular-nums}
+.odr{display:flex;flex-direction:column;transition:transform .8s var(--ez);will-change:transform}
+.odr i{display:block;font-style:normal;height:1.1em;line-height:1.1}
+.lrow .fw:empty{display:flex}
+.lrow .fw{max-width:0;margin-left:-.55em;opacity:0;transform:scale(.4);pointer-events:none;transition:max-width .6s var(--ez),margin-left .6s var(--ez),opacity .45s ease,transform .6s var(--ez)}
+.lrow .fw.on{max-width:2.6em;margin-left:0;opacity:1;transform:none}
+.lrow .ln{opacity:1;transition:color .6s,opacity .5s var(--ez)}
+.lrow .ln.gone{opacity:0}
+.hr .lvd,.hr.hlv .lvd{display:block;animation:none;width:0;margin-left:-.55em;opacity:0;transform:scale(.3);transition:width .5s var(--ez),margin-left .5s var(--ez),opacity .4s ease,transform .5s var(--ez)}
+.hr.hlv .lvd{width:.5em;margin-left:0;opacity:1;transform:none}
+
+/* ── 하단 버튼(운동 시작 · 기록): 다른 창에서 돌아올 때 투명도가 변하지 않게 — 닫힐 땐 바로 불투명, 열릴 때만 서서히 사라짐 ── */
+.bar{transition:transform var(--t-out) var(--ez),opacity 0s}
+.app.so .bar{transition:opacity var(--t-in) var(--ez),transform var(--t-in) var(--ez)}
+
+/* ── 설정 제목 줄 + 프로필 버튼 ── */
+.xh{display:flex;align-items:center;justify-content:space-between;gap:1em;margin:.6em .15em .8em}
+.xh h1{margin:0}
+.xpf{flex:none}
+
+/* ── 등급 알약 (프로필 우측 상단) ── */
+.pfc{position:relative}
+.tier{position:absolute;top:1em;right:1em;z-index:3;display:inline-flex;align-items:center;gap:.4em;padding:.38em .8em .38em .6em;border-radius:2em;overflow:hidden;
+ font-size:.78em;font-weight:800;letter-spacing:-.01em;color:var(--t1);
+ background:linear-gradient(135deg,color-mix(in srgb,var(--t1) 34%,transparent),color-mix(in srgb,var(--t2) 22%,transparent));
+ border:1px solid color-mix(in srgb,var(--t1) 55%,transparent);
+ box-shadow:inset 0 1px 0 #ffffff59,inset 0 -1px 0 #00000033,0 0 1.1em color-mix(in srgb,var(--t2) 38%,transparent),0 .35em .9em #0006;
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-shadow:0 1px 6px color-mix(in srgb,var(--t2) 60%,transparent)}
+.tier svg{flex:none;filter:drop-shadow(0 0 .35em var(--t1))}
+.tier b{font-weight:800;line-height:1}
+.tier::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 35%,#ffffff6b 50%,#fff0 65%);transform:translateX(-130%);animation:tierShine 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes tierShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.tier[data-i="6"]{color:#fff;background:linear-gradient(120deg,#ff7eb3cc,#ff9f45cc,#ffd86bcc,#7ee8c7cc,#6aa8ffcc,#c58bffcc,#ff7eb3cc);background-size:240% 100%;animation:tierFlow 5s linear infinite;border-color:#ffffff80}
+@keyframes tierFlow{to{background-position:-240% 0}}
+@media (prefers-reduced-motion:reduce){.tier::after,.tier[data-i="6"]{animation:none}}
+
+/* 프로필 정보 줄 구분선 간격 */
+.pf-line .sp{opacity:.35;margin:0 .55em}
 </style>
 
 </head>
@@ -936,6 +977,10 @@ html,body{background:#000;min-height:100lvh}
   <section class="sheet" id="fsheet" aria-label="친구">
     <button class="grab" data-close="fsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="fbody"></div></section>
+
+  <section class="sheet" id="psheet" aria-label="내 프로필">
+    <button class="grab" data-close="psheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
+    <div id="pbody"></div></section>
 
   <section class="sheet" id="ssheet" aria-label="일일 목표">
     <button class="grab" data-close="ssheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
@@ -1238,7 +1283,7 @@ function ask(title,msg,ok,danger=true){
   return new Promise(res=>{
     document.querySelector("#cfm")?.remove();
     const d=document.createElement("div"); d.id="cfm"; d.className="cfm";
-    d.innerHTML=`<div class="cfm-bg"></div><div class="cfm-card" role="alertdialog" aria-modal="true"><div class="cfm-t">${esc(title)}</div>${msg?`<p class="cfm-m">${esc(msg)}</p>`:""}<div class="cfm-a"><button data-r="0">취소</button><button data-r="1" class="${danger?"d":""}">${esc(ok)}</button></div></div>`;
+    d.innerHTML=`<div class="cfm-bg"></div><div class="cfm-card" role="alertdialog" aria-modal="true"><div class="cfm-t">${esc(title)}</div>${msg?`<p class="cfm-m">${esc(msg)}</p>`:""}<div class="cfm-a"><button data-r="0">취소</button><button data-r="1" class="${danger?"dg":""}">${esc(ok)}</button></div></div>`;
     $(".app").appendChild(d); void d.offsetWidth; d.classList.add("on");
     let done=false; const fin=v=>{if(done)return; done=true; document.removeEventListener("keydown",kd); d.classList.remove("on"); d.classList.add("out"); setTimeout(()=>d.remove(),260); res(v)};
     const kd=e=>{if(e.key==="Escape")fin(false)}; document.addEventListener("keydown",kd);
@@ -1339,10 +1384,24 @@ function stats(){
 }
 const SW=(id,on,t,d)=>`<button class="xr" data-sw="${id}"><div><b>${t}</b><small>${d}</small></div><span class="sw${on?" on":""}"></span></button>`;
 let wipeArm=0;
+// 친구에게 보이는 내 프로필 미리보기 (친구 프로필 화면과 같은 모양)
+function drawMyProf(){
+  const B=$("#pbody"); if(!B)return;
+  const p=mkPub(), ps=pstats(p), T=(l,v)=>`<div class="ac-t"><small>${l}</small><b>${v}</b></div>`;
+  const V=[fmt(p.dayCount||0)+"일차","총 "+fmt(p.total||0)+"회","총 "+fd(p.time||0)];
+  let h=`<h1>내 프로필</h1><p class="ac-hint" style="margin:-.4em .2em 1em">${L.acct?"친구에게 이렇게 보여요":"로그인하면 친구에게 이렇게 보여요"}</p>
+    <div class="glass xg ac pfc">${tierBadge(p.total||0)}<div class="ac-h"><div class="pf-top"><span class="av ac-av${avCls(p.pic)}"${avStyle(p.pic)}>${esc((p.nick||"?").slice(0,1).toUpperCase())}</span>
+      <div class="pf-info"><b class="pf-name">${esc(cut8(p.nick))}</b><small class="ac-id">#${esc(devId(L.uid))}</small><div class="pf-line">${V.join('<span class="sp">|</span>')}</div></div></div></div>
+    <div class="ac-g">${T("오늘",fmt(ps.today))}${T("이번 주",fmt(ps.week))}${T("이번 달",fmt(ps.month))}${T("누적 횟수",fmt(p.total||0))}</div>
+    <div class="ac-g" style="margin-top:.6em">${T("현재 연속",ps.streak+"일")}${T("최장 연속",(p.bestStreak||0)+"일")}${T("하루 최고",fmt(p.bestDay||0))}${T("한 세트 최고",fmt(p.bestSet||0))}</div></div>`;
+  const R=Array.isArray(p.recent)?p.recent:[];
+  if(R.length)h+=`<p class="xl">최근 기록</p>`+R.map(s=>{const d=new Date(s.t);return `<div class="glass it"><div class="l"><span class="num">${+s.n||0}</span><div><b>푸쉬업</b><small>${d.getMonth()+1}월 ${d.getDate()}일 ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div></div><span class="chip">${+s.sec||0}초</span></div>`}).join("");
+  B.innerHTML=h;
+}
 function drawSet(){
   const s=stats(), B=$("#xbody"), C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
   const kb=(()=>{try{return Math.max(1,Math.round((localStorage.getItem(K)||"").length/1024))}catch{return 0}})();
-  B.innerHTML=`<h1>설정</h1>
+  B.innerHTML=`<div class="xh"><h1>설정</h1><button class="gear xpf" id="xPf" aria-label="친구에게 보이는 내 프로필"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg></button></div>
   ${acctHTML()}
   <p class="xl">나의 기록</p>
   <div class="xst">${C(fmt(s.total),"누적 횟수")}${C(fmt(s.days)+"일","운동한 날")}${C(fmt(s.bestDay),"하루 최고")}${C(fmt(s.bestSet),"한 세트 최고")}
@@ -1404,7 +1463,7 @@ document.querySelectorAll(".sheet").forEach(S=>{
     S.style.transform=`translateY(${dy}px)`;
     if(!alone)return;
     Hm.style.opacity=p; Hm.style.filter=`blur(${6*(1-p)}px)`; Hm.style.transform=`translateY(${-7*(1-p)}%) scale(${.93+.07*p})`;
-    Bar.style.opacity=p; Bar.style.transform=`translateY(${2*(1-p)}em) scale(${.96+.04*p})`;
+    Bar.style.transform=`translateY(${2*(1-p)}em) scale(${.96+.04*p})`;
   };
   const clear=()=>{for(const e of [S,Hm,Bar])["transition","transform","opacity","filter"].forEach(k=>e.style[k]="")};
   S.addEventListener("touchstart",e=>{
@@ -1797,6 +1856,7 @@ async function setPhoto(f){
 }
 function bindAcct(){
   setSyncUI();
+  $("#xPf")&&($("#xPf").onclick=()=>{drawMyProf();$("#psheet").scrollTop=0;open("psheet")});
   const pi=$("#xPicIn"); $("#xPic")&&($("#xPic").onclick=()=>pi.click());
   pi&&(pi.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)setPhoto(f)});
   $("#xPicDel")&&($("#xPicDel").onclick=()=>{delete L.avatar;commit();pushPub();pushAll();drawSet();toast("프로필 사진을 지웠어요")});
@@ -2034,6 +2094,11 @@ function onAuthChange(){
   if(L.acct){loadF();pushPub()} else if(frOpen())drawF();
   if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
 }
+// ── 등급: 총 푸쉬업 개수 기준 · 프로필 우측 상단 알약 ──
+const TIERS=[[0,"브론즈","#f0a368","#a8602a"],[500,"실버","#eef2f8","#9ba7ba"],[2000,"골드","#ffe28a","#e3a417"],[5000,"플래티넘","#a6f5e8","#3dc4b2"],[10000,"다이아","#a8d4ff","#5f8fff"],[30000,"마스터","#e6bcff","#a650ff"],[100000,"레전드","#ffb3d1","#ff8a3d"]];
+const tierOf=n=>{n=+n||0;let i=0;TIERS.forEach((t,k)=>{if(n>=t[0])i=k});const t=TIERS[i],nx=TIERS[i+1];return{i,name:t[1],c1:t[2],c2:t[3],next:nx?{name:nx[1],left:nx[0]-n}:null}};
+const GEM='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor"/><path d="M2 9h20M9 3l-2 6 5 12M15 3l2 6-5 12" stroke="rgba(0,0,0,.3)" fill="none" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+const tierBadge=n=>{const t=tierOf(n);return `<span class="tier" data-i="${t.i}" style="--t1:${t.c1};--t2:${t.c2}" title="총 푸쉬업 기준 등급">${GEM}<b>${t.name}</b></span>`};
 // 친구에게 보여줄 내 요약
 function mkPub(){
   const by={}, cut=key(Date.now()-90*864e5); L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)by[k]=(by[k]||0)+s.n});
@@ -2117,10 +2182,10 @@ function drawFProf(B){
   const C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
   const lx=LVX[f.uid], lo=LVOLD[f.uid];
   const T=(l,v)=>`<div class="ac-t"><small>${l}</small><b>${v}</b></div>`;
-  const V=has?[fmt(p.goal||0)+"회",fmt(p.dayCount||0)+"일",fd(p.time||0),p.first?ymd(k2d(p.first)):"-"]:[], Z=v=>`<span>· ${v}</span>`;
+  const V=has?[fmt(p.dayCount||0)+"일차","총 "+fmt(p.total||0)+"회","총 "+fd(p.time||0)]:[];
   let h=`<button class="back" id="fBack">${BACK}이전</button>
-    <div class="glass xg ac pfc"><div class="ac-h"><div class="pf-top"><span class="av ac-av${avCls(p.pic)}${f.live?" live":""}${lx==="on"?" on-in":lx==="off"?" on-out":""}"${avStyle(p.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span>
-      <div class="pf-info"><b class="pf-name">${esc(cut8(fName(f)))}</b><small class="ac-id">#${esc(devId(f.uid))}</small><div class="pf-line">${V.map(Z).join("   ")}</div></div></div></div>`;
+    <div class="glass xg ac pfc">${has?tierBadge(p.total||0):""}<div class="ac-h"><div class="pf-top"><span class="av ac-av${avCls(p.pic)}${f.live?" live":""}${lx==="on"?" on-in":lx==="off"?" on-out":""}"${avStyle(p.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span>
+      <div class="pf-info"><b class="pf-name">${esc(cut8(fName(f)))}</b><small class="ac-id">#${esc(devId(f.uid))}</small><div class="pf-line">${V.join('<span class="sp">|</span>')}</div></div></div></div>`;
   if(f.live)h+=`<div class="glass pf-live${lx==="on"?" in":""}">${flame(f.n,f.paused)}<b class="${lx?"fx-t":""}">${liveTxt(f)}</b></div>`;
   else if(lx==="off"&&lo)h+=`<div class="glass pf-live out" id="pfOut">${flame(lo.n,lo.paused)}<b>${liveTxt(lo)}</b></div>`;
   if(!has)h+=`<p class="ac-hint" style="text-align:center;line-height:1.6">아직 공유된 기록이 없어요.<br>친구가 앱을 열면 여기에 나타나요.</p></div>`;
@@ -2170,12 +2235,40 @@ async function refreshHome(){
 }
 const lvLetter=f=>esc((fName(f)||"?").slice(0,1).toUpperCase());
 // 숫자가 1씩 빠르게 올라가듯 바뀜 (처음 그릴 땐 바로 표시)
+const ODH=1.1;
+const odSnap=(c,p)=>{c.r.style.transition="none";c.r.style.transform=`translateY(${-p*ODH}em)`;c.pos=p;void c.r.offsetWidth;c.r.style.transition=""};
+// 숫자를 자리마다 세로로 돌려서 보여줌 (anim=false 면 바로 표시, up=false 면 거꾸로 돌아감)
+const odo=(el,str,anim,up)=>{
+  const ch=[...str], isD=c=>c>="0"&&c<="9", sig=ch.map(c=>isD(c)?"#":c).join(""), ds=ch.filter(isD).map(Number);
+  if(el._sig!==sig){
+    const old=(el._cols||[]).map(c=>c.pos%10), nd=ds.length; let k=0;
+    el._sig=sig; el._cols=[]; el.textContent=""; el.setAttribute("aria-label",str);
+    ch.forEach(c=>{
+      if(!isD(c)){const t=document.createElement("span");t.setAttribute("aria-hidden","true");t.textContent=c;el.appendChild(t);return}
+      const w=document.createElement("span"), r=document.createElement("span"), oi=old.length-(nd-k);
+      w.className="od";w.setAttribute("aria-hidden","true");r.className="odr";
+      r.innerHTML=Array.from({length:30},(_,n)=>`<i>${n%10}</i>`).join("");
+      const st=anim&&oi>=0?old[oi]:ds[k], col={r,pos:st};
+      r.style.transform=`translateY(${-st*ODH}em)`;
+      r.addEventListener("transitionend",e=>{if(e.target===r&&col.pos>=10)odSnap(col,col.pos%10)});
+      w.appendChild(r);el.appendChild(w);el._cols.push(col);k++});
+    void el.offsetWidth;
+  }else el.setAttribute("aria-label",str);
+  el._cols.forEach((col,i)=>{
+    const d=ds[i], cd=col.pos%10;
+    if(!anim){if(col.pos!==d)odSnap(col,d);return}
+    if(d===cd)return;
+    let np;
+    if(up){if(col.pos>=20)odSnap(col,col.pos-10); const b=col.pos-col.pos%10; np=d>cd?b+d:b+10+d}
+    else{if(col.pos<10)odSnap(col,col.pos+10); const b=col.pos-col.pos%10; np=d<cd?b+d:b-10+d}
+    col.pos=np; col.r.style.transform=`translateY(${-np*ODH}em)`});
+};
+// 숫자가 바뀔 때: 바뀌는 자리만 위로 굴러감 (처음 그릴 땐 바로 표시)
 const cntTo=(el,to,f)=>{
   const from=el._v; el._v=to; clearInterval(el._tw);
-  if(from==null||from===to||matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=f(to);return}
-  const dir=to>from?1:-1, diff=Math.abs(to-from), step=Math.max(1,Math.ceil(diff/30)), ms=Math.max(16,Math.min(60,600/Math.ceil(diff/step)));
-  let v=from; el.textContent=f(v);
-  el._tw=setInterval(()=>{v+=dir*step; if(dir>0?v>=to:v<=to){v=to;clearInterval(el._tw)} el.textContent=f(v)},ms);
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches, str=f(to);
+  if(from==null||from===to||rm){odo(el,str,false,true);return}
+  odo(el,str,true,to>from);
 };
 let socLiveFirst=true, socGFirst=true;
 const rmAnim=e=>e.addEventListener("animationend",ev=>{if(ev.target===e)e.classList.remove("in")});
@@ -2190,7 +2283,7 @@ function renderSocLive(){
   const first=socLiveFirst&&!!FRD;
   list.forEach(f=>{let e=have.get(f.uid);
     if(!e){e=document.createElement("button");e.className="lrow"+(first?" in":"");e.dataset.lu=f.uid;
-      e.innerHTML='<span class="av"></span><b></b><span class="fw"></span><span class="ln"></span>';
+      e.innerHTML='<span class="av"></span><b></b><span class="fw"></span><span class="ln gone"></span>';
       if(first)rmAnim(e);
       e.onclick=()=>{const q=(FRD.friends||[]).find(x=>x.uid===e.dataset.lu); if(!q)return; frm="prof";fru=q.username;pfAnim=true;drawF();open("fsheet");$("#fsheet").scrollTop=0;loadF()}}
     const live=!!f.live, av=e.querySelector(".av"), fw=e.querySelector(".fw"), ln=e.querySelector(".ln");
@@ -2200,12 +2293,16 @@ function renderSocLive(){
     e.querySelector("b").textContent=fName(f);
     if(live){
       const t=fireOf(f.n);
+      clearTimeout(fw._c);fw._c=0;clearTimeout(ln._c);ln._c=0;
       if(fw.dataset.s!=="1"){fw.innerHTML=flame(f.n,f.paused);fw.dataset.s="1"}
+      fw.classList.add("on");ln.classList.remove("gone");
       const fl=fw.firstChild; fl.dataset.t=fw.dataset.t=fireTier(f.n); fw.style.setProperty("--fc",t[1]); fl.style.setProperty("--fc",t[1]); fl.style.setProperty("--fd",t[2]+"s"); fl.classList.toggle("pz",!!f.paused);
       ln.style.color=t[1];
-      if(f.paused){clearInterval(ln._tw);ln._v=null;ln.textContent="휴식"} else cntTo(ln,+f.n||0,v=>fmt(v)+"회");
+      if(f.paused){clearInterval(ln._tw);ln._v=null;ln._sig=null;ln._cols=null;ln.textContent="휴식"} else cntTo(ln,+f.n||0,v=>fmt(v)+"회");
     }else{
-      fw.innerHTML="";fw.dataset.s="";clearInterval(ln._tw);ln._v=null;ln.textContent="";ln.style.color="";
+      fw.classList.remove("on");ln.classList.add("gone");
+      if(!fw._c)fw._c=setTimeout(()=>{fw._c=0;if(!fw.classList.contains("on")){fw.innerHTML="";fw.dataset.s=""}},700);
+      if(!ln._c)ln._c=setTimeout(()=>{ln._c=0;if(ln.classList.contains("gone")){clearInterval(ln._tw);ln._v=null;ln._sig=null;ln._cols=null;ln.textContent="";ln.style.color=""}},600);
     }
     box.appendChild(e)});
   // 순서가 바뀌면 부드럽게 이동
@@ -2272,7 +2369,7 @@ function renderSoc(onlyDots){
     if(!e){e=document.createElement("div");e.className="hr"+(first?" in":"");e.dataset.ru=r.uid;
       e.innerHTML='<span class="av hav"></span><span class="n"></span><i class="lvd"></i><span class="num"></span>';
       if(first)rmAnim(e)}
-    e.classList.toggle("me",me); e.classList.toggle("lv",!me&&lvSet.has(r.uid));
+    e.classList.toggle("me",me); e.classList.toggle("hlv",!me&&lvSet.has(r.uid));
     e.dataset.rk=sc>0&&i<3?String(i+1):"0";   // 1·2·3등은 줄 전체를 금·은·동으로 채움
     setAv(e.querySelector(".hav"),me?L.avatar:(r.pic||friendPic(r.uid)),(me?(L.nick||"나"):(r.name||"?")).slice(0,1).toUpperCase());
     e.querySelector(".n").textContent=(r.name||"이름 없음")+(me?" (나)":"");
