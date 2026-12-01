@@ -120,7 +120,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.93);filter:blur(14px)}}
 .pill,.gear,.hbtn,.set,.start,.acts button,.gc,.rk,.seg button,.back,.chip{transition:transform .35s cubic-bezier(.32,.72,0,1),background .3s,color .3s}
 .pill:active,.gear:active,.hbtn:active,.set:active,.start:active,.acts button:active,.gc:active,.rk:active{transform:scale(.95)}
-#arc{transition:stroke-dasharray 1s cubic-bezier(.32,.72,0,1)}
+#arc{transition:stroke-dasharray 1s cubic-bezier(.32,.72,0,1),opacity .4s}
 .rk .b i{transition:width .9s cubic-bezier(.32,.72,0,1)}
 .rk .rc{animation:fi .4s cubic-bezier(.32,.72,0,1)}
 #gbody.fade{animation:fi .45s cubic-bezier(.32,.72,0,1)}
@@ -346,7 +346,7 @@ button.xr:active{background:#ffffff0d}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.12)}100%{transform:translate(-6vmax,10vmax) scale(.95)}}
 
 .glass{background:linear-gradient(180deg,#ffffff1c,#ffffff09);
- -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+ -webkit-backdrop-filter:blur(26px) saturate(100%);backdrop-filter:blur(26px) saturate(100%);
  border:1px solid #ffffff21;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -1px 0 #ffffff0d,0 .7em 2em #0000004d}
 .glass::before{background:linear-gradient(155deg,#ffffff24 0,#ffffff00 38%),radial-gradient(120% 60% at 100% 100%,#ffffff0d,#fff0 60%)}
 .hero .stats{background:#ffffff0a;border-top:1px solid #ffffff12}
@@ -362,7 +362,7 @@ button.xr:active{background:#ffffff0d}
 
 /* 버튼 */
 .start,.next,.cb,.nset,.go.from{background:linear-gradient(180deg,#ffffff2b,#ffffff10);border:1px solid #ffffff2e;
- -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+ -webkit-backdrop-filter:blur(22px) saturate(100%);backdrop-filter:blur(22px) saturate(100%);
  box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #ffffff12,0 .6em 1.6em #00000059}
 .cb:active{background:#ffffff4d}
 .cb.on{background:#fff;color:#111}
@@ -380,11 +380,72 @@ button.xr:active{background:#ffffff0d}
 
 /* 운동 화면 · 결과 카드 */
 .wo{background:radial-gradient(120% 72% at 50% 50%,#040405 0,#0b0b0e 36%,#16161c 72%,#1e1e26 100%)}
-.sc{border-color:#ffffff24;background:#ffffff0a;-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%)}
+.sc{border-color:#ffffff24;background:#ffffff0a;-webkit-backdrop-filter:blur(26px) saturate(100%);backdrop-filter:blur(26px) saturate(100%)}
 .s1{background:linear-gradient(180deg,#ffffff1f,#ffffff12)}
 .s2{background:#ffffff0d}
 .s3{background:#ffffff06}
 @media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+
+/* ── 아이패드: 화면 전체를 꽉 채움 ── */
+@media (min-width:600px) and (min-aspect-ratio:3/5){
+ :root{--u:min(calc(100vw/600),calc(100svh/860))}
+ .app,.bar{width:100vw}
+ .home{padding-left:1.4em;padding-right:1.4em;gap:1em}
+ .row{gap:1em}
+ .sheet{padding-left:1.4em;padding-right:1.4em}
+ .sum{padding:0 max(1.5em,calc(50% - 16em))}
+ .toast{bottom:calc(env(safe-area-inset-bottom) + 7.5em)}
+}
+/* 가로 아이패드: 왼쪽 오늘 카드, 오른쪽 이번 주 · 목표 */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ :root{--u:min(calc(100vw/1000),calc(100svh/720))}
+ .home{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:1em;row-gap:1em;padding-left:1.6em;padding-right:1.6em}
+ .top{grid-column:1/-1}
+ .hero{grid-column:1;grid-row:2/4;min-height:0}
+ .hero .big .num{font-size:5em}
+ .week{grid-column:2;grid-row:2}
+ .row{grid-column:2;grid-row:3;min-height:0}
+}
+
+/* ── 창 열고 닫기: 모든 요소가 같은 시간 · 같은 곡선으로 한 번에 ── */
+:root{--ez:cubic-bezier(.32,.72,0,1);--t-in:.56s;--t-out:.46s}
+/* 시트 */
+.sheet{transition:transform var(--t-out) var(--ez),visibility 0s var(--t-out)}
+.sheet.open{transition:transform var(--t-in) var(--ez),visibility 0s}
+.sheet>*,.sheet.open>*{opacity:1;transition:none}
+.sheet.open #sbody>*,.sheet.open #xbody>*{animation:none}
+#gbody.fade{animation:fi var(--t-in) var(--ez)}
+/* 뒤의 홈: 시트와 같은 곡선으로 살짝 뒤로 물러나며 흐려짐 */
+.home{transition:transform var(--t-out) var(--ez),opacity var(--t-out) var(--ez),filter var(--t-out) var(--ez),--m var(--t-out) var(--ez)}
+.app.so .home{transform:translateY(-7%) scale(.93);opacity:0;filter:blur(6px);--m:12%;
+ transition:transform var(--t-in) var(--ez),opacity var(--t-in) var(--ez),filter var(--t-in) var(--ez),--m var(--t-in) var(--ez)}
+/* 하단 버튼도 같이 */
+.bar{transition:opacity var(--t-out) var(--ez),transform var(--t-out) var(--ez)}
+.app.so .bar{opacity:0;transform:translateY(2em) scale(.96);transition:opacity var(--t-in) var(--ez),transform var(--t-in) var(--ez)}
+/* 안의 막대·링도 같은 속도 */
+.rk .b i{transition:width var(--t-in) var(--ez)}
+#arc{transition:stroke-dasharray var(--t-in) var(--ez),opacity var(--t-in) var(--ez)}
+/* 운동 화면 · 준비 화면 · 결과 카드 */
+.wo.on{animation:woin var(--t-in) var(--ez)}
+.wo.out{animation:woout var(--t-out) var(--ez) forwards}
+.pre::before,.pt,.pm,.go{transition-duration:var(--t-in);transition-timing-function:var(--ez)}
+.pre.in .pt{transition-delay:0s}
+.sum{transition:visibility 0s var(--t-out)}
+.sum::before{transition:opacity var(--t-out) var(--ez)}
+.sum>*{transition:transform var(--t-out) var(--ez),opacity var(--t-out) var(--ez),filter var(--t-out) var(--ez)}
+.sum.on::before{transition:opacity var(--t-in) var(--ez)}
+.sum.on>*,.sum.on>:nth-child(2),.sum.on>:nth-child(3){transition:transform var(--t-in) var(--ez),opacity var(--t-in) var(--ez),filter var(--t-in) var(--ez);transition-delay:0s}
+/* 열리는 창은 화면 전체를 채움 */
+.sheet{position:fixed;inset:0;width:100vw;height:100dvh}
+.sheet .seg,.sheet .acts,.gs-save,.sheet .gc,.sheet .rk,.sheet .it,.sheet .fld,.sheet .gs-card,.sheet .xg,.sheet .xst{width:100%}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet.open,.home,.app.so .home,.bar,.app.so .bar{transition:none}}
+
+/* ── 배경: 검정 바탕 + 흰빛이 군데군데 천천히 움직임 ── */
+.bg{background:#000}
+.bg i:nth-child(1){width:80vmax;height:80vmax;left:-32vmax;top:-30vmax;background:radial-gradient(closest-side,#ffffff2e,#ffffff00)}
+.bg i:nth-child(2){width:62vmax;height:62vmax;right:-30vmax;top:22%;background:radial-gradient(closest-side,#ffffff24,#ffffff00)}
+.bg i:nth-child(3){width:74vmax;height:74vmax;left:-20vmax;bottom:-40vmax;background:radial-gradient(closest-side,#ffffff1f,#ffffff00)}
+.bg i:nth-child(4){width:38vmax;height:38vmax;right:2vmax;bottom:12%;background:radial-gradient(closest-side,#ffffff1a,#ffffff00)}
 </style>
 
 </head>
@@ -400,7 +461,18 @@ button.xr:active{background:#ffffff0d}
     <section class="glass week"><div class="h"><span>이번 주</span><span class="fire"><svg width="16" height="18" viewBox="0 0 16 18" fill="#fff"><path d="M8 0c.6 3-3.400 4.600-3.400 8.400 0 1 .4 1.800 1.100 2.300C5.500 9 6.300 8 7 7.400c.1 1.400 1.800 1.900 1.800 3.400 0 .6-.3 1.100-.8 1.500 2.300-.4 3.800-2.200 3.800-4.400C11.800 5 9 3.200 8 0zM8 18c-3.300 0-5.600-2.400-5.600-5.200 0-1.300.5-2.300 1.100-3.100.1 2.700 2.300 4 4.500 4s3.900-1.300 3.900-3.300c1.100.9 1.700 2.200 1.700 3.200C13.600 15.600 11.300 18 8 18z" transform="scale(.9)"/></svg><span id="streak">0</span></span></div>
       <div class="days" id="days"></div></section>
     <div class="row">
-      <section class="glass goal"><svg viewBox="0 0 100 100"><g transform="rotate(135 50 50)" fill="none" stroke-linecap="round"><circle cx="50" cy="50" r="42" stroke="#000" stroke-width="14" stroke-dasharray="197.92 999"/><circle cx="50" cy="50" r="42" stroke="#2c2c2e" stroke-width="10" stroke-dasharray="197.92 999"/><circle id="arc" cx="50" cy="50" r="42" stroke="#fff" stroke-width="10" stroke-dasharray="0 999"/></g><g id="knob" style="transform:rotate(135deg)"><circle cx="92" cy="50" r="6.4" fill="#fff"/></g></svg>
+      <section class="glass goal"><svg viewBox="0 0 100 100" class="ring" aria-hidden="true"><defs>
+ <filter id="rIn" x="-15%" y="-15%" width="130%" height="130%"><feOffset in="SourceAlpha" dy="1.5" result="o1"/><feGaussianBlur in="o1" stdDeviation="1.1" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="e1"/><feFlood flood-color="#000" flood-opacity=".9"/><feComposite in2="e1" operator="in" result="sh"/>
+  <feOffset in="SourceAlpha" dy="-1" result="o2"/><feGaussianBlur in="o2" stdDeviation=".7" result="b2"/><feComposite in="SourceAlpha" in2="b2" operator="out" result="e2"/><feFlood flood-color="#fff" flood-opacity=".22"/><feComposite in2="e2" operator="in" result="hl"/>
+  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/><feMergeNode in="hl"/></feMerge></filter>
+ <filter id="rUp" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="g"/><feFlood flood-color="#fff" flood-opacity=".22"/><feComposite in2="g" operator="in" result="glow"/>
+  <feOffset in="SourceAlpha" dy="1.1" result="d"/><feGaussianBlur in="d" stdDeviation=".9" result="db"/><feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="db" operator="in" result="drop"/>
+  <feOffset in="SourceAlpha" dy="-1.1" result="o3"/><feGaussianBlur in="o3" stdDeviation=".8" result="b3"/><feComposite in="SourceAlpha" in2="b3" operator="out" result="e3"/><feFlood flood-color="#000" flood-opacity=".16"/><feComposite in2="e3" operator="in" result="shade"/>
+  <feMerge><feMergeNode in="glow"/><feMergeNode in="drop"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter>
+ <linearGradient id="rG" gradientUnits="userSpaceOnUse" x1="50" y1="8" x2="50" y2="92"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#141414"/></linearGradient>
+ <linearGradient id="rF" gradientUnits="userSpaceOnUse" x1="22" y1="12" x2="80" y2="88"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f1f2f6"/><stop offset="1" stop-color="#c9ccd6"/></linearGradient></defs>
+ <path d="M21.72 78.28A40 40 0 1 1 78.28 78.28" fill="none" stroke="url(#rG)" stroke-width="13" stroke-linecap="round" filter="url(#rIn)" opacity=".78"/>
+ <path id="arc" d="M21.72 78.28A40 40 0 1 1 78.28 78.28" pathLength="100" fill="none" stroke="url(#rF)" stroke-width="8.6" stroke-linecap="round" stroke-dasharray="0 200" filter="url(#rUp)" style="opacity:0"/></svg>
         <div class="c"><span class="num" id="gv">0</span><small id="gt">/ 30</small></div><small class="lb">일일 목표</small></section>
       <button class="glass set" id="goalBtn"><svg class="lk" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12zm0 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg><b>목표 바꾸기</b><small>하루 목표 횟수를 정해요</small></button>
     </div>
@@ -413,15 +485,15 @@ button.xr:active{background:#ffffff0d}
     <h1>운동 기록</h1><div id="list"></div></section>
 
   <section class="sheet" id="xsheet" aria-label="설정">
-    <button class="grab" data-close="xsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11l10-8 10 8"/></svg></button>
+    <button class="grab" data-close="xsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="xbody"></div></section>
 
   <section class="sheet" id="gsheet" aria-label="그룹">
-    <button class="grab" data-close="gsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11l10-8 10 8"/></svg></button>
+    <button class="grab" data-close="gsheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="gbody"></div></section>
 
   <section class="sheet" id="ssheet" aria-label="일일 목표">
-    <button class="grab" data-close="ssheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11l10-8 10 8"/></svg></button>
+    <button class="grab" data-close="ssheet" aria-label="닫기"><svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 3l10 8 10-8"/></svg></button>
     <div id="sbody">
       <h1>일일 목표</h1>
       <div class="glass gs-card">
@@ -503,7 +575,7 @@ function render(){
   let k=0,d=new Date(y,m,dt); if(!has.has(key(d)))d.setDate(d.getDate()-1);
   while(has.has(key(d))){k++;d.setDate(d.getDate()-1)} $("#streak").textContent=k;
   const g=L.goal; tw($("#gv"),today); $("#gt").textContent="/ "+fmt(g);
-  {const f=Math.min(1,today/g);requestAnimationFrame(()=>requestAnimationFrame(()=>{$("#arc").style.strokeDasharray=`${f*197.92} 999`;$("#knob").style.transform=`rotate(${135+f*270}deg)`}))}
+  {const f=Math.min(1,today/g),A=$("#arc");requestAnimationFrame(()=>requestAnimationFrame(()=>{A.style.strokeDasharray=`${f*100} 200`;A.style.opacity=f>0?1:0}))}
   const by={}; [...S].reverse().forEach(s=>(by[key(s.t)]??=[]).push(s));
   const ks=Object.keys(by).sort((a,b)=>b-a);
   $("#list").innerHTML=ks.length?ks.map(k=>{const A=by[k],d=new Date(A[0].t),isT=+k===key(now);
@@ -516,34 +588,48 @@ render();
 const app=$(".app"), open=id=>{$("#"+id).classList.add("open");app.classList.add("so")}, shut=id=>{$("#"+id).classList.remove("open");if(!document.querySelector(".sheet.open"))app.classList.remove("so"); if(id==="gsheet")leaveView()};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
 $("#hist").onclick=()=>open("sheet");
-// ── 홈 화면 탄성 스크롤: 내용이 화면에 꼭 맞아도 손가락을 따라 부드럽게 늘어났다가 되돌아감 ──
+// ── 홈 화면 탄성 스크롤: 끌 때와 돌아올 때 같은 스프링 곡선 ──
+// 손을 떼는 순간의 속도를 그대로 이어받아 조금 더 갔다가, 같은 감쇠 스프링으로 부드럽게 돌아옴
 (()=>{
-  const H=$("#home"); let y0=0,base=0,pull=0,dir=0,act=false,id=null;
+  const H=$("#home"); let y0=0,base=0,pull=0,dir=0,act=false,id=null,raf=0,vel=0,lt=0;
   const D=()=>H.clientHeight||innerHeight;
-  const rb=x=>{const d=D(),a=Math.abs(x);return Math.sign(x)*(1-1/(a*.55/d+1))*d};          // iOS식 저항 곡선
-  const inv=p=>{const d=D(),a=Math.min(Math.abs(p),d*.98);return Math.sign(p)*d*(1/(1-a/d)-1)/.55};
+  const rb=x=>{const d=D(),a=Math.abs(x);return Math.sign(x)*(1-1/(a*.5/d+1))*d};           // 당길수록 덜 따라오는 저항
+  const inv=p=>{const d=D(),a=Math.min(Math.abs(p),d*.98);return Math.sign(p)*d*(1/(1-a/d)-1)/.5};
   const set=v=>{pull=v;H.style.translate=Math.abs(v)<.05?"":`0 ${v.toFixed(2)}px`};
-  const now=()=>{const t=getComputedStyle(H).translate;return t&&t!=="none"?parseFloat(t.split(" ")[1]||0):0};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0};
+  const K=120, C=2*Math.sqrt(K);                                                             // 임계 감쇠: 튕기지 않고 매끈하게
+  function spring(v0){
+    stop(); if(RM){set(0);return}
+    let x=pull, v=Math.max(-2400,Math.min(2400,v0)), t=performance.now();
+    const f=now=>{
+      const dt=Math.min(.034,(now-t)/1e3); t=now;
+      for(let i=0;i<6;i++){const h=dt/6; v+=(-K*x-C*v)*h; x+=v*h}
+      if(Math.abs(x)<.1&&Math.abs(v)<4){set(0);raf=0;return}
+      set(x); raf=requestAnimationFrame(f);
+    };
+    raf=requestAnimationFrame(f);
+  }
   H.addEventListener("touchstart",e=>{
     if(e.touches.length>1||app.classList.contains("so")){id=null;return}
-    const t=e.touches[0]; id=t.identifier; y0=t.clientY;
-    const cur=now(); H.style.transition="none"; set(cur);
-    base=cur?inv(cur):0; dir=Math.sign(cur); act=!!cur;
+    stop(); const t=e.touches[0]; id=t.identifier; y0=t.clientY; lt=performance.now(); vel=0;
+    base=pull?inv(pull):0; dir=Math.sign(pull); act=!!pull;
   },{passive:true});
   H.addEventListener("touchmove",e=>{
     if(id===null)return; const t=[...e.touches].find(x=>x.identifier===id); if(!t)return;
     const raw=t.clientY-y0+base, max=H.scrollHeight-H.clientHeight;
     if(!act){
       if((raw>0&&H.scrollTop<=0)||(raw<0&&H.scrollTop>=max-1)){act=true;dir=Math.sign(raw)}
-      else{y0=t.clientY;base=0;return}                                               // 중간에서는 기본 스크롤
+      else{y0=t.clientY;base=0;return}
     }
-    if(Math.sign(raw)!==dir){set(0);act=false;y0=t.clientY;base=0;return}             // 반대로 끌면 다시 기본 스크롤
-    if(e.cancelable)e.preventDefault(); set(rb(raw));
+    if(Math.sign(raw)!==dir){set(0);act=false;y0=t.clientY;base=0;vel=0;return}
+    if(e.cancelable)e.preventDefault();
+    const now=performance.now(), np=rb(raw), dt=Math.max(8,now-lt);
+    vel=vel*.5+.5*((np-pull)/dt*1000); lt=now; set(np);
   },{passive:false});
-  const end=()=>{if(id===null)return; id=null; act=false;
-    if(pull){H.style.transition="translate .62s cubic-bezier(.16,1,.3,1)";set(0)}};
+  const end=()=>{if(id===null)return; id=null;
+    if(performance.now()-lt>90)vel=0;                                                       // 멈췄다가 놓으면 속도 없음
+    act=false; if(pull)spring(vel)};
   H.addEventListener("touchend",end); H.addEventListener("touchcancel",end);
-  H.addEventListener("transitionend",e=>{if(e.propertyName==="translate"&&!pull)H.style.transition=""});
 })();
 
 // ── 일일 목표 시트 ──
@@ -689,7 +775,7 @@ function drawForm(B){
 }
 function drawG(anim=true){
   const B=$("#gbody");
-  if(anim){B.classList.remove("fade");void B.offsetWidth;B.classList.add("fade")}
+  if(anim&&$("#gsheet").classList.contains("open")){B.classList.remove("fade");void B.offsetWidth;B.classList.add("fade")}   // 창이 올라오는 중엔 내용이 따로 움직이지 않게
   if(!sbOK()){B.innerHTML=`<h1>그룹</h1><p class="empty-msg">그룹을 쓰려면 파일 상단의 SB_URL, SB_KEY에<br>Supabase 정보를 넣어주세요.</p>`;return}
   if(!cur&&gm!=="list")return drawForm(B);
   if(!cur){
@@ -813,7 +899,6 @@ pushAll();
 
 // ── 운동 ──
 let fl, stream, wake, running=false, manual=false, lo=null, hi=null, sm=null, st="up", lastCount=-1e9, lastT=-1, sess=0;
-let raw3=[], hist=[], prev=null, downAt=0, shakeUntil=0, lostAt=0, msgState="", msgUntil=0, accOn=false;
 let sets=[0], setAct=[0], cs=0, paused=false, ending=false, act=0, rest=0, mark=0, t0w=0, wx=null, pos=null, last=null, tmShown="";
 const v=$("#v"), W=$("#wo"), msg=t=>$("#st").textContent=t;
 const pad=n=>String(n).padStart(2,"0");
@@ -825,7 +910,7 @@ const anim=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(
 
 async function model(){
   if(fl)return; const {FaceLandmarker,FilesetResolver}=await import(MP+"/vision_bundle.mjs"); const f=await FilesetResolver.forVisionTasks(MP+"/wasm");
-  const o=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numFaces:1});
+  const o=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numFaces:1,minFaceDetectionConfidence:.3,minFacePresenceConfidence:.3,minTrackingConfidence:.3});
   try{fl=await FaceLandmarker.createFromOptions(f,o("GPU"))}catch{fl=await FaceLandmarker.createFromOptions(f,o("CPU"))}
 }
 function ui(){
@@ -853,11 +938,11 @@ function setWx(){$("#wT").textContent=wx?wx.t+"°C":"--";$("#wH").textContent=wx
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let phase="idle", prepP=null, prepMsg="";
 function resetRun(){
-  sets=[0];setAct=[0];cs=0;paused=false;ending=false;act=0;rest=0;lo=hi=null;resetTrack();shakeUntil=0;lastCount=-1e9;lostAt=0;msgState="";manual=false;wx=null;pos=null;running=false;tmShown="";prepMsg="";
+  sets=[0];setAct=[0];cs=0;paused=false;ending=false;act=0;rest=0;lo=hi=null;resetTrack();resetRange();shakeUntil=0;lastCount=-1e9;lostAt=0;msgState="";manual=false;wx=null;pos=null;running=false;tmShown="";prepMsg="";
   W.classList.remove("out","bright");W.classList.toggle("cam",!!L.cam);$("#cam").classList.toggle("on",!!L.cam);$("#sun").classList.remove("on");$("#tmv").textContent="00:00.00";msg("");ui();
 }
 // ── 카메라: 처음 실행할 때 한 번만 권한을 묻고, 이후엔 같은 스트림을 다시 씀 ──
-const CAMOPT={video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false};
+const CAMOPT={video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false};
 let camP=null;
 const camLive=()=>!!stream&&stream.getVideoTracks().some(t=>t.readyState==="live");
 function getCam(){
@@ -921,7 +1006,7 @@ function loop(){
   flush();
   if(!paused&&!manual&&fl&&v.currentTime!==lastT){lastT=v.currentTime;
     const t=performance.now(), p=fl.detectForVideo(v,t).faceLandmarks[0];
-    if(p){lostAt=0;track(p,t)} else lose(t);
+    frame(p||null,t);
   }
   const s=fmtT(act); if(s!==tmShown){tmShown=s;$("#tmv").textContent=s}
   requestAnimationFrame(loop);
@@ -930,10 +1015,26 @@ function count(){
   if(!running||paused||ending)return; sets[cs]++; ui();
   anim($("#cn"),"bump"); anim($("#blob"),"pulse"); vib(12);
 }
-// ── 카운트 엔진: 얼굴 크기 변화로 세되, 기기 흔들림·떨림은 걸러냄 ──
-const SHAKE_ACC=8, MINREL=.1, MINREP=550, MINDWELL=150;
-function resetTrack(){sm=null;raw3=[];hist=[];prev=null;st="up"}
-// 최근 값들이 (eps 이상) 위아래로 몇 번 꺾였는지 — 진짜 푸시업은 짧은 시간에 많아야 1~2번
+// ── 카운트 엔진 v3: 얼굴 크기 + 카메라 밝기(근접 감지)를 함께 사용 ──
+// 브라우저는 근접 센서를 쓸 수 없어서, 얼굴이 가까워지면 화면이 어두워지고 얼굴이 화면을 벗어나는 것을
+// 근접 신호로 사용함. 흔들림 판정은 진짜 푸시업을 놓치지 않도록 확실한 경우에만.
+const SHAKE_ACC=8, MINREP=450, MINDWELL=120, NEAR_KEEP=700;
+const lc=document.createElement("canvas"); lc.width=32; lc.height=24;
+const lx=lc.getContext("2d",{willReadFrequently:true});
+function luma(){
+  try{lx.drawImage(v,0,0,32,24); const d=lx.getImageData(0,0,32,24).data; let s=0;
+    for(let i=0;i<d.length;i+=4)s+=d[i]*.299+d[i+1]*.587+d[i+2]*.114; return s/(d.length/4)}catch{return null}
+}
+// 최근 최저·최고를 따라가며 0(멀리)~1(가까이) 위치를 돌려줌. 폭이 min보다 작으면 null
+function Range(min){return{lo:null,hi:null,
+  feed(x){if(this.lo===null){this.lo=this.hi=x;return null}
+    this.lo=x<this.lo?x:this.lo+(x-this.lo)*.003; this.hi=x>this.hi?x:this.hi+(x-this.hi)*.003;
+    const r=this.hi-this.lo; return r<min?null:Math.max(0,Math.min(1,(x-this.lo)/r))},
+  reset(){this.lo=this.hi=null}}}
+const FR=Range(.3), DR=Range(.12);       // 얼굴 크기 35%↑ 변화(고개 끄덕임 제외), 밝기 12%↑ 변화부터 인정
+let raw3=[], fsm=null, dsm=null, hist=[], prev=null, downAt=0, shakeUntil=0, lostAt=0, nearAt=-1e9, lastPh=0, msgState="", msgUntil=0, accOn=false;
+function resetTrack(){raw3=[];fsm=dsm=null;hist=[];prev=null;st="up";nearAt=-1e9;lastPh=0}
+function resetRange(){FR.reset();DR.reset()}
 function zig(h,eps){
   let n=0,d=0,e=h[0].m;
   for(let i=1;i<h.length;i++){const x=h[i].m;
@@ -942,40 +1043,49 @@ function zig(h,eps){
     else{if(x<e)e=x;else if(x>e+eps){n++;d=1;e=x}}}
   return n;
 }
-function shaken(t){shakeUntil=t+800;lo=hi=null;resetTrack();msg("기기가 흔들려서 세지 않았어요");msgState="shake";msgUntil=t+1200}
-function lose(t){
-  if(!lostAt)lostAt=t;
-  if(t-lostAt>1200&&(prev||sm!==null))resetTrack();
-  if(msgState!=="lost"){msg("얼굴이 화면에 보이지 않아요");msgState="lost"}
+function say(k,t){
+  const T={shake:"기기가 흔들려서 세지 않았어요",lost:"얼굴이 화면에 보이지 않아요"};
+  if(k){if(msgState!==k){msg(T[k]);msgState=k} msgUntil=t+1200}
+  else if(msgState&&t>msgUntil){msg("");msgState=""}
 }
-function track(p,t){
-  // 가속도계가 흔들림을 알려준 동안은 세지 않고 기준도 다시 잡음
-  if(!L.noShake&&t<shakeUntil){
-    if(msgState!=="shake"){msg("기기가 흔들려서 세지 않았어요");msgState="shake"}
-    msgUntil=shakeUntil+400; lo=hi=null; resetTrack(); return;
+function shaken(t){shakeUntil=t+700;st="up";fsm=null;say("shake",t)}   // 흔들림 기록은 유지 → 계속 흔들면 계속 막음
+function frame(p,t){
+  const lu=luma(), dk=lu==null?null:-Math.log(Math.max(2,lu));
+  let ph=null;
+  if(p){
+    lostAt=0;
+    let x0=1,x1=0,y0=1,y1=0;
+    for(const q of p){if(q.x<x0)x0=q.x;if(q.x>x1)x1=q.x;if(q.y<y0)y0=q.y;if(q.y>y1)y1=q.y}
+    const vw=v.videoWidth||640, vh=v.videoHeight||480, mn=Math.min(vw,vh);
+    const sz=Math.sqrt(Math.max(1,(x1-x0)*vw*(y1-y0)*vh))/mn;               // 얼굴 전체 크기 (기울거나 일부 가려져도 안정)
+    const c=Math.log(sz), cx=(x0+x1)/2*vw/mn, cy=(y0+y1)/2*vh/mn;
+    raw3.push(c); if(raw3.length>3)raw3.shift();
+    const m=[...raw3].sort((a,b)=>a-b)[raw3.length>>1];
+    if(!L.noShake&&prev&&lastPh<.5){                                          // 멀리 있을 때만: 한 프레임에 크게 튀면 흔들림
+      const dt=Math.max(.008,(t-prev.t)/1e3);
+      if(Math.hypot(cx-prev.cx,cy-prev.cy)>.6*sz||Math.abs(m-prev.m)/dt>10)return shaken(t);
+    }
+    prev={t,m,cx,cy};
+    hist.push({t,m}); while(t-hist[0].t>700)hist.shift();
+    if(!L.noShake&&hist.length>6&&zig(hist,.07)>=3)return shaken(t);         // 0.7초 안에 3번 이상 떨림
+    if(!L.noShake&&t<shakeUntil){st="up";fsm=null;say("shake",t);return}
+    fsm=fsm===null?m:fsm+(m-fsm)*.5;
+    ph=FR.feed(fsm); if(ph!==null&&ph>.6)nearAt=t;
+  }else{
+    if(!lostAt)lostAt=t; raw3=[]; prev=null;
+    if(!L.noShake&&t<shakeUntil){st="up";say("shake",t);return}
+    if(t-nearAt<NEAR_KEEP)ph=1;                                               // 너무 가까워서 얼굴이 안 잡힘 = 내려간 상태
   }
-  const vw=v.videoWidth||640, vh=v.videoHeight||480, a=p[234], b=p[454], n=p[1];
-  const w=Math.hypot((b.x-a.x)*vw,(b.y-a.y)*vh)/vw, cx=n.x, cy=n.y*vh/vw;   // 얼굴 폭(기울어져도 안정) · 얼굴 중심
-  raw3.push(w); if(raw3.length>3)raw3.shift();
-  const m=[...raw3].sort((x,y)=>x-y)[raw3.length>>1];                         // 3프레임 중앙값: 한 프레임짜리 튐 제거
-  if(msgState==="lost"||(msgState==="shake"&&t>msgUntil)){msg("");msgState=""}
-  if(prev){
-    const dt=Math.max(.008,(t-prev.t)/1e3);
-    if(Math.hypot(cx-prev.cx,cy-prev.cy)/m>.3||Math.abs(m-prev.m)/prev.m/dt>4.5)if(!L.noShake)return shaken(t);   // 위치·크기가 비정상적으로 급변
+  if(dk!=null){
+    dsm=dsm===null?dk:dsm+(dk-dsm)*.4;
+    const dph=DR.feed(dsm);
+    if(ph===null&&!p&&dph!==null)ph=dph;                                      // 얼굴이 안 잡히면 밝기 변화(카메라 근접)로 판단
   }
-  prev={t,m,cx,cy};
-  hist.push({t,m}); while(t-hist[0].t>700)hist.shift();
-  if(!L.noShake&&hist.length>5&&zig(hist,m*.03)>=3)return shaken(t);                      // 0.7초 안에 3번 이상 떨림
-  sm=sm===null?m:sm+(m-sm)*.45; const s=sm;
-  if(lo===null){lo=hi=s;return}
-  lo=s<lo?s:lo+(s-lo)*.004; hi=s>hi?s:hi+(s-hi)*.004;
-  const r=hi-lo; if(r<hi*MINREL)return;                                      // 움직임 폭이 너무 작으면 무시
-  $("#ind").style.setProperty("--ph",Math.max(0,Math.min(1,(s-lo)/r)).toFixed(2));
-  if(st==="up"){if(s>lo+r*.7){st="down";downAt=t}}
-  else if(s<lo+r*.35){
-    st="up";
-    if(t-downAt>=MINDWELL&&t-lastCount>=MINREP){lastCount=t;count()}
-  }
+  if(ph===null){if(!p&&t-lostAt>1200)say("lost",t);else say(null,t);return}
+  say(null,t);
+  lastPh=ph; $("#ind").style.setProperty("--ph",ph.toFixed(2));
+  if(st==="up"){if(ph>.65){st="down";downAt=t}}
+  else if(ph<.35){st="up"; if(t-downAt>=MINDWELL&&t-lastCount>=MINREP){lastCount=t;count()}}
 }
 // 기기를 손으로 흔들거나 부딪히면 가속도계로 한 번 더 걸러냄 (권한이 없으면 영상 판정만 사용)
 const onMotion=e=>{
@@ -994,7 +1104,7 @@ async function armMotion(id){
   }catch{}
 }
 function cleanup(){running=false;sess++;removeEventListener("devicemotion",onMotion);accOn=false;parkCam();wake?.release?.().catch(()=>{});wake=null}
-function closeWo(){phase="idle";W.classList.add("out");setTimeout(()=>W.classList.remove("on","out"),450)}
+function closeWo(){phase="idle";W.classList.add("out");setTimeout(()=>W.classList.remove("on","out"),460)}
 
 function finish(){
   flush(); const t=tot(), now=Date.now(); cleanup();
