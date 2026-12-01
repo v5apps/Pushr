@@ -114,8 +114,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6.5em);transform:translate(-50%,2em);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.32,.72,0,1);padding:.8em 1.3em;border-radius:2em;font-size:.88em;font-weight:600;z-index:20;white-space:nowrap;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-.home>*{animation:rise .8s cubic-bezier(.32,.72,0,1) both}
-.home>:nth-child(2){animation-delay:.05s}.home>:nth-child(3){animation-delay:.1s}.home>:nth-child(4){animation-delay:.15s}.home>:nth-child(5){animation-delay:.2s}
+.hm1{flex:none;height:100%;min-height:0;display:flex;flex-direction:column;gap:inherit}   /* 기존 카드 영역: 원래 한 화면 높이 그대로 */
+.hm1>*,.home>.soc{animation:rise .8s cubic-bezier(.32,.72,0,1) both}
+.hm1>:nth-child(2){animation-delay:.05s}.hm1>:nth-child(3){animation-delay:.1s}.hm1>:nth-child(4){animation-delay:.15s}.home>.soc{animation-delay:.2s}
 .bar{animation:rise .8s .3s cubic-bezier(.32,.72,0,1) backwards;transition:opacity .2s}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.93);filter:blur(14px)}}
 .pill,.gear,.hbtn,.set,.start,.acts button,.gc,.rk,.seg button,.back,.chip{transition:transform .35s cubic-bezier(.32,.72,0,1),background .3s,color .3s}
@@ -270,7 +271,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 html,body{overflow:hidden;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%}
 .app{overflow:clip}
-.home,.sheet{overscroll-behavior-y:contain}
+.sheet{overscroll-behavior-y:contain}
+.home{overscroll-behavior-y:none}
 .bar{position:fixed;left:0;right:0;width:min(100vw,calc(var(--u)*540));margin:0 auto}
 .bar::before{content:"";position:absolute;left:0;right:0;bottom:calc(-1em - env(safe-area-inset-bottom));height:7.5em;z-index:-1;pointer-events:none;
  background:linear-gradient(#0000,#000c 55%,#000 85%)}
@@ -392,7 +394,7 @@ button.xr:active{background:#ffffff0d}
  :root{--u:min(calc(100vw/600),calc(100svh/860))}
  .app,.bar{width:100vw}
  .home{padding-left:1.4em;padding-right:1.4em;gap:1em}
- .row{gap:1em}
+ .row,.soc{gap:1em}
  .sheet{padding-left:1.4em;padding-right:1.4em}
  .sum{padding:0 max(1.5em,calc(50% - 16em))}
  .toast{bottom:calc(env(safe-area-inset-bottom) + 7.5em)}
@@ -400,7 +402,9 @@ button.xr:active{background:#ffffff0d}
 /* 가로 아이패드: 왼쪽 오늘 카드, 오른쪽 이번 주 · 목표 */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
  :root{--u:min(calc(100vw/1000),calc(100svh/720))}
- .home{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:1em;row-gap:1em;padding-left:1.6em;padding-right:1.6em}
+ .home{padding-left:1.6em;padding-right:1.6em}
+ .sq{aspect-ratio:auto;min-height:0}
+ .hm1{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:1em;row-gap:1em}
  .top{grid-column:1/-1}
  .hero{grid-column:1;grid-row:2/4;min-height:0}
  .hero .big .num{font-size:5em}
@@ -504,7 +508,94 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
 .gc .l{display:flex;align-items:center;gap:.8em}.gc .l b{display:block}
 .chip.off{background:#ffffff1f;color:#fff}.two{display:flex;gap:.4em}
 .pf{display:flex;align-items:center;gap:1em;margin:.4em .2em 1em}.pf h1{margin:0;font-size:1.7em}.pf small{color:var(--mut);font-weight:600}
-.pf-live{display:flex;align-items:center;padding:1em 1.2em;border-radius:1.5em;margin-bottom:.8em;color:#3ddc84}
+.pf-live{display:flex;align-items:center;padding:1em 1.2em;border-radius:1.5em;margin-bottom:.8em;color:#3ddc84;overflow:hidden}
+/* 운동 중 표시 켜짐/꺼짐 전환 */
+@keyframes avOn{0%{box-shadow:0 0 0 2px #000,0 0 0 2px #3ddc8400;transform:scale(.9)}55%{transform:scale(1.07)}100%{box-shadow:0 0 0 2px #000,0 0 0 4px #3ddc84;transform:none}}
+@keyframes avOff{from{box-shadow:0 0 0 2px #000,0 0 0 4px #3ddc84}to{box-shadow:0 0 0 2px #0000,0 0 0 4px #3ddc8400}}
+@keyframes fxT{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+@keyframes pfIn{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:0;transform:translateY(-.4em)}to{opacity:1;max-height:5em;padding-top:1em;padding-bottom:1em;margin-bottom:.8em;transform:none}}
+@keyframes pfOut{from{opacity:1;max-height:5em;padding-top:1em;padding-bottom:1em;margin-bottom:.8em}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:0;transform:translateY(-.4em)}}
+.av.on-in{animation:avOn .6s var(--ez) both}
+.av.on-out{animation:avOff .5s ease both}
+.fx-t{animation:fxT .45s var(--ez) both}
+.pf-live.in{animation:pfIn .55s var(--ez) both}
+.pf-live.out{animation:pfOut .45s var(--ez) forwards;pointer-events:none}
+/* 홈 · 그룹 순위 + 운동 중인 친구: 목표 줄과 같은 2열 정사각 카드 */
+.soc{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.soc.sync .sq{aspect-ratio:auto;height:var(--rowh)}   /* 일일 목표 · 목표 바꾸기 카드와 같은 세로 길이 */
+.sq{aspect-ratio:1;min-width:0;padding:1em;border-radius:2em;display:flex;flex-direction:column;overflow:hidden;text-align:left;position:relative}
+.sq>*{position:relative;z-index:1}
+.sh,.sl-h{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:700;margin-bottom:.55em;min-height:1.9em}
+.shn{display:flex;align-items:center;min-width:0}.shn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-h{justify-content:flex-start;color:#3ddc84}.sl-h small{margin-left:auto;color:var(--mut);font-weight:700}
+.hper{flex:none;font-size:.72em;font-weight:800;padding:.4em .85em;border-radius:1em;background:var(--chip);color:#fff}
+.hper:active{transform:scale(.92)}
+#socG{display:flex;flex-direction:column;flex:1;min-height:0}
+.hl,.sl-b{display:flex;flex-direction:column;gap:.15em;flex:1;min-height:0;position:relative}
+.hr,.lrow{display:flex;align-items:center;gap:.55em;width:100%;padding:.4em .5em;border-radius:1em;text-align:left;font-size:.92em}
+.hr.me{background:#ffffff1a}
+.hr .p{width:1.5em;text-align:center;font-weight:800;flex:none}
+.hr .n,.lrow b{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hr .num,.lrow .ln{font-weight:800;flex:none}.lrow .ln{font-size:.9em;transition:color .6s}
+.hr .lvd{display:none;width:.5em;height:.5em;border-radius:50%;background:#3ddc84;flex:none;animation:lvp 1.6s ease-in-out infinite}
+.hr.lv .lvd{display:block}
+.lrow{transition:transform .35s var(--ez),opacity .35s,max-height .4s var(--ez),padding .4s;max-height:3em}
+.lrow:active{transform:scale(.96)}
+.lrow .av{width:1.9em;height:1.9em;font-size:.85em}
+@keyframes rowIn{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+.hr.in{animation:rowIn .45s var(--ez) both}
+@keyframes lrIn{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;transform:translateY(.7em) scale(.94)}to{opacity:1;max-height:3em;padding-top:.4em;padding-bottom:.4em;transform:none}}
+.lrow.in{animation:lrIn .65s var(--ez) .2s both}
+.lrow.lo{opacity:0;transform:scale(.9);max-height:0;padding-top:0;padding-bottom:0;overflow:hidden;pointer-events:none}
+.hr.lo{opacity:0;transform:scale(.96);transition:opacity .3s,transform .3s}
+.soc-h{color:var(--mut);font-size:.85em;font-weight:600;line-height:1.5;text-align:center;margin:auto 0}
+#socLe{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;opacity:0;transition:opacity .2s;pointer-events:none}
+#socLe.on{opacity:1;transition:opacity .5s .4s}   /* 켜질 땐 줄이 사라진 뒤에, 꺼질 땐 바로 */
+#socLe small{display:block;margin-top:.5em;font-size:.82em;opacity:.7}
+/* 불타는 표시: 운동 횟수 구간마다 색이 달라지고, 운동하는 동안 계속 일렁임 */
+.fl{width:1.3em;height:1.3em;flex:none;overflow:visible;color:var(--fc,#ffb020);filter:drop-shadow(0 0 .3em currentColor);transition:color .7s ease,opacity .5s;transform-origin:50% 92%;animation:flk var(--fd,1.2s) ease-in-out infinite alternate}
+.fl .fo{fill:currentColor}.fl .fi{fill:#fff;opacity:.85;transform-origin:50% 100%;animation:flc calc(var(--fd,1.2s)*.7) ease-in-out infinite alternate}
+.fl.pz{opacity:.5;animation-duration:2.2s}
+@keyframes flk{0%{transform:scale(1,1) rotate(-3deg)}30%{transform:scale(.93,1.1) rotate(2deg)}65%{transform:scale(1.05,.95) rotate(-2deg)}100%{transform:scale(.96,1.08) rotate(3deg)}}
+@keyframes flc{from{transform:scale(1,.9);opacity:.7}to{transform:scale(.85,1.12);opacity:.95}}
+@keyframes flIg{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+.lrow.in .fl{animation:flIg .7s cubic-bezier(.34,1.56,.64,1) .3s both,flk var(--fd,1.2s) ease-in-out 1s infinite alternate}
+.lv-t .fl,.pf-live .fl{width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.22em}
+.pf-live .fl{width:1.4em;height:1.4em}
+@media (prefers-reduced-motion:reduce){.av.on-in,.av.on-out,.fx-t,.pf-live.in,.pf-live.out,.hr.in,.lrow.in,.fl,.fl .fi,.lrow.in .fl{animation-duration:.01s;animation-iteration-count:1}.lrow,#socLe,.fl{transition-duration:.01s}}
+
+/* 화면 아래 검은 영역 제거: 배경이 보이는 영역보다 아래까지 이어지게 하고, 바탕색도 검정 대신 배경 톤으로 */
+html,body{background:#0b0b0c}
+.bg{inset:0 0 -60vh 0;height:auto}
+/* 운동 시작 · 기록 버튼을 조금 아래로 */
+.bar{bottom:calc(env(safe-area-inset-bottom)*.4 + .4em)}
+
+/* 겹쳐 열린 시트: 아래 시트는 숨겨서 내용이 비치지 않게 (일일 목표 등) */
+.sheet.open{transition:transform var(--t-in) var(--ez),opacity .3s ease,visibility 0s}
+.sheet.open.under{opacity:0;pointer-events:none;transition:transform var(--t-in) var(--ez),opacity .25s ease .3s,visibility 0s}
+/* 프로필 사진 */
+.av.ph{background-size:cover;background-position:center;color:transparent}
+.av.hav{width:1.9em;height:1.9em;font-size:.8em;flex:none}
+/* 설정 · 계정 카드 */
+.ac{padding:1.5em 1.1em 1.1em;text-align:center}
+.ac-h{display:flex;flex-direction:column;align-items:center;gap:.3em;position:relative;z-index:1}
+.ac-av{width:5.4em;height:5.4em;font-size:1.35em;position:relative;cursor:pointer;transition:transform .3s var(--ez)}.ac-av:active{transform:scale(.94)}
+.ac-cam{position:absolute;right:-.15em;bottom:-.1em;width:1.9em;height:1.9em;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:.5em;box-shadow:0 0 0 .22em #000}
+.ac-cam svg{width:1.5em;height:1.5em}
+.ac-nick{background:none;border:0;outline:0;color:#fff;text-align:center;font:inherit;font-weight:800;font-size:max(18px,1.4em);width:100%;max-width:12em;margin-top:.55em;padding:.1em .4em;border-radius:.7em;caret-color:#fff;transition:background .25s}
+.ac-nick:focus{background:#ffffff12}.ac-nick::placeholder{color:#ffffff4d}
+.ac-id{color:var(--mut);font-weight:600;font-size:.82em}
+.ac-rm{font-size:.74em;font-weight:700;color:var(--mut);padding:.45em .9em;border-radius:1em;background:var(--chip);margin-top:.35em}
+.ac-g{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-top:1.2em;position:relative;z-index:1}
+.ac-t{background:#ffffff0d;border:1px solid #ffffff14;border-radius:1.3em;padding:.95em .6em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;min-width:0;transition:transform .3s var(--ez),background .25s}
+.ac-t:active{transform:scale(.96);background:#ffffff1a}
+.ac-t small{margin:0;color:var(--mut);font-size:.72em;font-weight:700}
+.ac-t b{font-size:1.2em;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-t b em{font-style:normal;font-size:.62em;color:var(--mut);margin-left:.2em;font-weight:700}
+.ac-t b.ac-s{font-size:.92em}
+.ac-out{display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;margin-top:.6em;padding:.9em;border-radius:1.3em;background:#ff5a5f14;position:relative;z-index:1;transition:transform .3s var(--ez)}
+.ac-out:active{transform:scale(.98)}.ac-out b,.ac-out .v{color:#ff5a5f;font-size:.92em;font-weight:700}.ac-out .v:empty{display:none}
+.ac-hint{color:var(--mut);font-size:.78em;margin:.9em 0 0;position:relative;z-index:1}
 </style>
 
 </head>
@@ -512,6 +603,7 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
 <div class="app">
   <div class="bg"><i></i><i></i><i></i><i></i></div>
   <main class="home" id="home">
+   <div class="hm1">
     <div class="top"><span class="logo">pushr</span>
       <div class="r"><button class="pill glass" id="grp" aria-label="그룹"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.5-3.200 3-5 6-5s5.500 1.800 6 5"/><circle cx="17" cy="9" r="2.400"/><path d="M17 14c2.200.2 3.600 1.700 4 4"/></svg>그룹</button>
         <button class="pill glass" id="frd" aria-label="친구"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.5-3 3-5 6-5s5 1.6 5.500 4.500M18 8v6M15 11h6"/></svg>친구<i class="fdot" id="fdot"></i></button>
@@ -535,6 +627,11 @@ button,.cb,.stage,.sheet,.home{touch-action:manipulation}
  <path id="arc" d="M21.72 78.28A40 40 0 1 1 78.28 78.28" pathLength="100" fill="none" stroke="url(#rF)" stroke-width="8.6" stroke-linecap="round" stroke-dasharray="0 200" filter="url(#rUp)" style="opacity:0"/></svg>
         <div class="c"><span class="num" id="gv">0</span><small id="gt">/ 30</small></div><small class="lb">일일 목표</small></section>
       <button class="glass set" id="goalBtn"><svg class="lk" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4a6 6 0 110 12 6 6 0 010-12zm0 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg><b>목표 바꾸기</b><small>하루 목표 횟수를 정해요</small></button>
+    </div>
+   </div>
+    <div class="soc" id="soc">
+      <section class="glass sq" id="socGc" role="button" aria-label="그룹 순위"><div id="socG"></div></section>
+      <section class="glass sq" id="socLc" aria-label="운동 중인 친구"><div class="sl-h"><span>운동 중</span><small id="socLn"></small></div><div class="sl-b"><div id="socLive" style="display:contents"></div><p class="soc-h" id="socLe">운동 중인 친구가 없습니다<small id="socLs"></small></p></div></section>
     </div>
   </main>
   <div class="bar"><button class="start" id="start">운동 시작</button>
@@ -640,6 +737,10 @@ addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault()});
 const vib=n=>{if(!L.noVib)try{navigator.vibrate?.(n)}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// 프로필 사진: 작은 JPEG 데이터 URL (다른 사람이 보낸 값은 형식을 확인한 뒤에만 사용)
+const okPic=p=>typeof p==="string"&&p.length<60000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p);
+const avCls=p=>okPic(p)?" ph":"", avStyle=p=>okPic(p)?` style="background-image:url(${p})"`:"";
+const setAv=(el,p,l)=>{if(!el)return; el.classList.toggle("ph",okPic(p)); el.style.backgroundImage=okPic(p)?`url(${p})`:""; el.textContent=l};
 let tt; const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
 
 // ── 운동 기록: 달력 + 목록 ──
@@ -696,52 +797,12 @@ function render(){
 }
 render();
 
-const app=$(".app"), open=id=>{$("#"+id).classList.add("open");app.classList.add("so")}, shut=id=>{$("#"+id).classList.remove("open");if(!document.querySelector(".sheet.open"))app.classList.remove("so"); if(id==="gsheet")leaveView()};
+let zc=5;
+const app=$(".app"), open=id=>{const el=$("#"+id); el.style.zIndex=++zc; el.classList.add("open");app.classList.add("so");stackSheets()}, shut=id=>{$("#"+id).classList.remove("open","under");if(!document.querySelector(".sheet.open"))app.classList.remove("so");stackSheets(); if(id==="gsheet")leaveView(); if(id==="gsheet"||id==="fsheet")setTimeout(()=>typeof refreshHome==="function"&&refreshHome(),300)};
+function stackSheets(){const o=[...document.querySelectorAll(".sheet.open")], top=o.reduce((m,e)=>(+e.style.zIndex||0)>(+(m&&m.style.zIndex)||0)?e:m,null); o.forEach(e=>e.classList.toggle("under",e!==top))}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
 $("#hist").onclick=()=>{const n=new Date();calY=n.getFullYear();calM=n.getMonth();selK=null;drawRec();$("#sheet").scrollTop=0;open("sheet")};
-// ── 홈 화면 탄성 스크롤: 끌 때와 돌아올 때 같은 스프링 곡선 ──
-// 손을 떼는 순간의 속도를 그대로 이어받아 조금 더 갔다가, 같은 감쇠 스프링으로 부드럽게 돌아옴
-(()=>{
-  const H=$("#home"); let y0=0,base=0,pull=0,dir=0,act=false,id=null,raf=0,vel=0,lt=0;
-  const D=()=>H.clientHeight||innerHeight;
-  const rb=x=>{const d=D(),a=Math.abs(x);return Math.sign(x)*(1-1/(a*.5/d+1))*d};           // 당길수록 덜 따라오는 저항
-  const inv=p=>{const d=D(),a=Math.min(Math.abs(p),d*.98);return Math.sign(p)*d*(1/(1-a/d)-1)/.5};
-  const set=v=>{pull=v;H.style.translate=Math.abs(v)<.05?"":`0 ${v.toFixed(2)}px`};
-  const stop=()=>{cancelAnimationFrame(raf);raf=0};
-  const K=120, C=2*Math.sqrt(K);                                                             // 임계 감쇠: 튕기지 않고 매끈하게
-  function spring(v0){
-    stop(); if(RM){set(0);return}
-    let x=pull, v=Math.max(-2400,Math.min(2400,v0)), t=performance.now();
-    const f=now=>{
-      const dt=Math.min(.034,(now-t)/1e3); t=now;
-      for(let i=0;i<6;i++){const h=dt/6; v+=(-K*x-C*v)*h; x+=v*h}
-      if(Math.abs(x)<.1&&Math.abs(v)<4){set(0);raf=0;return}
-      set(x); raf=requestAnimationFrame(f);
-    };
-    raf=requestAnimationFrame(f);
-  }
-  H.addEventListener("touchstart",e=>{
-    if(e.touches.length>1||app.classList.contains("so")){id=null;return}
-    stop(); const t=e.touches[0]; id=t.identifier; y0=t.clientY; lt=performance.now(); vel=0;
-    base=pull?inv(pull):0; dir=Math.sign(pull); act=!!pull;
-  },{passive:true});
-  H.addEventListener("touchmove",e=>{
-    if(id===null)return; const t=[...e.touches].find(x=>x.identifier===id); if(!t)return;
-    const raw=t.clientY-y0+base, max=H.scrollHeight-H.clientHeight;
-    if(!act){
-      if((raw>0&&H.scrollTop<=0)||(raw<0&&H.scrollTop>=max-1)){act=true;dir=Math.sign(raw)}
-      else{y0=t.clientY;base=0;return}
-    }
-    if(Math.sign(raw)!==dir){set(0);act=false;y0=t.clientY;base=0;vel=0;return}
-    if(e.cancelable)e.preventDefault();
-    const now=performance.now(), np=rb(raw), dt=Math.max(8,now-lt);
-    vel=vel*.5+.5*((np-pull)/dt*1000); lt=now; set(np);
-  },{passive:false});
-  const end=()=>{if(id===null)return; id=null;
-    if(performance.now()-lt>90)vel=0;                                                       // 멈췄다가 놓으면 속도 없음
-    act=false; if(pull)spring(vel)};
-  H.addEventListener("touchend",end); H.addEventListener("touchcancel",end);
-})();
+// (홈 화면 탄성 스크롤 효과는 제거됨 — 기본 스크롤)
 
 // ── 일일 목표 시트 ──
 let gv=L.goal; const gIn=$("#gIn");
@@ -828,14 +889,20 @@ const normCode=s=>String(s||"").replace(/[^a-z0-9]/gi,"").toUpperCase();
 if(!L.uid){L.uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");save()}
 const setNick=n=>{n=String(n||"").trim().slice(0,12); if(n)L.nick=n; else L.nick||="나"; commit()};
 const addG=(c,name)=>{const g=L.groups.find(x=>x.c===c); if(g){if(g.name!==name){g.name=name;commit()}} else {L.groups.push({c,name});commit()}};
+let noPic=false;   // members 테이블에 pic 열이 없으면 이번 실행 동안은 사진을 빼고 보냄
 function mine(c){
   const days={}, cut=key(Date.now()-62*864e5);
   L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)days[k]=(days[k]||0)+s.n});
-  return {code:c,uid:L.uid,name:L.nick||"나",days,total:sum(L.sets),recent:L.sets.slice(-8).reverse(),upd:Date.now()};
+  const o={code:c,uid:L.uid,name:L.nick||"나",days,total:sum(L.sets),recent:L.sets.slice(-8).reverse(),upd:Date.now()};
+  if(okPic(L.avatar)&&!noPic)o.pic=L.avatar; return o;
 }
 // 내 기록 올리기: upsert, 고유키가 없으면 PATCH → 없을 때 INSERT로 대체
 async function push(c){
   const b=mine(c);
+  try{await push1(c,b)}
+  catch(e){if(b.pic&&/PGRST204|42703|column|pic/i.test(String(e&&e.message))){noPic=true;delete b.pic;await push1(c,b)} else throw e}
+}
+async function push1(c,b){
   try{await sb("members?on_conflict=code,uid",{method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:b})}
   catch(e){
     if(!/42P10|unique|exclusion|ON CONFLICT/i.test(e.message))throw e;
@@ -877,6 +944,7 @@ async function join(raw,nm){
   setNick(nm); await push(c); addG(c,g[0].name); openG(c,true); toast("‘"+g[0].name+"’에 참여했어요");
 }
 function openG(c,pushed){
+  L.hg=c; save();
   leaveView(); gm="list"; cur=c; drawG(true);
   (pushed?Promise.resolve():push(c).catch(()=>{})).then(()=>pull(true));
   pollT=setInterval(()=>document.hidden||pull(),4000); loadF();
@@ -907,7 +975,7 @@ function drawForm(B){
     try{
       if(gm==="new")await create(A.value,N.value);
       else if(gm==="join")await join(A.value,N.value);
-      else{setNick(N.value);pushAll();gm="list";fErr="";drawG(true);toast("이름을 바꿨어요")}
+      else{setNick(N.value);pushAll();gm="list";fErr="";drawG(true);toast("닉네임을 바꿨어요")}
       fErr="";
     }catch(e){fErr=why(e); if($("#fErr")){$("#fErr").textContent=fErr;go.disabled=false;go.textContent=label}}
     finally{busy=false}
@@ -940,7 +1008,7 @@ function drawG(anim=true){
    (gErr?`<p class="empty-msg">${esc(gErr)}</p><div class="acts" style="grid-template-columns:1fr"><button class="glass" id="gRetry">다시 시도</button></div>`
    :!loaded?`<p class="empty-msg">참여자를 불러오는 중…</p>`
    :R.length?R.map((r,i)=>{const sc=score(r,per),me=r.uid===L.uid,o=openU===r.uid,pc=sc/top*100;
-     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span><span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span>${me?"":fIcon(r.uid)}<span class="num">${fmt(sc)}</span></div>
+     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span>${avSm(r.uid,r,me)}<span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span>${me?"":fIcon(r.uid)}<span class="num">${fmt(sc)}</span></div>
       <div class="b"><i data-w="${pc}" style="width:${anim?0:pc}%"></i></div>`+
       (o?`<div class="rc">${(Array.isArray(r.recent)?r.recent:[]).length?r.recent.map(s=>{const d=new Date(s.t);return `<div><span>${d.getMonth()+1}/${d.getDate()}</span><span>${+s.n||0}회 · ${+s.sec||0}초</span></div>`}).join(""):`<div><span>아직 기록이 없어요</span></div>`}</div>`:"")+`</button>`}).join("")
    :`<p class="empty-msg">아직 참여자가 없어요.<br>코드를 친구에게 보내 보세요.</p>`)+
@@ -984,9 +1052,6 @@ function drawSet(){
     <div class="xr"><b>총 운동 시간</b><span class="v">${fd(s.time)}</span></div>
     <div class="xr"><b>속도</b><span class="v">${s.pace?s.pace+"회 / 분":"-"}</span></div>
     <div class="xr"><b>첫 기록</b><span class="v">${s.first?ymd(k2d(s.first)):"-"}</span></div></div>
-  <p class="xl">목표 · 프로필</p>
-  <div class="glass xg"><button class="xr" id="xGoal"><b>일일 목표</b><span class="v">${fmt(L.goal)}회 ›</span></button>
-    <label class="xr"><b>그룹에서 쓸 이름</b><input id="xNick" maxlength="12" placeholder="나" value="${esc(L.nick||"")}" enterkeyhint="done" autocomplete="off"></label></div>
   <p class="xl">운동</p>
   <div class="glass xg">${SW("cam",!!L.cam,"카메라 화면 보기","운동할 때 내 모습을 배경에 보여줘요")}
     ${SW("noShake",!L.noShake,"흔들림 거르기","기기가 흔들릴 때는 세지 않아요")}
@@ -1012,7 +1077,7 @@ function drawSet(){
   $("#xGoal").onclick=openGoal; bindAcct();
   const N=$("#xNick");
   N.addEventListener("keydown",e=>{if(e.key==="Enter")N.blur()});
-  N.addEventListener("change",()=>{const o=L.nick;setNick(N.value);N.value=L.nick;if(o!==L.nick){pushAll();toast("이름을 바꿨어요")}});
+  N.addEventListener("change",()=>{const o=L.nick;setNick(N.value);N.value=L.nick;if(o!==L.nick){pushAll();toast("닉네임을 바꿨어요")}});
   $("#xExp").onclick=exportImage;
   $("#xImp").onclick=()=>$("#xFile").click();
   $("#xFile").onchange=async e=>{
@@ -1096,8 +1161,8 @@ function ui(){
   $("#nset").classList.toggle("show",running&&!paused&&!ending&&n>0);
 }
 function newSet(){sets.push(0);setAct.push(0);cs++;anim($("#stage"),"swap")}
-function pause(){if(paused)return;flush();paused=true;ui()}
-function resume(fresh){flush();paused=false;if(fresh&&sets[cs]>0)newSet();resetTrack();ui()}
+function pause(){if(paused)return;flush();paused=true;ui();liveBump()}
+function resume(fresh){flush();paused=false;if(fresh&&sets[cs]>0)newSet();resetTrack();ui();liveBump()}
 function locate(){
   if(!navigator.geolocation)return;
   navigator.geolocation.getCurrentPosition(async p=>{pos=p.coords;
@@ -1192,7 +1257,7 @@ function loop(){
   requestAnimationFrame(loop);
 }
 function count(){
-  if(!running||paused||ending)return; sets[cs]++; ui();
+  if(!running||paused||ending)return; sets[cs]++; ui(); liveBump();
   anim($("#cn"),"bump"); anim($("#blob"),"pulse"); vib(12);
 }
 // ── 카운트 엔진 v3: 얼굴 크기 + 카메라 밝기(근접 감지)를 함께 사용 ──
@@ -1290,7 +1355,7 @@ function finish(){
   flush(); const t=tot(), now=Date.now(); cleanup();
   if(t>0){let acc=0;
     sets.forEach((n,i)=>{acc+=setAct[i]; if(n>0)L.sets.push({t:Math.min(now,t0w+acc),n,sec:Math.max(1,Math.round(setAct[i]/1000))})});
-    commit(); pushAll();
+    commit(); pushAll(); setTimeout(refreshHome,2000);
     const d=new Date(t0w);
     last={tot:t,date:pad(d.getMonth()+1)+"월 "+pad(d.getDate()),time:pad(d.getHours())+":"+pad(d.getMinutes()),act:fd(Math.round(act/1e3)),rest:fd(Math.round(rest/1e3)),sets:sets.filter(n=>n>0).join(", ")};
     $("#sN").textContent=t; $("#sN").style.fontSize=t>=1000?"3em":t>=100?"3.8em":"";
@@ -1344,7 +1409,7 @@ $("#ig").onclick=async()=>{
   },"image/png");
 };
 // ══ 계정 (이메일 없이 아이디 + 비밀번호) · 클라우드 저장 ══
-const CLOUD_KEYS=["sets","goal","nick","cam","noShake","noVib","noLive","groups","uid"];
+const CLOUD_KEYS=["sets","goal","nick","cam","noShake","noVib","noLive","groups","uid","avatar"];
 const cloudDoc=()=>{const d={mt:L.mt||0};CLOUD_KEYS.forEach(k=>{if(L[k]!==undefined)d[k]=L[k]});return d};
 let syncT=0, syncing=false, syncAgain=false, syncErr="", am="in", aErr="", aU="", aBusy=false, outArm=0;
 const normU=s=>String(s||"").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
@@ -1379,6 +1444,7 @@ function applyCloud(d,merge){
   else L.sets=A.sort((a,b)=>a.t-b.t);
   if(Number.isFinite(+d.goal)&&+d.goal>0)L.goal=Math.min(10000,Math.round(+d.goal));
   if(typeof d.nick==="string"&&d.nick)L.nick=d.nick.slice(0,12);
+  if(okPic(d.avatar))L.avatar=d.avatar;
   ["cam","noShake","noVib","noLive"].forEach(k=>{if(d[k]!==undefined)L[k]=!!d[k]});
   const gs=new Map(); (merge?[...L.groups,...(d.groups||[])]:(d.groups||[])).forEach(g=>{if(g&&g.c)gs.set(String(g.c),{c:String(g.c),name:String(g.name||"그룹")})}); L.groups=[...gs.values()];
   if(typeof d.uid==="string"&&d.uid)L.uid=d.uid;
@@ -1406,13 +1472,33 @@ function resetLocal(){
   render();
 }
 function acctHTML(){
-  if(!L.acct)return `<p class="xl">계정</p><div class="glass xg"><button class="xr" id="xAcc"><div><b>로그인 · 회원가입</b><small>이메일 없이 아이디만으로 기록을 보관해요</small></div><span class="v">›</span></button></div>`;
-  return `<p class="xl">계정</p><div class="glass xg"><div class="xr"><b>아이디</b><span class="v">${esc(L.acct.name)}</span></div>
-    <button class="xr" id="xSyncBtn"><b>저장 상태</b><span class="v" id="xSync"></span></button>
-    <button class="xr red" id="xOut"><b>로그아웃</b><span class="v"></span></button></div>`;
+  const a=L.acct, pic=L.avatar, nm=L.nick||"", ini=esc((nm||(a&&a.name)||"나").slice(0,1).toUpperCase());
+  const CAM='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>';
+  return `<p class="xl">계정</p><div class="glass xg ac">
+    <div class="ac-h"><button class="av ac-av${avCls(pic)}"${avStyle(pic)} id="xPic" aria-label="프로필 사진 바꾸기">${ini}<i class="ac-cam">${CAM}</i></button>
+      <input id="xNick" class="ac-nick" maxlength="12" placeholder="닉네임" value="${esc(nm)}" enterkeyhint="done" autocomplete="off" aria-label="닉네임">
+      <small class="ac-id">${a?"@"+esc(a.name):"로그인하지 않았어요"}</small>
+      ${okPic(pic)?`<button class="ac-rm" id="xPicDel">사진 지우기</button>`:""}</div>
+    <div class="ac-g"><button class="ac-t" id="xGoal"><small>일일 목표</small><b>${fmt(L.goal)}<em>회</em></b></button>
+      ${a?`<button class="ac-t" id="xSyncBtn"><small>저장 상태</small><b class="ac-s" id="xSync"></b></button>`:`<button class="ac-t" id="xAcc"><small>기록 보관</small><b class="ac-s">로그인</b></button>`}</div>
+    ${a?`<button class="ac-out" id="xOut"><b>로그아웃</b><span class="v"></span></button>`:`<p class="ac-hint">이메일 없이 아이디만으로 기록을 보관해요</p>`}
+    <input type="file" id="xPicIn" accept="image/*" hidden></div>`;
+}
+// 프로필 사진: 가운데를 정사각형으로 잘라 작게 줄인 뒤 저장 → 친구 · 그룹에게도 같은 사진으로 보임
+async function setPhoto(f){
+  try{
+    const url=URL.createObjectURL(f), im=new Image(); im.src=url; await im.decode();
+    const S=192, c=document.createElement("canvas"); c.width=c.height=S;
+    const m=Math.min(im.naturalWidth,im.naturalHeight); c.getContext("2d").drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S); URL.revokeObjectURL(url);
+    let q=.85, d=c.toDataURL("image/jpeg",q); while(d.length>30000&&q>.4){q-=.1;d=c.toDataURL("image/jpeg",q)}
+    L.avatar=d; commit(); pushPub(); pushAll(); drawSet(); toast("프로필 사진을 바꿨어요");
+  }catch{toast("사진을 불러오지 못했어요")}
 }
 function bindAcct(){
   setSyncUI();
+  const pi=$("#xPicIn"); $("#xPic")&&($("#xPic").onclick=()=>pi.click());
+  pi&&(pi.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)setPhoto(f)});
+  $("#xPicDel")&&($("#xPicDel").onclick=()=>{delete L.avatar;commit();pushPub();pushAll();drawSet();toast("프로필 사진을 지웠어요")});
   $("#xAcc")&&($("#xAcc").onclick=()=>{aErr="";am="in";drawAuth();$("#asheet").scrollTop=0;open("asheet");setTimeout(()=>$("#aU")?.focus({preventScroll:true}),400)});
   $("#xSyncBtn")&&($("#xSyncBtn").onclick=()=>{if(syncing)return; if(L.dirty)pushCloud(); else syncNow()});
   $("#xOut")&&($("#xOut").onclick=async()=>{
@@ -1557,8 +1643,40 @@ async function exportImage(){
 if(L.acct)syncNow();
 
 // ══ 친구 · 운동 중 표시 ══
-let FRD=null, FS={}, frm="list", fru=null, frErr="", frTick=0, frArm=0, frBusy=false, frPollId=0, liveT=0;
+let FRD=null, FS={}, frm="list", fru=null, frErr="", frTick=0, frArm=0, frBusy=false, frPollId=0, liveT=0, LVX={}, LVOLD={};   // LVX: 이번에 켜짐/꺼짐이 바뀐 친구 (uid→"on"|"off")
 const frOpen=()=>$("#fsheet").classList.contains("open");
+const friendPic=u=>{const f=FRD&&(FRD.friends||[]).find(x=>x.uid===u);return f&&f.pub&&f.pub.pic};
+const avSm=(u,r,me)=>{const pc=me?L.avatar:((r&&r.pic)||friendPic(u)), nm=me?(L.nick||"나"):((r&&r.name)||"?");
+  return `<span class="av hav${avCls(pc)}"${avStyle(pc)}>${esc(String(nm).slice(0,1).toUpperCase())}</span>`};
+// ══ 실시간 (Supabase Realtime Broadcast) ══
+// 데이터를 직접 보내지 않고 "바뀌었어요" 신호만 보냄 → 받은 쪽이 기존 RPC(로그인 토큰 검증)로 다시 읽음
+let rtWs=null, rtHb=0, rtT=0, rtOn=false, rtRef=0, rtRetry=0, kickT=0, liveBumpT=0, liveLast=0;
+const rtTopic=u=>"pushr-u-"+u;
+function rtClose(){clearInterval(rtHb);clearTimeout(rtT);rtHb=rtT=0;rtOn=false;const w=rtWs;rtWs=null;if(w){w.onopen=w.onclose=w.onerror=w.onmessage=null;try{w.close()}catch{}}}
+function rtConnect(){
+  if(!L.acct||!sbOK()||rtWs||document.hidden)return;
+  let w; try{w=new WebSocket(SB_URL.replace(/\/$/,"").replace(/^http/,"ws")+"/realtime/v1/websocket?apikey="+encodeURIComponent(SB_KEY)+"&vsn=1.0.0")}catch{return}
+  rtWs=w; const top="realtime:"+rtTopic(L.uid);
+  const tx=(t,ev,pl={})=>{try{w.send(JSON.stringify({topic:t,event:ev,payload:pl,ref:String(++rtRef)}))}catch{}};
+  w.onopen=()=>{tx(top,"phx_join",{config:{broadcast:{self:false,ack:false},presence:{key:""},private:false}}); rtHb=setInterval(()=>tx("phoenix","heartbeat"),25000)};
+  w.onmessage=e=>{let m; try{m=JSON.parse(e.data)}catch{return}
+    if(m.event==="phx_reply"&&m.topic===top){ if(m.payload&&m.payload.status==="ok"){rtOn=true;rtRetry=0;loadF()} }   // 연결(재연결)되면 놓친 변경 따라잡기
+    else if(m.event==="broadcast"&&m.topic===top)rtKick();
+    else if(m.event==="phx_close"||m.event==="phx_error")try{w.close()}catch{}};
+  w.onclose=()=>{if(rtWs!==w)return; rtWs=null;rtOn=false;clearInterval(rtHb);rtHb=0;
+    if(L.acct&&!document.hidden){rtRetry=Math.min(rtRetry+1,6);rtT=setTimeout(rtConnect,Math.min(30000,1000*2**rtRetry))}};
+}
+function rtKick(){clearTimeout(kickT);kickT=setTimeout(()=>loadF(),250)}     // 연속 신호는 묶어서 한 번만 읽기
+const relIds=()=>FRD?[...(FRD.friends||[]),...(FRD.incoming||[]),...(FRD.outgoing||[])].map(x=>x.uid).filter(Boolean):[];
+// 나와 관계된 사람(친구·받은/보낸 요청)에게 "새로고침 해" 신호. extra: 방금 관계가 끊긴 사람 등
+function nudge(extra=[]){
+  if(!L.acct||!sbOK())return;
+  const ids=new Set([...relIds(),...extra]); ids.delete(L.uid); if(!ids.size)return;
+  try{fetch(SB_URL.replace(/\/$/,"")+"/realtime/v1/api/broadcast",{method:"POST",keepalive:true,
+    headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+    body:JSON.stringify({messages:[...ids].map(u=>({topic:rtTopic(u),event:"nudge",payload:{},private:false}))})}).catch(()=>{})}catch{}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)rtClose(); else if(L.acct){rtConnect();loadF()}});
 async function frpc(fn,body={}){
   try{return await rpc(fn,{p_token:L.acct.token,...body})}
   catch(e){if(e?.session)syncFail(e);throw e}
@@ -1579,7 +1697,7 @@ async function fTap(uid){
   const s=FS[uid];
   if(s==="friend")return toast("이미 친구예요");
   if(s==="out")return toast("요청을 보냈어요. 수락을 기다리고 있어요");
-  try{const r=await frpc("pushr_friend_request",{p_uid:uid}); FS[uid]=r.state; toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); vib(8); loadF(true)}
+  try{const r=await frpc("pushr_friend_request",{p_uid:uid}); FS[uid]=r.state; toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); vib(8); loadF(true).then(()=>nudge([uid]))}
   catch(e){toast(authErr(e))}
 }
 function setFDot(){
@@ -1588,12 +1706,13 @@ function setFDot(){
   e.className="fdot"+(n?" on":"")+(lv?" live":""); e.textContent=n||"";
 }
 async function loadF(force){
-  if(!L.acct){FRD=null;FS={};setFDot();return}
+  if(!L.acct){FRD=null;FS={};setFDot();renderSocLive();return}
   try{
     const r=await frpc("pushr_friend_list"), ch=JSON.stringify(r)!==JSON.stringify(FRD);
+    if(FRD&&frOpen())(r.friends||[]).forEach(f=>{const o=(FRD.friends||[]).find(x=>x.uid===f.uid); if(o&&!!o.live!==!!f.live){LVX[f.uid]=f.live?"on":"off";LVOLD[f.uid]=o}});
     FRD=r; FS={}; frErr="";
     (r.incoming||[]).forEach(x=>x.uid&&(FS[x.uid]="in")); (r.outgoing||[]).forEach(x=>x.uid&&(FS[x.uid]="out")); (r.friends||[]).forEach(x=>x.uid&&(FS[x.uid]="friend"));
-    setFDot();
+    setFDot(); renderSocLive();
     if(ch||force){
       if(frOpen()&&frm!=="add")drawF();
       if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
@@ -1605,10 +1724,12 @@ async function loadF(force){
 }
 function startFPoll(){
   clearInterval(frPollId); if(!L.acct)return;
-  frPollId=setInterval(()=>{if(document.hidden||!L.acct)return; frTick++; if(frOpen()||frTick%4===0)loadF()},5000);
+  frPollId=setInterval(()=>{if(document.hidden||!L.acct)return; frTick++;
+    if(rtOn){if(frTick%(frOpen()?3:6)===0)loadF(); return}        // 실시간 연결 중: 가끔만 확인 (운동 중 만료 등)
+    if(frOpen()||frTick%4===0)loadF()},5000);
 }
 function onAuthChange(){
-  FRD=null;FS={};frm="list";setFDot();startFPoll();
+  FRD=null;FS={};frm="list";setFDot();startFPoll();rtClose();if(L.acct)rtConnect();
   if(L.acct){loadF();pushPub()} else if(frOpen())drawF();
   if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
 }
@@ -1616,11 +1737,11 @@ function onAuthChange(){
 function mkPub(){
   const by={}, cut=key(Date.now()-90*864e5); L.sets.forEach(s=>{const k=key(s.t); if(k>=cut)by[k]=(by[k]||0)+s.n});
   const st=stats();
-  return {uid:L.uid,nick:L.nick||L.acct?.name||"나",total:st.total,days:by,bestDay:st.bestDay,bestSet:st.bestSet,bestStreak:st.streak,dayCount:st.days,setCount:st.sets,goal:L.goal,time:st.time,first:st.first,recent:L.sets.slice(-10).reverse(),upd:Date.now()};
+  return {uid:L.uid,nick:L.nick||L.acct?.name||"나",total:st.total,days:by,bestDay:st.bestDay,bestSet:st.bestSet,bestStreak:st.streak,dayCount:st.days,setCount:st.sets,goal:L.goal,time:st.time,first:st.first,recent:L.sets.slice(-10).reverse(),pic:okPic(L.avatar)?L.avatar:undefined,upd:Date.now()};
 }
 async function pushPub(){
   if(!L.acct)return;
-  try{await rpc("pushr_set_pub",{p_token:L.acct.token,p_pub:mkPub()})}catch(e){if(e?.session)syncFail(e)}
+  try{await rpc("pushr_set_pub",{p_token:L.acct.token,p_pub:mkPub()}); nudge()}catch(e){if(e?.session)syncFail(e)}
 }
 function pstats(p){
   const D=p.days||{}, n=new Date(), y=n.getFullYear(), m=n.getMonth(), dd=n.getDate(), wd=n.getDay();
@@ -1628,6 +1749,9 @@ function pstats(p){
   let st=0, d=new Date(y,m,dd); if(!D[key(d)])d.setDate(d.getDate()-1); while(D[key(d)]){st++;d.setDate(d.getDate()-1)}
   return {today:+D[key(n)]||0,week:from(key(new Date(y,m,dd-wd))),month:from(key(new Date(y,m,1))),streak:st};
 }
+const FIRE=[[200,"#3db8ff",.55],[100,"#a855ff",.65],[60,"#ff2d92",.78],[30,"#ff4d2e",.9],[10,"#ff8a00",1.05],[0,"#ffb020",1.25]];   // [최소 횟수, 색, 일렁임 주기(초)]
+const fireOf=n=>FIRE.find(t=>(+n||0)>=t[0])||FIRE[FIRE.length-1];
+const flame=(n,pz)=>{const t=fireOf(n); return `<svg class="fl${pz?" pz":""}" viewBox="0 0 24 24" style="--fc:${t[1]};--fd:${t[2]}s" aria-hidden="true"><path class="fo" d="M12 2c1 3.500 5.500 6 5.500 11a5.500 5.500 0 0 1-11 0c0-2.200 1-3.800 2.200-5 .2 1.800 1 2.800 2 3C10.300 8 10.500 5 12 2z"/><path class="fi" d="M12 21a2.800 2.800 0 0 1-2.800-2.800c0-1.600 1.400-2.400 2.800-4.400 1.400 2 2.800 2.800 2.800 4.400A2.800 2.800 0 0 1 12 21z"/></svg>`};
 const liveTxt=f=>f.paused?`휴식 중 · ${fmt(f.n)}회`:`운동 중 · ${fmt(f.n)}회${f.sets>1?" · "+f.sets+"세트":""}`;
 function drawF(){
   const B=$("#fbody");
@@ -1643,22 +1767,26 @@ function drawF(){
   if(frErr)h+=`<p class="ferr">${esc(frErr)}</p>`;
   if(!D){h+=frErr?"":`<p class="empty-msg">불러오는 중…</p>`}
   else{
-    if(D.incoming.length)h+=`<p class="xl">받은 요청</p>`+D.incoming.map(x=>`<div class="glass it"><div class="l"><span class="av">${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))}</small></div></div><span class="two"><button class="chip" data-acc="${esc(x.username)}">수락</button><button class="chip off" data-dec="${esc(x.username)}">거절</button></span></div>`).join("");
+    if(D.incoming.length)h+=`<p class="xl">받은 요청</p>`+D.incoming.map(x=>`<div class="glass it"><div class="l"><span class="av${avCls(x.pub&&x.pub.pic)}"${avStyle(x.pub&&x.pub.pic)}>${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))}</small></div></div><span class="two"><button class="chip" data-acc="${esc(x.username)}">수락</button><button class="chip off" data-dec="${esc(x.username)}">거절</button></span></div>`).join("");
     const F=[...D.friends].sort((a,b)=>(b.live-a.live)||fName(a).localeCompare(fName(b),"ko"));
     h+=`<p class="xl">친구 ${F.length}명${F.some(f=>f.live)?` · 운동 중 ${F.filter(f=>f.live).length}명`:""}</p>`;
-    h+=F.length?F.map(f=>{const ps=f.pub&&f.pub.days?pstats(f.pub):null;
-      return `<button class="glass gc fr" data-p="${esc(f.username)}"><div class="l"><span class="av${f.live?" live":""}">${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(f))}</b><small class="${f.live?"lv-t":""}">${f.live?`<i class="lv"></i>${liveTxt(f)}`:`#${esc(devId(f.uid))}${ps?` · 오늘 ${fmt(ps.today)}회`:""}`}</small></div></div><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M2 2l6 6-6 6"/></svg></button>`}).join("")
+    h+=F.length?F.map(f=>{const ps=f.pub&&f.pub.days?pstats(f.pub):null, x=LVX[f.uid];
+      return `<button class="glass gc fr" data-p="${esc(f.username)}"><div class="l"><span class="av${avCls(f.pub&&f.pub.pic)}${f.live?" live":""}${x==="on"?" on-in":x==="off"?" on-out":""}"${avStyle(f.pub&&f.pub.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(f))}</b><small class="${f.live?"lv-t":""}${x?" fx-t":""}">${f.live?`${flame(f.n,f.paused)}${liveTxt(f)}`:`#${esc(devId(f.uid))}${ps?` · 오늘 ${fmt(ps.today)}회`:""}`}</small></div></div><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M2 2l6 6-6 6"/></svg></button>`}).join("")
       :`<p class="empty-msg">아직 친구가 없어요.<br>그룹에서 친구 아이콘을 누르거나 아이디로 추가해 보세요.</p>`;
-    if(D.outgoing.length)h+=`<p class="xl">보낸 요청</p>`+D.outgoing.map(x=>`<div class="glass it"><div class="l"><span class="av">${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))} · 수락 대기 중</small></div></div><button class="chip off" data-cancel="${esc(x.username)}">취소</button></div>`).join("");
+    if(D.outgoing.length)h+=`<p class="xl">보낸 요청</p>`+D.outgoing.map(x=>`<div class="glass it"><div class="l"><span class="av${avCls(x.pub&&x.pub.pic)}"${avStyle(x.pub&&x.pub.pic)}>${esc((fName(x)||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(fName(x))}</b><small>#${esc(devId(x.uid))} · 수락 대기 중</small></div></div><button class="chip off" data-cancel="${esc(x.username)}">취소</button></div>`).join("");
   }
+  const flip=Object.keys(LVX).length, old={};
+  if(flip)B.querySelectorAll("[data-p]").forEach(b=>old[b.dataset.p]=b.getBoundingClientRect().top);
   B.innerHTML=h;
+  if(flip&&!matchMedia("(prefers-reduced-motion:reduce)").matches)B.querySelectorAll("[data-p]").forEach(b=>{const o=old[b.dataset.p]; if(o==null)return; const d=o-b.getBoundingClientRect().top; if(Math.abs(d)>1)b.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"})});
+  LVX={};LVOLD={};
   $("#fAdd").onclick=()=>{frm="add";frErr="";drawF()};
   $("#fMe").onclick=async()=>{const t=`pushr 친구 기기 ID: ${devId(L.uid)}`;
     try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==="AbortError")return}
     try{await navigator.clipboard.writeText(devId(L.uid));toast("기기 ID를 복사했어요")}catch{toast(devId(L.uid))}};
-  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{frm="prof";fru=b.dataset.p;drawF();$("#fsheet").scrollTop=0});
+  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{frm="prof";fru=b.dataset.p;drawF();$("#fsheet").scrollTop=0;loadF()});   // 들어가자마자 최신으로
   const act=(sel,fn,body,msg)=>B.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{if(frBusy)return;frBusy=true;
-    try{await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);vib(8);await loadF(true)}catch(e){toast(authErr(e))}finally{frBusy=false}});
+    try{const before=relIds(); await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);vib(8);await loadF(true);nudge(before)}catch(e){toast(authErr(e))}finally{frBusy=false}});
   act("[data-acc]","pushr_friend_respond",{p_accept:true},"친구가 됐어요");
   act("[data-dec]","pushr_friend_respond",{p_accept:false},"요청을 거절했어요");
   act("[data-cancel]","pushr_friend_remove",{},"요청을 취소했어요");
@@ -1675,7 +1803,7 @@ function drawFAdd(B){
   go.onclick=async()=>{
     if(frBusy)return; const u=normC(U.value); if(u.length!==6){frErr="기기 ID 6자리를 입력해 주세요";$("#fE").textContent=frErr;return}
     frBusy=true; go.disabled=true; go.textContent="보내는 중…"; $("#fE").textContent="";
-    try{const r=await frpc("pushr_friend_request",{p_code:u}); toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); frm="list";frErr="";await loadF(true);drawF()}
+    try{const r=await frpc("pushr_friend_request",{p_code:u}); toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); frm="list";frErr="";await loadF(true);drawF();nudge()}
     catch(e){frErr=authErr(e);$("#fE").textContent=frErr;go.disabled=false;go.textContent="요청 보내기"}
     finally{frBusy=false}
   };
@@ -1685,8 +1813,10 @@ function drawFProf(B){
   const f=FRD.friends.find(x=>x.username===fru), p=f.pub||{}, has=p.days!=null, ps=has?pstats(p):null;
   const C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
   let h=`<button class="back" id="fBack">${BACK}친구</button>
-    <div class="pf"><span class="av big${f.live?" live":""}">${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><h1>${esc(fName(f))}</h1><small>#${esc(devId(f.uid))}</small></div></div>`;
-  if(f.live)h+=`<div class="glass pf-live"><i class="lv"></i><b>${liveTxt(f)}</b></div>`;
+    <div class="pf"><span class="av big${avCls(p.pic)}${f.live?" live":""}${LVX[f.uid]==="on"?" on-in":LVX[f.uid]==="off"?" on-out":""}"${avStyle(p.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span><div><h1>${esc(fName(f))}</h1><small>#${esc(devId(f.uid))}</small></div></div>`;
+  const lx=LVX[f.uid], lo=LVOLD[f.uid];
+  if(f.live)h+=`<div class="glass pf-live${lx==="on"?" in":""}">${flame(f.n,f.paused)}<b class="${lx?"fx-t":""}">${liveTxt(f)}</b></div>`;
+  else if(lx==="off"&&lo)h+=`<div class="glass pf-live out" id="pfOut">${flame(lo.n,lo.paused)}<b>${liveTxt(lo)}</b></div>`;
   if(!has)h+=`<p class="empty-msg">아직 공유된 기록이 없어요.<br>친구가 앱을 열면 여기에 나타나요.</p>`;
   else{
     h+=`<div class="xst">${C(fmt(ps.today),"오늘")}${C(fmt(ps.week),"이번 주")}${C(fmt(ps.month),"이번 달")}${C(fmt(p.total||0),"누적 횟수")}
@@ -1699,24 +1829,106 @@ function drawFProf(B){
     if(R.length)h+=`<p class="xl">최근 기록</p>`+R.map(s=>{const d=new Date(s.t);return `<div class="glass it"><div class="l"><span class="num">${+s.n||0}</span><div><b>푸쉬업</b><small>${d.getMonth()+1}월 ${d.getDate()}일 ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div></div><span class="chip">${+s.sec||0}초</span></div>`}).join("");
   }
   h+=`<button class="leave" id="fRem">친구 끊기</button>`;
-  B.innerHTML=h;
+  B.innerHTML=h; LVX={};LVOLD={};
+  const po=$("#pfOut"); if(po){const rm=()=>po.remove(); po.addEventListener("animationend",rm,{once:true}); setTimeout(rm,700)}
   $("#fBack").onclick=()=>{frm="list";drawF()};
   $("#fRem").onclick=async()=>{
     const b=$("#fRem");
     if(Date.now()>frArm){frArm=Date.now()+3000;b.textContent="한 번 더 누르면 친구를 끊어요";setTimeout(()=>{if(b.isConnected&&Date.now()>frArm)b.textContent="친구 끊기"},3100);return}
-    frArm=0; try{await frpc("pushr_friend_remove",{p_user:f.username});toast("친구를 끊었어요");frm="list";await loadF(true);drawF()}catch(e){toast(authErr(e))}
+    frArm=0; try{await frpc("pushr_friend_remove",{p_user:f.username});toast("친구를 끊었어요");frm="list";await loadF(true);drawF();nudge([f.uid])}catch(e){toast(authErr(e))}
   };
 }
 $("#frd").onclick=()=>{frm="list";frErr="";drawF();open("fsheet");$("#fsheet").scrollTop=0;loadF(true)};
 // 운동 중 신호: 카메라·센서로 세고 있는 동안 12초마다 보냄
 function liveSend(on){
   if(!L.acct)return;
-  rpc("pushr_live",{p_token:L.acct.token,p_on:on,p_n:tot(),p_sets:sets.filter(n=>n>0).length,p_paused:paused}).catch(e=>{if(e?.session)syncFail(e)});
+  rpc("pushr_live",{p_token:L.acct.token,p_on:on,p_n:tot(),p_sets:sets.filter(n=>n>0).length,p_paused:paused}).then(()=>nudge()).catch(e=>{if(e?.session)syncFail(e)});
 }
+// 횟수/휴식 변화는 2초에 한 번까지 바로 반영 (12초 주기 신호는 그대로 유지)
+function liveBump(){ if(!liveT||liveBumpT)return;
+  liveBumpT=setTimeout(()=>{liveBumpT=0; if(!liveT)return; liveLast=Date.now(); liveSend(true)},Math.max(0,2000-(Date.now()-liveLast))) }
 function liveStart(){clearInterval(liveT);liveT=0; if(!L.acct||L.noLive)return; liveSend(true); liveT=setInterval(()=>liveSend(true),12000)}
-function liveStop(){const was=liveT; clearInterval(liveT); liveT=0; if(was)liveSend(false)}
-addEventListener("pagehide",()=>{if(liveT&&L.acct){try{fetch(SB_URL+"/rest/v1/rpc/pushr_live",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:L.acct.token,p_on:false})})}catch{}}});
-if(L.acct){startFPoll();loadF();pushPub()}
+function liveStop(){const was=liveT; clearInterval(liveT); liveT=0; clearTimeout(liveBumpT); liveBumpT=0; if(was)liveSend(false)}
+addEventListener("pagehide",()=>{if(liveT&&L.acct){try{fetch(SB_URL+"/rest/v1/rpc/pushr_live",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:L.acct.token,p_on:false})}); nudge()}catch{}}});
+if(L.acct){startFPoll();rtConnect();loadF();pushPub()}
+
+// ══ 홈: 그룹 순위 · 운동 중인 친구 (정사각 카드 2개) ══
+let HR=[], HRc="", hBusy=false, hper=L.hper||"today";
+const HPER=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
+const homeGroup=()=>L.groups.length?(L.groups.find(g=>g.c===L.hg)||L.groups[0]):null;
+async function refreshHome(){
+  renderSoc(); const g=homeGroup();
+  if(!g||!sbOK()||hBusy)return; hBusy=true; const c=g.c;
+  try{let R;
+    try{R=await sb(`members?code=eq.${c}&select=uid,name,days,total${noPic?"":",pic"}`)}
+    catch(e){if(!noPic&&/PGRST|42703|column|pic/i.test(String(e&&e.message))){noPic=true;R=await sb(`members?code=eq.${c}&select=uid,name,days,total`)} else throw e}
+    if(homeGroup()?.c===c){HR=R||[];HRc=c}}catch{}
+  finally{hBusy=false}
+  renderSoc();
+}
+const lvLetter=f=>esc((fName(f)||"?").slice(0,1).toUpperCase());
+function renderSocLive(){
+  const box=$("#socLive"); if(!box)return;
+  const all=L.acct&&FRD?(FRD.friends||[]).filter(f=>f.live).sort((a,b)=>fName(a).localeCompare(fName(b),"ko")):[], lv=all.slice(0,3);
+  const have=new Map([...box.querySelectorAll("[data-lu]")].map(e=>[e.dataset.lu,e]));
+  have.forEach((e,u)=>{if(!lv.some(f=>f.uid===u)&&!e.classList.contains("lo")){e.classList.add("lo");setTimeout(()=>{if(e.classList.contains("lo"))e.remove()},450)}});
+  lv.forEach(f=>{let e=have.get(f.uid);
+    if(!e){e=document.createElement("button");e.className="lrow in";e.dataset.lu=f.uid;
+      e.innerHTML=`<span class="av live"></span><b></b>${flame(f.n,f.paused)}<span class="ln"></span>`;
+      e.onclick=()=>{const q=(FRD.friends||[]).find(x=>x.uid===e.dataset.lu); if(!q)return; frm="prof";fru=q.username;drawF();open("fsheet");$("#fsheet").scrollTop=0;loadF()}}
+    else e.classList.remove("lo");
+    const t=fireOf(f.n), fl=e.querySelector(".fl"), ln=e.querySelector(".ln");
+    setAv(e.querySelector(".av"),f.pub&&f.pub.pic,(fName(f)||"?").slice(0,1).toUpperCase());
+    e.querySelector("b").textContent=fName(f);
+    fl.style.setProperty("--fc",t[1]); fl.style.setProperty("--fd",t[2]+"s"); fl.classList.toggle("pz",!!f.paused);
+    ln.style.color=t[1]; ln.textContent=f.paused?"휴식":fmt(f.n)+"회";
+    box.appendChild(e)});
+  $("#socLn").textContent=all.length?all.length+"명":"";
+  $("#socLe").classList.toggle("on",!all.length);
+  $("#socLs").textContent=L.acct?"":"로그인하면 친구 운동이 보여요";
+  renderSoc(true);   // 순위 줄의 운동 중 점도 같이 갱신
+}
+function renderSoc(onlyDots){
+  const G=$("#socG"); if(!G)return; const g=homeGroup();
+  const lvSet=new Set(L.acct&&FRD?(FRD.friends||[]).filter(f=>f.live).map(f=>f.uid):[]);
+  const sig=L.groups.map(x=>x.c+x.name).join("|")+"#"+(g?g.c:"")+"#"+hper;
+  if(G.dataset.sig!==sig){
+    G.dataset.sig=sig;
+    if(!g){G.innerHTML=`<div class="sh"><span class="shn"><b>그룹 순위</b></span></div><p class="soc-h">그룹을 만들고<br>친구와 겨뤄보세요</p>`;return}
+    G.innerHTML=`<div class="sh"><span class="shn"><b>${esc(g.name)}</b></span><button class="hper" id="socPer">${HPER.find(x=>x[0]===hper)[1]}</button></div><div class="hl" id="socRows"></div>`;
+    $("#socPer").onclick=e=>{e.stopPropagation(); const i=HPER.findIndex(x=>x[0]===hper); hper=L.hper=HPER[(i+1)%HPER.length][0]; save(); renderSoc()};
+  }
+  if(!g)return;
+  const rows=$("#socRows"); if(!rows)return;
+  if(HRc!==g.c){if(!rows.children.length)rows.innerHTML='<p class="soc-h">불러오는 중…</p>'; return}
+  rows.querySelector(".soc-h")?.remove();
+  const R=[...HR].sort((a,b)=>score(b,hper)-score(a,hper));
+  if(!R.length){rows.innerHTML='<p class="soc-h">아직 참여자가 없어요</p>';return}
+  const mi=R.findIndex(r=>r.uid===L.uid);
+  const show=(mi>2?[0,1,mi]:[0,1,2]).filter(i=>R[i]).map(i=>({r:R[i],i}));
+  const have=new Map([...rows.querySelectorAll("[data-ru]")].map(e=>[e.dataset.ru,e])), old={};
+  have.forEach((e,u)=>old[u]=e.getBoundingClientRect().top);
+  have.forEach((e,u)=>{if(!show.some(x=>x.r.uid===u)){e.classList.add("lo");setTimeout(()=>e.remove(),320)}});
+  show.forEach(({r,i})=>{
+    const sc=score(r,hper), me=r.uid===L.uid; let e=have.get(r.uid);
+    if(!e||e.classList.contains("lo")){e=document.createElement("div");e.className="hr in";e.dataset.ru=r.uid;
+      e.innerHTML='<span class="p"></span><span class="av hav"></span><span class="n"></span><i class="lvd"></i><span class="num"></span>'}
+    e.classList.toggle("me",me); e.classList.toggle("lv",!me&&lvSet.has(r.uid));
+    e.querySelector(".p").textContent=sc>0&&i===0?"🥇":sc>0&&i===1?"🥈":sc>0&&i===2?"🥉":String(i+1);
+    setAv(e.querySelector(".hav"),me?L.avatar:(r.pic||friendPic(r.uid)),(me?(L.nick||"나"):(r.name||"?")).slice(0,1).toUpperCase());
+    e.querySelector(".n").textContent=(r.name||"이름 없음")+(me?" (나)":"");
+    e.querySelector(".num").textContent=fmt(sc);
+    rows.appendChild(e);
+  });
+  if(!onlyDots&&!matchMedia("(prefers-reduced-motion:reduce)").matches)rows.querySelectorAll("[data-ru]").forEach(e=>{const o=old[e.dataset.ru]; if(o==null||e.classList.contains("lo"))return; const d=o-e.getBoundingClientRect().top; if(Math.abs(d)>1)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"})});
+}
+(()=>{const r=$("#home .hm1>.row"), c=$("#soc"); if(!r||!c||!window.ResizeObserver)return;
+  const f=()=>{const h=r.getBoundingClientRect().height; if(h>0){c.style.setProperty("--rowh",h+"px");c.classList.add("sync")}};
+  new ResizeObserver(f).observe(r); f()})();
+$("#socGc").onclick=()=>{const g=homeGroup(); gm="list";fErr=""; if(g)openG(g.c); else drawG(true); open("gsheet")};
+setInterval(()=>{if(document.hidden||phase!=="idle"||document.querySelector(".sheet.open"))return; refreshHome()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshHome()});
+refreshHome();
 
 firstCam();
 </script>
