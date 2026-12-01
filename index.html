@@ -724,6 +724,158 @@ html,body{background:#000;min-height:100lvh}
 @keyframes bgD{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.8}33%{transform:translate3d(-24vmax,-18vmax,0) scale(1.3);opacity:1}66%{transform:translate3d(-8vmax,10vmax,0) scale(.85);opacity:.65}}
 @keyframes bgE{0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.6}40%{transform:translate3d(-22vmax,-18vmax,0) scale(1.25);opacity:1}70%{transform:translate3d(20vmax,10vmax,0) scale(.9);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.bg i,.bg::before{animation:none!important}}
+/* ── 그룹 순위: 운동 중 점 맥박 제거 · 기간 선택 창 ── */
+.hr .lvd,.hr.lv .lvd{animation:none}
+.perpop{width:auto;min-width:8.2em;padding:.4em;gap:.1em;animation:ppIn .34s var(--ez) both}
+.perpop.out{animation:ppOut .18s ease forwards}
+@keyframes ppIn{from{opacity:0;transform:scale(.72)}}
+@keyframes ppOut{to{opacity:0;transform:scale(.85)}}
+.perpop>button{display:flex;align-items:center;justify-content:space-between;gap:1.2em;position:relative;z-index:1;animation:fi .4s var(--ez) both}
+.perpop>button:nth-child(2){animation-delay:.04s}.perpop>button:nth-child(3){animation-delay:.08s}.perpop>button:nth-child(4){animation-delay:.12s}
+.perpop>button svg{flex:none}
+/* ── 이전 버튼 애니메이션 ── */
+@keyframes bkIn{from{opacity:0;transform:translateX(-1.8em) scale(.97);filter:blur(7px)}}
+.bk>*{animation:bkIn .55s var(--ez) both}
+.bk>:nth-child(2){animation-delay:.04s}.bk>:nth-child(3){animation-delay:.08s}.bk>:nth-child(4){animation-delay:.12s}
+.bk>:nth-child(5){animation-delay:.16s}.bk>:nth-child(6){animation-delay:.2s}.bk>:nth-child(n+7){animation-delay:.24s}
+.bk>.back{animation:none}
+.back svg{transition:transform .35s var(--ez)}
+.back:active svg{transform:translateX(-.25em)}
+
+/* ── 홈 그룹 탭: 등수별로 줄(알약) 자체를 채움 · 앞의 메달 이모티콘 없음 ── */
+.hr{position:relative;padding:.55em .8em .55em .55em;border-radius:2em;background:#ffffff0f;border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff14;transition:background .6s var(--ez),border-color .6s var(--ez),box-shadow .6s var(--ez)}
+.hr[data-rk="1"]{background:linear-gradient(90deg,#ffc83c57,#ffc83c1f 70%,#ffc83c12);border-color:#ffd25f66;box-shadow:inset 0 1px 0 #fff3,0 0 1.2em #ffc83c26}
+.hr[data-rk="2"]{background:linear-gradient(90deg,#d5dce647,#d5dce61a 70%,#d5dce60f);border-color:#e6ebf255;box-shadow:inset 0 1px 0 #fff2}
+.hr[data-rk="3"]{background:linear-gradient(90deg,#d9803c4d,#d9803c1a 70%,#d9803c0f);border-color:#e8944d55;box-shadow:inset 0 1px 0 #fff2}
+.hr.me{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #ffffff4d}
+.hr[data-rk="0"].me{background:#ffffff1a}
+
+/* ── 운동 시작 · 기록 버튼 위치: 아래 홈 인디케이터에서 살짝 띄우고, 시작 버튼을 화면 중앙에 맞춤 ── */
+.bar{--bar-b:calc(env(safe-area-inset-bottom)*.5 + 1.1em);bottom:var(--bar-b);padding-right:0;gap:0}
+.bar .hbtn{position:absolute;right:1.4em;bottom:.25em}
+
+/* ── 1·2·3등 표시: 아바타 모서리에 금·은·동 메달 뱃지 + 줄 오른쪽에 큰 숫자 워터마크 ── */
+.hr[data-rk="1"],.hr[data-rk="2"],.hr[data-rk="3"]{overflow:hidden}
+.hr[data-rk="1"]::after,.hr[data-rk="2"]::after,.hr[data-rk="3"]::after{content:attr(data-rk);position:absolute;left:calc(.55em + 1.52em - .55em);bottom:.12em;width:1.25em;height:1.25em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:900;line-height:1;color:#2a1c00;border:1.5px solid #0009;box-shadow:0 .15em .4em #0008,inset 0 1px 0 #fff9;z-index:2}
+.hr[data-rk="1"]::after{background:radial-gradient(circle at 30% 25%,#fff3b0,#ffc83c 55%,#c98a00)}
+.hr[data-rk="2"]::after{background:radial-gradient(circle at 30% 25%,#fff,#d5dce6 55%,#8d97a6);color:#1c2430}
+.hr[data-rk="3"]::after{background:radial-gradient(circle at 30% 25%,#ffd9b0,#d9803c 55%,#8a4a14);color:#2b1300}
+.hr[data-rk="1"]{--rkc:#ffc83c}.hr[data-rk="2"]{--rkc:#d5dce6}.hr[data-rk="3"]{--rkc:#d9803c}
+.hr[data-rk="1"]::before,.hr[data-rk="2"]::before,.hr[data-rk="3"]::before{content:attr(data-rk);position:absolute;right:3.6em;top:50%;transform:translateY(-52%);font-size:3.4em;font-weight:900;font-style:italic;line-height:1;color:var(--rkc);opacity:.16;pointer-events:none}
+.hr .n,.hr .num,.hr .hav{position:relative;z-index:1}
+
+/* ── 그룹 상세 시트: 홈과 같은 1·2·3등 금·은·동 채움 + 뱃지 (메달 이모티콘 없음) ── */
+.rk{position:relative;overflow:hidden;border-radius:2em}
+.rk[data-rk="1"]{--rkc:#ffc83c;background:linear-gradient(90deg,#ffc83c57,#ffc83c1f 70%,#ffc83c12);border-color:#ffd25f66;box-shadow:inset 0 1px 0 #fff3,0 0 1.2em #ffc83c26}
+.rk[data-rk="2"]{--rkc:#d5dce6;background:linear-gradient(90deg,#d5dce647,#d5dce61a 70%,#d5dce60f);border-color:#e6ebf255;box-shadow:inset 0 1px 0 #fff2}
+.rk[data-rk="3"]{--rkc:#d9803c;background:linear-gradient(90deg,#d9803c4d,#d9803c1a 70%,#d9803c0f);border-color:#e8944d55;box-shadow:inset 0 1px 0 #fff2}
+.rk.me{box-shadow:inset 0 1px 0 #ffffff33,0 0 0 1px #ffffff4d}
+.rk[data-rk="1"],.rk[data-rk="2"],.rk[data-rk="3"]{padding-left:.85em}
+.rk[data-rk="1"]::after,.rk[data-rk="2"]::after,.rk[data-rk="3"]::after{content:attr(data-rk);position:absolute;left:2.2em;top:1.55em;width:1.25em;height:1.25em;border-radius:50%;display:grid;place-items:center;font-size:.8em;font-weight:900;line-height:1;border:1.5px solid #0009;box-shadow:0 .15em .4em #0008,inset 0 1px 0 #fff9;z-index:3}
+.rk[data-rk="1"]::after{background:radial-gradient(circle at 30% 25%,#fff3b0,#ffc83c 55%,#c98a00);color:#2a1c00}
+.rk[data-rk="2"]::after{background:radial-gradient(circle at 30% 25%,#fff,#d5dce6 55%,#8d97a6);color:#1c2430}
+.rk[data-rk="3"]::after{background:radial-gradient(circle at 30% 25%,#ffd9b0,#d9803c 55%,#8a4a14);color:#2b1300}
+.rk .wm{position:absolute;right:3.8em;top:50%;transform:translateY(-55%);font-size:3.6em;font-weight:900;font-style:italic;line-height:1;color:var(--rkc);opacity:.16;pointer-events:none}
+.rk .t>:not(.wm){position:relative;z-index:1}
+.rk[data-rk="1"] .b i,.rk[data-rk="2"] .b i,.rk[data-rk="3"] .b i{background:var(--rkc)}
+.rk .b{margin-left:.4em}.rk .rc{margin-left:.4em}
+
+/* ── 확인 창(두 번 묻는 창): 글자가 한 글자씩 쪼개지거나 한두 글자만 넘어가지 않게 ── */
+.cfm-card{width:min(100%,19.5em)}
+.cfm-t,.cfm-m{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.cfm-a{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cfm-a button{border-radius:0;white-space:nowrap;word-break:keep-all;min-width:0;padding-left:.4em;padding-right:.4em}
+
+/* ── 설정 · 계정 카드: 글자를 더 크고 또렷하게 (일일 목표는 보기만 가능) ── */
+.ac-t.ro{pointer-events:none;cursor:default}
+.ac{padding:1.6em 1.1em 1.2em}
+.ac-id{color:#ffffffb3;font-size:.95em;font-weight:700;letter-spacing:.01em}
+.ac-nick{font-size:max(20px,1.5em);font-weight:800;letter-spacing:-.01em}
+.ac-rm{font-size:.85em;font-weight:700;color:#ffffffcc;padding:.55em 1.1em;background:#ffffff1a}
+.ac-g{gap:.7em}
+.ac-t{padding:1.1em .6em;gap:.45em;background:#ffffff12;border-color:#ffffff1f}
+.ac-t small{color:#ffffffb8;font-size:.86em;font-weight:700;letter-spacing:.01em}
+.ac-t b{color:#fff;font-size:1.4em;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ac-t b em{font-size:.62em;color:#ffffffb3;margin-left:.25em}
+.ac-t b.ac-s{font-size:1.08em}
+.ac-out{padding:1.05em}
+.ac-out b,.ac-out .v{font-size:1.05em;font-weight:800}
+.ac-nick::placeholder{color:#ffffff8c}
+.ac-hint{color:#ffffffa6;font-size:.9em;font-weight:600;line-height:1.5;margin-top:1em}
+
+/* ── 상대 프로필 보기: 글자 키우고 또렷하게 ── */
+.pf-name{font-size:1.65em;letter-spacing:-.01em}
+.pfc .ac-id{font-size:1em;color:#ffffffb8}
+.pfc .ac-t{padding:1.15em .6em}
+.pfc .ac-t small{font-size:.95em;color:#ffffffc7;font-weight:700}
+.pfc .ac-t b{font-size:1.5em}
+.pfc .pf-live{font-size:1.08em}
+.pfc~.xg .xr{min-height:3.8em}
+.pfc~.xg .xr b{font-size:1.08em;font-weight:700}
+.pfc~.xg .xr .v{font-size:1.05em;font-weight:700;color:#ffffffd9}
+.pfc~.xl{font-size:.95em;color:#ffffffc7;margin-top:1.6em}
+.pfc~.it{padding:1em 1.15em}
+.pfc~.it b{font-size:1.08em;font-weight:700}
+.pfc~.it small{font-size:.88em;color:#ffffffb3}
+.pfc~.it .num{font-size:1.45em}
+.pfc~.it .chip{font-size:.95em}
+.pfc .ac-hint{font-size:1em;color:#ffffffc7}
+
+/* ── 숫자·값이 먼저 보이게: 이름·제목은 작게, 숫자·값은 크고 굵게 (계정 + 상대 프로필) ── */
+.ac-nick{font-size:max(17px,1.2em);font-weight:700}
+.ac-id{font-size:.85em;color:#ffffff99;font-weight:600}
+.pf-name{font-size:1.25em;font-weight:700}
+.pfc .ac-id{font-size:.85em;color:#ffffff99}
+.ac-t small,.pfc .ac-t small{font-size:.8em;color:#ffffffa0;font-weight:600}
+.ac-t b{font-size:1.85em;font-weight:900;letter-spacing:-.02em}
+.ac-t b em{font-size:.5em;color:#ffffffb3}
+.ac-t b.ac-s{font-size:1.15em;font-weight:800}
+.pfc .ac-t b{font-size:1.9em;font-weight:900}
+.pfc~.xg .xr b{font-size:.95em;font-weight:600;color:#ffffffa6}
+.pfc~.xg .xr .v{font-size:1.35em;font-weight:800;color:#fff;letter-spacing:-.01em}
+.pfc~.xl{font-size:.85em;color:#ffffffa0}
+.pfc~.it b{font-size:.95em;font-weight:600;color:#ffffffc7}
+.pfc~.it small{font-size:.8em;color:#ffffff99}
+.pfc~.it .num{font-size:1.7em}
+.pfc~.it .chip{font-size:1em;font-weight:800}
+
+/* ── 계정 카드: 나뉜 칸의 빈 공간 줄이기 (값을 크게 채우고, 칸·사진 여백 정리) ── */
+.ac:not(.pfc){padding:1.25em 1em 1em}
+.ac:not(.pfc) .ac-av{width:4.6em;height:4.6em}
+.ac:not(.pfc) .ac-nick{margin-top:.35em}
+.ac:not(.pfc) .ac-g{margin-top:.9em;gap:.55em}
+.ac:not(.pfc) .ac-t{align-items:flex-start;justify-content:space-between;gap:.55em;padding:.8em .95em .85em;min-height:5.6em;text-align:left}
+.ac:not(.pfc) .ac-t small{font-size:.82em;align-self:flex-start}
+.ac:not(.pfc) .ac-t b{font-size:2.35em;line-height:1;align-self:flex-start}
+.ac:not(.pfc) .ac-t b em{font-size:.42em}
+.ac:not(.pfc) .ac-t b.ac-s{font-size:1.45em;line-height:1.1}
+.ac:not(.pfc) .ac-out{margin-top:.55em;padding:.85em}
+.ac:not(.pfc) .ac-hint{margin-top:.8em}
+
+/* ── 상대 프로필: 사진 왼쪽 · 오른쪽에 이름(위) / ID / 사진 맨 아래 기준 한 줄 정보 ── */
+.pfc{text-align:left}
+.pfc .ac-h{align-items:stretch;gap:0}
+.pf-top{width:100%;display:flex;align-items:stretch;gap:1em}
+.pfc .ac-av{width:4.4em;height:4.4em;flex:none;margin:0}
+.pf-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.pf-info .pf-name{margin:0;max-width:100%;font-size:1.25em;font-weight:700;line-height:1.2}
+.pf-info .ac-id{margin-top:.25em;font-size:.72em;font-weight:600;color:#ffffff99;text-align:left}
+.pf-line{margin-top:auto;max-width:100%;white-space:pre;overflow:hidden;font-size:.8em;font-weight:600;color:#fff;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* 프로필 이름 · ID 크기 키움 (이름은 최대 8글자, 넘으면 …) */
+.pf-info .pf-name{font-size:1.7em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-info .ac-id{margin-top:.3em;font-size:1em;color:#ffffffb3}
+
+/* 프로필 정보 줄: 항목 사이 간격 넓힘 (남는 폭을 항목 사이에 고르게) */
+.pf-line{display:flex;justify-content:space-between;gap:.9em;white-space:nowrap;font-size:.76em;letter-spacing:-.03em}
+.pf-line{align-self:stretch}.pf-line span{flex:none}
+
+/* 프로필 정보 줄: 왼쪽부터 붙여서, 항목 사이는 띄어쓰기 세 번 (끝과 끝으로 벌리지 않음) */
+.pf-line{display:block;align-self:flex-start;white-space:pre;font-size:.8em;letter-spacing:-.02em}
+
+/* ── 움직이는 배경 제거: 떠다니는 빛 덩어리를 없애고 단색 검정 배경만 ── */
+.bg i{display:none;animation:none}
+.bg{background:#000}
 </style>
 
 </head>
@@ -1043,7 +1195,7 @@ async function push1(c,b){
 const pushAll=()=>L.groups.forEach(g=>push(g.c).catch(()=>{}));
 const score=(r,p)=>{const d=r.days||{},n=new Date(),y=n.getFullYear(),m=n.getMonth(),dd=n.getDate(),wd=n.getDay();
   if(p==="total")return r.total||0;
-  if(p==="custom"){if(L.hrng){const [a,b]=L.hrng;return Object.entries(d).reduce((s,[k,v])=>+k>=a&&+k<=b?s+(+v||0):s,0)} p="today"}
+
   const f=p==="today"?key(n):p==="week"?key(new Date(y,m,dd-wd)):key(new Date(y,m,1));
   return Object.entries(d).reduce((s,[k,v])=>+k>=f?s+(+v||0):s,0)};
 function leaveView(){clearInterval(pollT);pollT=null;cur=null;rows=[];loaded=false;gErr="";openU=null;leaveArm=0}
@@ -1126,7 +1278,7 @@ function drawForm(B){
     }catch(e){fErr=why(e); if($("#fErr")){$("#fErr").textContent=fErr;go.disabled=false;go.textContent=label}}
     finally{busy=false}
   };
-  $("#gBack").onclick=()=>{gm="list";fErr="";drawG(true)};
+  $("#gBack").onclick=()=>{gm="list";fErr="";drawG(false);bkAnim($("#gbody"))};
   setTimeout(()=>(A||N).focus({preventScroll:true}),350);
 }
 function drawG(anim=true){
@@ -1145,7 +1297,7 @@ function drawG(anim=true){
     B.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>openG(b.dataset.c)); return;
   }
   const g=L.groups.find(x=>x.c===cur)||{name:"그룹"};
-  const R=[...rows].sort((a,b)=>score(b,per)-score(a,per)), top=Math.max(1,...R.map(r=>score(r,per)));
+  const R=[...rows].map(r=>r.uid===L.uid?{...r,...mine(cur)}:r).sort((a,b)=>score(b,per)-score(a,per)), top=Math.max(1,...R.map(r=>score(r,per)));
   const P=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
   B.innerHTML=`<button class="back" id="gBack">${BACK}이전</button>
    <h1>${esc(g.name)}</h1>
@@ -1154,19 +1306,20 @@ function drawG(anim=true){
    (gErr?`<p class="empty-msg">${esc(gErr)}</p><div class="acts" style="grid-template-columns:1fr"><button class="glass" id="gRetry">다시 시도</button></div>`
    :!loaded?`<p class="empty-msg">참여자를 불러오는 중…</p>`
    :R.length?R.map((r,i)=>{const sc=score(r,per),me=r.uid===L.uid,o=openU===r.uid,pc=sc/top*100;
-     return `<button class="glass rk${me?" me":""}" data-u="${esc(r.uid)}"><div class="t"><span class="p">${i===0&&sc>0?"🥇":i===1&&sc>0?"🥈":i===2&&sc>0?"🥉":i+1}</span>${avSm(r.uid,r,me)}<span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span>${me?"":fIcon(r.uid)}<span class="num">${fmt(sc)}</span></div>
+     const rk=sc>0&&i<3?i+1:0;
+     return `<button class="glass rk${me?" me":""}" data-rk="${rk}" data-u="${esc(r.uid)}"><div class="t">${rk?`<span class="wm">${rk}</span>`:""}${avSm(r.uid,r,me)}<span class="n">${esc(r.name||"이름 없음")}${me?" (나)":""}</span>${me?"":fIcon(r.uid)}<span class="num">${fmt(sc)}</span></div>
       <div class="b"><i data-w="${pc}" style="width:${anim?0:pc}%"></i></div>`+
       (o?`<div class="rc">${(Array.isArray(r.recent)?r.recent:[]).length?r.recent.map(s=>{const d=new Date(s.t);return `<div><span>${d.getMonth()+1}/${d.getDate()}</span><span>${+s.n||0}회 · ${+s.sec||0}초</span></div>`}).join(""):`<div><span>아직 기록이 없어요</span></div>`}</div>`:"")+`</button>`}).join("")
    :`<p class="empty-msg">아직 참여자가 없어요.<br>코드를 친구에게 보내 보세요.</p>`)+
    `<button class="leave" id="gLeave">그룹 나가기</button>`;
   if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>B.querySelectorAll(".b i").forEach(i=>i.style.width=i.dataset.w+"%")));
-  $("#gBack").onclick=()=>{leaveView();drawG(true)};
+  $("#gBack").onclick=()=>{leaveView();drawG(false);bkAnim($("#gbody"))};
   $("#gCode").onclick=async()=>{const t=`pushr 그룹 ‘${g.name}’ 코드: #${cur}`;
     try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==="AbortError")return}
     try{await navigator.clipboard.writeText("#"+cur);toast("코드를 복사했어요")}catch{toast("#"+cur)}};
   $("#gLeave").onclick=leave;
   $("#gRetry")&&($("#gRetry").onclick=()=>{gErr="";loaded=false;drawG(false);push(cur).catch(()=>{}).then(()=>pull(true))});
-  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=b.dataset.p;drawG(false)});
+  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=hper=L.hper=b.dataset.p;save();G_sigReset();renderSoc();drawG(false)});
   B.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.u?null:b.dataset.u;drawG(false)});
   B.querySelectorAll("[data-fu]").forEach(b=>b.onclick=e=>{e.stopPropagation();fTap(b.dataset.fu)});
 }
@@ -1220,7 +1373,7 @@ function drawSet(){
     const k=b.dataset.sw, sw=b.querySelector(".sw"), on=!sw.classList.contains("on"); sw.classList.toggle("on",on);
     if(k==="cam")L.cam=on; else L[k]=!on; commit(); if(k==="noVib"&&on)vib(15);
   });
-  $("#xGoal").onclick=openGoal; bindAcct();
+  bindAcct();
   const N=$("#xNick");
   N.addEventListener("keydown",e=>{if(e.key==="Enter")N.blur()});
   N.addEventListener("change",()=>{const o=L.nick;setNick(N.value);N.value=L.nick;if(o!==L.nick){pushAll();toast("닉네임을 바꿨어요")}});
@@ -1627,7 +1780,7 @@ function acctHTML(){
       <input id="xNick" class="ac-nick" maxlength="12" placeholder="닉네임" value="${esc(nm)}" enterkeyhint="done" autocomplete="off" aria-label="닉네임">
       <small class="ac-id">${a?"@"+esc(a.name):"로그인하지 않았어요"}</small>
       ${okPic(pic)?`<button class="ac-rm" id="xPicDel">사진 지우기</button>`:""}</div>
-    <div class="ac-g"><button class="ac-t" id="xGoal"><small>일일 목표</small><b>${fmt(L.goal)}<em>회</em></b></button>
+    <div class="ac-g"><div class="ac-t ro" id="xGoal"><small>일일 목표</small><b>${fmt(L.goal)}<em>회</em></b></div>
       ${a?`<button class="ac-t" id="xSyncBtn"><small>최근 운동</small><b class="ac-s" id="xSync"></b></button>`:`<button class="ac-t" id="xAcc"><small>기록 보관</small><b class="ac-s">로그인</b></button>`}</div>
     ${a?`<button class="ac-out" id="xOut"><b>로그아웃</b><span class="v"></span></button>`:`<p class="ac-hint">이메일 없이 아이디만으로 기록을 보관해요</p>`}
     <input type="file" id="xPicIn" accept="image/*" hidden></div>`;
@@ -1814,7 +1967,7 @@ function rtConnect(){
   w.onclose=()=>{if(rtWs!==w)return; rtWs=null;rtOn=false;clearInterval(rtHb);rtHb=0;
     if(L.acct&&!document.hidden){rtRetry=Math.min(rtRetry+1,6);rtT=setTimeout(rtConnect,Math.min(30000,1000*2**rtRetry))}};
 }
-function rtKick(){clearTimeout(kickT);kickT=setTimeout(()=>loadF(),250)}     // 연속 신호는 묶어서 한 번만 읽기
+function rtKick(){clearTimeout(kickT);kickT=setTimeout(()=>{loadF();refreshHome()},250)}     // 연속 신호는 묶어서 한 번만 읽기
 const relIds=()=>FRD?[...(FRD.friends||[]),...(FRD.incoming||[]),...(FRD.outgoing||[])].map(x=>x.uid).filter(Boolean):[];
 // 나와 관계된 사람(친구·받은/보낸 요청)에게 "새로고침 해" 신호. extra: 방금 관계가 끊긴 사람 등
 function nudge(extra=[]){
@@ -1948,7 +2101,7 @@ function drawFAdd(B){
   const U=$("#fU"), go=$("#fGo");
   U.addEventListener("input",()=>{U.value=normC(U.value)});
   U.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
-  $("#fBack").onclick=()=>{frm="list";frErr="";drawF()};
+  $("#fBack").onclick=()=>{frm="list";frErr="";drawF();bkAnim($("#fbody"))};
   go.onclick=async()=>{
     if(frBusy)return; const u=normC(U.value); if(u.length!==6){frErr="기기 ID 6자리를 입력해 주세요";$("#fE").textContent=frErr;return}
     frBusy=true; go.disabled=true; go.textContent="보내는 중…"; $("#fE").textContent="";
@@ -1958,24 +2111,22 @@ function drawFAdd(B){
   };
   setTimeout(()=>U.focus({preventScroll:true}),350);
 }
+const cut8=n=>{const a=Array.from(String(n||""));return a.length>8?a.slice(0,8).join("")+"…":a.join("")};   // 프로필 이름은 8글자까지만
 function drawFProf(B){
   const f=FRD.friends.find(x=>x.username===fru), p=f.pub||{}, has=p.days!=null, ps=has?pstats(p):null;
   const C=(n,l)=>`<div class="glass xc"><span class="num">${n}</span><small>${l}</small></div>`;
   const lx=LVX[f.uid], lo=LVOLD[f.uid];
   const T=(l,v)=>`<div class="ac-t"><small>${l}</small><b>${v}</b></div>`;
+  const V=has?[fmt(p.goal||0)+"회",fmt(p.dayCount||0)+"일",fd(p.time||0),p.first?ymd(k2d(p.first)):"-"]:[], Z=v=>`<span>· ${v}</span>`;
   let h=`<button class="back" id="fBack">${BACK}이전</button>
-    <div class="glass xg ac pfc"><div class="ac-h"><span class="av ac-av${avCls(p.pic)}${f.live?" live":""}${lx==="on"?" on-in":lx==="off"?" on-out":""}"${avStyle(p.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span>
-      <b class="pf-name">${esc(fName(f))}</b><small class="ac-id">#${esc(devId(f.uid))}</small></div>`;
+    <div class="glass xg ac pfc"><div class="ac-h"><div class="pf-top"><span class="av ac-av${avCls(p.pic)}${f.live?" live":""}${lx==="on"?" on-in":lx==="off"?" on-out":""}"${avStyle(p.pic)}>${esc((fName(f)||"?").slice(0,1).toUpperCase())}</span>
+      <div class="pf-info"><b class="pf-name">${esc(cut8(fName(f)))}</b><small class="ac-id">#${esc(devId(f.uid))}</small><div class="pf-line">${V.map(Z).join("   ")}</div></div></div></div>`;
   if(f.live)h+=`<div class="glass pf-live${lx==="on"?" in":""}">${flame(f.n,f.paused)}<b class="${lx?"fx-t":""}">${liveTxt(f)}</b></div>`;
   else if(lx==="off"&&lo)h+=`<div class="glass pf-live out" id="pfOut">${flame(lo.n,lo.paused)}<b>${liveTxt(lo)}</b></div>`;
   if(!has)h+=`<p class="ac-hint" style="text-align:center;line-height:1.6">아직 공유된 기록이 없어요.<br>친구가 앱을 열면 여기에 나타나요.</p></div>`;
   else{
     h+=`<div class="ac-g">${T("오늘",fmt(ps.today))}${T("이번 주",fmt(ps.week))}${T("이번 달",fmt(ps.month))}${T("누적 횟수",fmt(p.total||0))}</div>
-      <div class="ac-g" style="margin-top:.6em">${T("현재 연속",ps.streak+"일")}${T("최장 연속",(p.bestStreak||0)+"일")}${T("하루 최고",fmt(p.bestDay||0))}${T("한 세트 최고",fmt(p.bestSet||0))}</div></div>
-      <div class="glass xg" style="margin-top:.7em"><div class="xr"><b>일일 목표</b><span class="v">${fmt(p.goal||0)}회</span></div>
-      <div class="xr"><b>운동한 날</b><span class="v">${fmt(p.dayCount||0)}일</span></div>
-      <div class="xr"><b>총 운동 시간</b><span class="v">${fd(p.time||0)}</span></div>
-      <div class="xr"><b>첫 기록</b><span class="v">${p.first?ymd(k2d(p.first)):"-"}</span></div></div>`;
+      <div class="ac-g" style="margin-top:.6em">${T("현재 연속",ps.streak+"일")}${T("최장 연속",(p.bestStreak||0)+"일")}${T("하루 최고",fmt(p.bestDay||0))}${T("한 세트 최고",fmt(p.bestSet||0))}</div></div>`;
     const R=Array.isArray(p.recent)?p.recent:[];
     if(R.length)h+=`<p class="xl">최근 기록</p>`+R.map(s=>{const d=new Date(s.t);return `<div class="glass it"><div class="l"><span class="num">${+s.n||0}</span><div><b>푸쉬업</b><small>${d.getMonth()+1}월 ${d.getDate()}일 ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div></div><span class="chip">${+s.sec||0}초</span></div>`}).join("");
   }
@@ -1983,7 +2134,7 @@ function drawFProf(B){
   B.classList.remove("pfin"); B.innerHTML=h; LVX={};LVOLD={};
   if(pfAnim){pfAnim=false; void B.offsetWidth; B.classList.add("pfin")}
   const po=$("#pfOut"); if(po){const rm=()=>po.remove(); po.addEventListener("animationend",rm,{once:true}); setTimeout(rm,700)}
-  $("#fBack").onclick=()=>{frm="list";drawF()};
+  $("#fBack").onclick=()=>{frm="list";drawF();bkAnim($("#fbody"))};
   $("#fRem").onclick=async()=>{
     if(!await ask(fName(f)+"님과 친구를 끊을까요?","다시 친구가 되려면 요청을 새로 보내야 해요.","친구 끊기"))return;
     try{await frpc("pushr_friend_remove",{p_user:f.username});toast("친구를 끊었어요");frm="list";await loadF(true);drawF();nudge([f.uid])}catch(e){toast(authErr(e))}
@@ -2004,7 +2155,7 @@ addEventListener("pagehide",()=>{if(liveT&&L.acct){try{fetch(SB_URL+"/rest/v1/rp
 if(L.acct){startFPoll();rtConnect();loadF();pushPub()}
 
 // ══ 홈: 그룹 순위 · 운동 중인 친구 (정사각 카드 2개) ══
-let HR=[], HRc="", hBusy=false, hper=L.hper||"today";
+let HR=[], HRc="", hBusy=false, hper=L.hper==="custom"?"today":(L.hper||"today"); per=hper;
 const HPER=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
 const homeGroup=()=>L.groups.length?(L.groups.find(g=>g.c===L.hg)||L.groups[0]):null;
 async function refreshHome(){
@@ -2060,7 +2211,7 @@ function renderSocLive(){
   // 순서가 바뀌면 부드럽게 이동
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches)box.querySelectorAll("[data-lu]").forEach(e=>{const o=old[e.dataset.lu]; if(o==null)return; const d=o-e.getBoundingClientRect().top; if(Math.abs(d)>1)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:600,easing:"cubic-bezier(.32,.72,0,1)"})});
   $("#socLc .sl-h").classList.toggle("on",liveN>0);
-  $("#socLn").textContent=fr.length?(liveN?liveN+" / "+fr.length+"명":fr.length+"명"):"";
+  $("#socLn").textContent=liveN+"명";
   $("#socLe").classList.toggle("on",!loading&&!fr.length);
   $("#socLs").textContent=L.acct?"":"로그인하면 친구 운동이 보여요";
   if(FRD)socLiveFirst=false;
@@ -2068,34 +2219,34 @@ function renderSocLive(){
 }
 // ── 기간 선택 ──
 const md=k=>(Math.floor(k/100)%100)+"/"+(k%100);
-const perLabel=()=>hper==="custom"&&L.hrng?md(L.hrng[0])+"~"+md(L.hrng[1]):(HPER.find(x=>x[0]===hper)||HPER[0])[1];
+const perLabel=()=>(HPER.find(x=>x[0]===hper)||HPER[0])[1];
 const isoK=k=>{k=String(k);return k.slice(0,4)+"-"+k.slice(4,6)+"-"+k.slice(6,8)};
-function closePerPop(){const o=$("#perPop"); if(o)o.remove()}
+// 이전 버튼: 앞 화면이 왼쪽에서 들어오듯 돌아옴
+function bkAnim(B){
+  if(!B)return; B.classList.remove("fade","pfin","bk"); void B.offsetWidth; B.classList.add("bk");
+  clearTimeout(B._bk); B._bk=setTimeout(()=>B.classList.remove("bk"),900)}
+function closePerPop(){const o=$("#perPop"); if(!o)return; o.removeAttribute("id"); o.classList.add("out"); setTimeout(()=>o.remove(),200)}
+const CHK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function openPerPop(btn){
   if($("#perPop")){closePerPop();return}
-  const now=Date.now(), tk=key(now), minK=key(now-62*864e5), wk=key(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()-new Date().getDay()));
-  const rg=L.hrng||[wk,tk];
-  const pop=document.createElement("div"); pop.id="perPop"; pop.className="glass perpop";
-  pop.innerHTML=HPER.map(([k,n])=>`<button data-k="${k}" class="${hper===k?"on":""}">${n}</button>`).join("")+
-   `<div class="prg"><small>기간 직접 설정 (최근 2개월)</small><div class="prr"><input type="date" id="pA" min="${isoK(minK)}" max="${isoK(tk)}" value="${isoK(rg[0])}"><span>~</span><input type="date" id="pB" min="${isoK(minK)}" max="${isoK(tk)}" value="${isoK(rg[1])}"></div><button class="prs" id="pS">적용</button></div>`;
-  const app=$(".app"); app.appendChild(pop);
-  const r=btn.getBoundingClientRect(), a=app.getBoundingClientRect();
-  pop.style.top=(r.bottom-a.top+6)+"px";
-  pop.style.left=Math.min(Math.max(8,r.left-a.left),a.width-pop.offsetWidth-8)+"px";
-  const apply=()=>{closePerPop(); save(); G_sigReset(); renderSoc()};
-  pop.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{hper=L.hper=b.dataset.k; apply()});
-  $("#pS").onclick=()=>{
-    let A=+($("#pA").value||"").replace(/-/g,""), B=+($("#pB").value||"").replace(/-/g,"");
-    if(!A||!B)return toast("날짜를 골라 주세요");
-    if(A>B)[A,B]=[B,A];
-    L.hrng=[A,B]; hper=L.hper="custom"; apply()};
-  setTimeout(()=>{const off=ev=>{if(!pop.isConnected){document.removeEventListener("pointerdown",off,true);return} if(!pop.contains(ev.target)&&ev.target!==btn){closePerPop();document.removeEventListener("pointerdown",off,true)}}; document.addEventListener("pointerdown",off,true)},0);
+  const app=$(".app"), pop=document.createElement("div"); pop.id="perPop"; pop.className="glass perpop";
+  pop.innerHTML=HPER.map(([k,n])=>`<button data-k="${k}" class="${hper===k?"on":""}"><span>${n}</span>${hper===k?CHK:""}</button>`).join("");
+  pop.style.visibility="hidden"; app.appendChild(pop);
+  // 버튼 위·아래 남은 공간과 좌·우 남은 공간을 비교해서 더 넓은 쪽 옆에 띄움
+  const r=btn.getBoundingClientRect(), a=app.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight, gap=6, m=8;
+  const below=a.bottom-r.top, above=r.bottom-a.top, goDown=below>=ph+m||below>=above;
+  const right=a.right-r.right, left=r.left-a.left, goRight=right>=pw+gap+m||right>=left;
+  let top=goDown?r.top-a.top:r.bottom-a.top-ph, lf=goRight?r.right-a.left+gap:r.left-a.left-gap-pw;
+  top=Math.min(Math.max(m,top),a.height-ph-m); lf=Math.min(Math.max(m,lf),a.width-pw-m);
+  pop.style.top=top+"px"; pop.style.left=lf+"px"; pop.style.transformOrigin=(goRight?"left":"right")+" "+(goDown?"top":"bottom"); pop.style.visibility="";
+  pop.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{hper=L.hper=per=b.dataset.k; closePerPop(); save(); G_sigReset(); renderSoc()});
+  setTimeout(()=>{const off=ev=>{const el=$("#perPop"); if(!el){document.removeEventListener("pointerdown",off,true);return} if(!el.contains(ev.target)&&!btn.contains(ev.target)){closePerPop();document.removeEventListener("pointerdown",off,true)}}; document.addEventListener("pointerdown",off,true)},0);
 }
 const G_sigReset=()=>{const G=$("#socG"); if(G)delete G.dataset.sig};
 function renderSoc(onlyDots){
   const G=$("#socG"); if(!G)return; const g=homeGroup();
   const lvSet=new Set(L.acct&&FRD?(FRD.friends||[]).filter(f=>f.live).map(f=>f.uid):[]);
-  const sig=L.groups.map(x=>x.c+x.name).join("|")+"#"+(g?g.c:"")+"#"+hper+"#"+(L.hrng||"");
+  const sig=L.groups.map(x=>x.c+x.name).join("|")+"#"+(g?g.c:"")+"#"+hper;
   if(G.dataset.sig!==sig){
     G.dataset.sig=sig;
     if(!g){G.innerHTML=`<div class="sh"><span class="shn"><b>그룹 순위</b></span></div><p class="soc-h">그룹을 만들고<br>친구와 겨뤄보세요</p>`;return}
@@ -2106,7 +2257,10 @@ function renderSoc(onlyDots){
   const rows=$("#socRows"); if(!rows)return;
   if(HRc!==g.c){if(!rows.children.length)rows.innerHTML='<p class="soc-h">불러오는 중…</p>'; return}
   rows.querySelector(".soc-h")?.remove();
-  const R=[...HR].sort((a,b)=>score(b,hper)-score(a,hper));
+  const liveMap=new Map(L.acct&&FRD?(FRD.friends||[]).filter(f=>f.live).map(f=>[f.uid,f]):[]);
+  const SC=r=>score(r,hper)+(r.uid===L.uid?(typeof running!=="undefined"&&running?tot():0):(liveMap.has(r.uid)?(+liveMap.get(r.uid).n||0):0));
+  const meRow={...(HR.find(r=>r.uid===L.uid)||{}),...mine(g.c)};
+  const R=[...HR.filter(r=>r.uid!==L.uid),meRow].sort((a,b)=>SC(b)-SC(a));
   if(!R.length){rows.innerHTML='<p class="soc-h">아직 참여자가 없어요</p>';return}
   const mi=R.findIndex(r=>r.uid===L.uid);
   const show=(mi>2?[0,1,mi]:[0,1,2]).filter(i=>R[i]).map(i=>({r:R[i],i}));
@@ -2114,12 +2268,12 @@ function renderSoc(onlyDots){
   have.forEach((e,u)=>{if(!show.some(x=>x.r.uid===u))e.remove()});
   const first=socGFirst;
   show.forEach(({r,i})=>{
-    const sc=score(r,hper), me=r.uid===L.uid; let e=have.get(r.uid);
+    const sc=SC(r), me=r.uid===L.uid; let e=have.get(r.uid);
     if(!e){e=document.createElement("div");e.className="hr"+(first?" in":"");e.dataset.ru=r.uid;
-      e.innerHTML='<span class="p"></span><span class="av hav"></span><span class="n"></span><i class="lvd"></i><span class="num"></span>';
+      e.innerHTML='<span class="av hav"></span><span class="n"></span><i class="lvd"></i><span class="num"></span>';
       if(first)rmAnim(e)}
     e.classList.toggle("me",me); e.classList.toggle("lv",!me&&lvSet.has(r.uid));
-    e.querySelector(".p").textContent=sc>0&&i===0?"🥇":sc>0&&i===1?"🥈":sc>0&&i===2?"🥉":String(i+1);
+    e.dataset.rk=sc>0&&i<3?String(i+1):"0";   // 1·2·3등은 줄 전체를 금·은·동으로 채움
     setAv(e.querySelector(".hav"),me?L.avatar:(r.pic||friendPic(r.uid)),(me?(L.nick||"나"):(r.name||"?")).slice(0,1).toUpperCase());
     e.querySelector(".n").textContent=(r.name||"이름 없음")+(me?" (나)":"");
     cntTo(e.querySelector(".num"),sc,fmt);   // 정보만 교체, 개수는 1씩 올라감
@@ -2131,7 +2285,7 @@ function renderSoc(onlyDots){
   const f=()=>{const h=r.getBoundingClientRect().height; if(h>0){c.style.setProperty("--rowh",h+"px");c.classList.add("sync")}};
   new ResizeObserver(f).observe(r); f()})();
 $("#socGc").onclick=()=>{const g=homeGroup(); gm="list";fErr=""; if(g)openG(g.c); else drawG(true); open("gsheet")};
-setInterval(()=>{if(document.hidden||phase!=="idle"||document.querySelector(".sheet.open"))return; refreshHome()},15000);
+setInterval(()=>{if(document.hidden||phase!=="idle"||document.querySelector(".sheet.open"))return; refreshHome()},8000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshHome()});
 refreshHome();
 
