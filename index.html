@@ -964,6 +964,49 @@ html,body{background:#000;min-height:100lvh}
 .top .gear::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,#ffffff24 0,#ffffff00 45%)}
 .top .gear .ic{position:relative;width:1.3em;height:1.3em;stroke-width:1.7;filter:drop-shadow(0 1px 2px #0008)}
 .top .gear:active{transform:scale(.92);background:linear-gradient(180deg,#ffffff2b,#ffffff12)}
+
+/* ── 수정: 겹침 순서 · 기간 선택 · 공유 · 시작 대기 ── */
+.toast{z-index:9998}.cfm{z-index:9995}.perpop{z-index:9980}
+.hper{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.perpop>button.hot{background:#ffffff26}.perpop>button.on.hot{background:#fff}
+.seg.pseg{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.seg.pseg .thumb{position:absolute;z-index:0;top:.25em;bottom:.25em;left:.25em;width:calc((100% - .5em)/4);border-radius:2em;background:#fff;
+  box-shadow:0 .3em .9em #0007,inset 0 1px 0 #fff;transform:translateX(calc(var(--i,0)*100%));transition:transform .42s var(--ez);pointer-events:none}
+.seg.pseg.drag .thumb{transform:translateX(calc(var(--i,0)*100%)) scale(1.08);transition-duration:.28s}
+.seg.pseg button,.seg.pseg button.on{background:none}
+.seg.pseg button.on,.seg.pseg button.hot{color:#000}
+.seg.pseg.drag button.on:not(.hot){color:var(--mut)}
+.gcrow{display:flex;align-items:center;gap:.5em;margin:0 .2em .9em}
+.gcrow .code{margin:0}
+.gshare{display:inline-flex;align-items:center;gap:.45em;padding:.6em 1.05em;border-radius:2em;font-weight:800;font-size:.95em;background:#fff;color:#000;
+  box-shadow:0 .4em 1.2em #ffffff22;transition:transform .35s var(--ez)}
+.gshare:active{transform:scale(.94)}
+.pre .pcx{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 2.4em);transform:translateX(-50%);width:9em;height:3.1em;border-radius:2em;font-weight:600;color:#fff;
+  background:linear-gradient(180deg,#ffffff20,#ffffff0b);border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;pointer-events:none;transition:opacity .4s}
+.pre.wait .pcx{opacity:1;pointer-events:auto}
+.pre.hold.wait .pm{opacity:1;filter:none}
+/* 그룹 공유 창 */
+.shp{position:absolute;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s .45s}
+.shp.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.shp-bg{position:absolute;inset:0;background:#000000a6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .4s var(--ez)}
+.shp.on .shp-bg{opacity:1}
+.shp-card{position:relative;width:min(calc(100% - 1.4em),30em);margin-bottom:calc(env(safe-area-inset-bottom) + .8em);padding:1em 1em 1.05em;border-radius:2em;
+  background:linear-gradient(180deg,#ffffff24,#ffffff12),#1c1c1ecc;-webkit-backdrop-filter:blur(34px) saturate(140%);backdrop-filter:blur(34px) saturate(140%);
+  border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff40,0 1.2em 3em #0000008c;transform:translateY(112%);transition:transform .5s var(--ez)}
+.shp.on .shp-card{transform:none}
+.shp-h{display:flex;align-items:center;justify-content:space-between;margin:0 .2em .8em}
+.shp-h b{font-size:1.1em;font-weight:800}
+.shp-x{font-size:.82em;font-weight:700;padding:.5em 1em;border-radius:1em;background:var(--chip)}
+.shp-pv{display:grid;place-items:center;min-height:9em}
+.shp-ld{color:var(--mut);font-size:.9em;font-weight:600;text-align:center;line-height:1.5;padding:2em 1em}
+.shp-img{display:block;border-radius:1.2em;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 .8em 2em #0007;-webkit-touch-callout:none}
+a.shp-img{transition:transform .35s var(--ez)}a.shp-img:active{transform:scale(.97)}
+.shp-img img{display:block;width:auto;max-width:100%;max-height:46svh;margin:0 auto}
+.shp-hint{text-align:center;color:var(--mut);font-size:.76em;font-weight:600;min-height:1.2em;margin:.7em 0 .1em}
+.shp-a{display:grid;grid-template-columns:1.25fr 1fr;gap:.55em;margin-top:.6em}
+.shp-a button{height:3.4em;border-radius:2em;font-weight:700;font-size:.95em;background:#ffffff14;border:1px solid #ffffff1f;transition:transform .35s var(--ez),opacity .3s}
+.shp-a button.pri{background:#fff;color:#000;border-color:#fff}
+.shp-a button:active{transform:scale(.96)}.shp-a button:disabled{opacity:.5}
 </style>
 
 </head>
@@ -1074,7 +1117,7 @@ html,body{background:#000;min-height:100lvh}
       </div>
     </div></section>
 
-  <section class="pre" id="pre"><p class="pt" id="pt"></p><button class="go" id="go">운동 시작</button><small class="pm" id="pm"></small><div class="cl" id="cl"></div></section>
+  <section class="pre" id="pre"><p class="pt" id="pt"></p><button class="go" id="go">운동 시작</button><small class="pm" id="pm"></small><div class="cl" id="cl"></div><button class="pcx" id="pcx">취소</button></section>
 
   <section class="sum" id="sum">
     <div class="sc">
@@ -1116,6 +1159,12 @@ const DEFAULT_AVATAR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIA
 const okPic=p=>typeof p==="string"&&p.length<60000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p);
 const avCls=p=>" ph", avStyle=p=>` style="background-image:url(${okPic(p)?p:DEFAULT_AVATAR})"`;
 const setAv=(el,p,l)=>{if(!el)return; el.classList.add("ph"); el.style.backgroundImage=`url(${okPic(p)?p:DEFAULT_AVATAR})`; el.textContent=""};
+let tDown=0; const pendD=new Map();
+const touching=()=>tDown&&Date.now()-tDown<4000;
+const idleDo=(k,fn)=>{if(touching())pendD.set(k,fn);else fn()};
+const flushD=()=>{if(touching())return;const a=[...pendD.values()];pendD.clear();a.forEach(f=>{try{f()}catch(e){console.error(e)}})};
+addEventListener("touchstart",()=>{tDown=Date.now()},{capture:true,passive:true});
+["touchend","touchcancel"].forEach(t=>addEventListener(t,()=>{tDown=0;setTimeout(flushD,400)},{capture:true,passive:true}));
 let tt; const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)};
 
 // ── 운동 기록: 달력 + 목록 ──
@@ -1175,7 +1224,13 @@ function render(){
 render();
 
 let zc=5;
-const app=$(".app"), open=id=>{const el=$("#"+id); el.style.zIndex=++zc; el.classList.add("open");app.classList.add("so");stackSheets()}, shut=id=>{$("#"+id).classList.remove("open","under");if(!document.querySelector(".sheet.open"))app.classList.remove("so");stackSheets(); if(id==="gsheet")leaveView(); if(id==="gsheet"||id==="fsheet")setTimeout(()=>typeof refreshHome==="function"&&refreshHome(),300)};
+function rez(el){   // z-index가 계속 커지면 확인창·토스트(고정값)가 시트 뒤로 숨어 버튼이 안 눌림 → 주기적으로 번호를 다시 매김
+  if(zc<=40)return; zc=5;
+  const o=[...document.querySelectorAll(".sheet.open")].filter(e=>e!==el).sort((a,b)=>(+a.style.zIndex||0)-(+b.style.zIndex||0));
+  document.querySelectorAll(".sheet").forEach(e=>{if(e!==el&&!e.classList.contains("open"))e.style.zIndex=""});
+  o.forEach(e=>e.style.zIndex=++zc);
+}
+const app=$(".app"), open=id=>{const el=$("#"+id); rez(el); el.style.zIndex=++zc; el.classList.add("open");app.classList.add("so");stackSheets()}, shut=id=>{$("#"+id).classList.remove("open","under");if(!document.querySelector(".sheet.open"))app.classList.remove("so");stackSheets(); if(id==="gsheet")leaveView(); if(id==="gsheet"||id==="fsheet")setTimeout(()=>typeof refreshHome==="function"&&refreshHome(),300)};
 function stackSheets(){const o=[...document.querySelectorAll(".sheet.open")], top=o.reduce((m,e)=>(+e.style.zIndex||0)>(+(m&&m.style.zIndex)||0)?e:m,null); o.forEach(e=>e.classList.toggle("under",e!==top))}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>shut(b.dataset.close));
 $("#hist").onclick=()=>{const n=new Date();calY=n.getFullYear();calM=n.getMonth();selK=null;drawRec();$("#sheet").scrollTop=0;open("sheet")};
@@ -1203,7 +1258,8 @@ function hold(btn,d){
   const fire=()=>{n++; const st=n<12?1:n<40?gStep(gv):gStep(gv)*5;           // 길게 누를수록 빨라짐
     gSet(d>0?gv+st:gv-st);vib(4)}, stop=()=>{clearTimeout(t1);clearInterval(t2)};
   btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();n=0;fire();t1=setTimeout(()=>{t2=setInterval(fire,70)},380)});
-  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
+  ["pointerup","pointerleave","pointercancel","lostpointercapture","contextmenu","blur"].forEach(ev=>btn.addEventListener(ev,stop));
+  document.addEventListener("visibilitychange",stop);
 }
 hold($("#gMinus"),-1); hold($("#gPlus"),1);
 gIn.addEventListener("input",()=>{gIn.value=gIn.value.replace(/\D/g,"").slice(0,5); if(+gIn.value>G_MAX)gIn.value=G_MAX; if(gIn.value)gSet(+gIn.value,true)});
@@ -1294,15 +1350,23 @@ const score=(r,p)=>{const d=r.days||{},n=new Date(),y=n.getFullYear(),m=n.getMon
   const f=p==="today"?key(n):p==="week"?key(new Date(y,m,dd-wd)):key(new Date(y,m,1));
   return Object.entries(d).reduce((s,[k,v])=>+k>=f?s+(+v||0):s,0)};
 function leaveView(){clearInterval(pollT);pollT=null;cur=null;rows=[];loaded=false;gErr="";openU=null;leaveArm=0}
+// 4초마다 모든 참여자의 프로필 사진(수십 KB)까지 받으면 느려짐 → 처음 한 번만 사진 포함
+let lightSel=true;
+async function loadMembers(c,full){
+  if(full||!lightSel||noPic)return sb(`members?code=eq.${c}&select=*`);
+  try{return await sb(`members?code=eq.${c}&select=uid,name,days,total,recent,upd`)}
+  catch(e){if(/PGRST|42703|column/i.test(String(e&&e.message))){lightSel=false;return sb(`members?code=eq.${c}&select=*`)} throw e}
+}
 async function pull(first){
   if(!cur)return; const c=cur;
   try{
-    const [R,G]=await Promise.all([sb(`members?code=eq.${c}&select=*`),first?sb(`groups?code=eq.${c}&select=name`):null]);
+    const [R,G]=await Promise.all([loadMembers(c,first||!loaded),first?sb(`groups?code=eq.${c}&select=name`):null]);
     if(c!==cur)return;
     if(first&&G){if(!G.length){gErr="삭제됐거나 없는 그룹이에요";loaded=true;return drawG(true)} addG(c,G[0].name)}
-    const ch=first||!loaded||gErr||JSON.stringify(R)!==JSON.stringify(rows);
+    if(!first&&Array.isArray(R))R.forEach(r=>{if(r.pic===undefined){const o=rows.find(x=>x.uid===r.uid);if(o&&o.pic)r.pic=o.pic}});
+    const hard=first||!loaded||gErr, ch=hard||JSON.stringify(R)!==JSON.stringify(rows);
     rows=R||[]; loaded=true; gErr="";
-    if(ch)drawG(first);
+    if(hard)drawG(first); else if(ch)idleDo("g",()=>{if(cur===c)drawG(false)});
   }catch(e){if(c!==cur)return; if(first||!loaded){gErr=why(e);loaded=true;drawG(first)}}
 }
 async function create(name,nm){
@@ -1350,16 +1414,26 @@ async function leave(){
   leaveView(); drawG(true); toast("그룹에서 나왔어요");
 }
 const BACK=`<svg width="9" height="15" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2L2 8l6 6"/></svg>`;
+// 코드 입력칸: 항상 맨 앞에 # 가 있고 지워지지 않음 (붙여넣기한 문장 속 #코드도 알아서 뽑아 씀)
+function hashField(el,norm,n,re){
+  const end=()=>{try{el.setSelectionRange(el.value.length,el.value.length)}catch{}};
+  const set=()=>{const m=re.exec(el.value), body=norm(m?m[1]:el.value).slice(0,n), nv="#"+body; if(el.value!==nv)el.value=nv; end()};
+  el.value="#";
+  el.addEventListener("input",set);
+  el.addEventListener("focus",()=>setTimeout(end,0));
+  el.addEventListener("click",()=>{if(el.selectionStart<1&&el.selectionEnd<1)end()});
+  el.addEventListener("keydown",e=>{if((e.key==="Backspace")&&el.selectionStart<=1&&el.selectionEnd<=1)e.preventDefault()});
+}
 function drawForm(B){
   const nm=esc(L.nick||"");
   const T={new:["그룹 만들기","만들기"],join:["코드로 참여","참여하기"],name:["내 이름","저장"]}[gm];
   B.innerHTML=`<button class="back" id="gBack">${BACK}이전</button><h1>${T[0]}</h1>`+
     (gm==="new"?`<label class="glass fld"><small>그룹 이름</small><input id="fA" maxlength="20" autocomplete="off" enterkeyhint="next" placeholder="예: 아침 푸시업"></label>`:"")+
-    (gm==="join"?`<label class="glass fld"><small>그룹 코드</small><input id="fA" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" placeholder="#A1B2C3"></label>`:"")+
+    (gm==="join"?`<label class="glass fld"><small>그룹 코드</small><input id="fA" class="code" autocomplete="off" inputmode="text" autocapitalize="characters" spellcheck="false" enterkeyhint="next" placeholder="#A1B2C3"></label>`:"")+
     `<label class="glass fld"><small>그룹에서 쓸 내 이름</small><input id="fN" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="나" value="${nm}"></label>
     <p class="ferr" id="fErr">${esc(fErr)}</p><button class="gs-save" id="fGo">${T[1]}</button>`;
   const A=$("#fA"), N=$("#fN"), go=$("#fGo");
-  if(A&&gm==="join")A.addEventListener("input",()=>{const p=A.selectionStart===A.value.length;A.value=normCode(A.value).slice(0,6);if(p)A.selectionStart=A.selectionEnd=A.value.length});
+  if(A&&gm==="join")hashField(A,normCode,6,/#([A-Za-z0-9]{6})(?![A-Za-z0-9])/);
   A?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();N.focus()}});
   N.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
   const label=go.textContent;
@@ -1394,10 +1468,11 @@ function drawG(anim=true){
   const g=L.groups.find(x=>x.c===cur)||{name:"그룹"};
   const R=[...rows].map(r=>r.uid===L.uid?{...r,...mine(cur)}:r).sort((a,b)=>score(b,per)-score(a,per)), top=Math.max(1,...R.map(r=>score(r,per)));
   const P=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
+  const oldSeg=B.querySelector("#gSeg"), fx=oldSeg?oldSeg.querySelector(".thumb").getBoundingClientRect().left:null;
   B.innerHTML=`<button class="back" id="gBack">${BACK}이전</button>
    <h1>${esc(g.name)}</h1>
-   <button class="glass code" id="gCode">#${esc(cur)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
-   <div class="glass seg">${P.map(([k,n])=>`<button data-p="${k}" class="${k===per?"on":""}">${n}</button>`).join("")}</div>`+
+   <div class="gcrow"><button class="glass code" id="gCode">#${esc(cur)}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><button class="gshare" id="gShare" aria-label="그룹 공유"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M6 11H5.5A1.5 1.5 0 0 0 4 12.5v6A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H18"/></svg>공유</button></div>
+   <div class="glass seg pseg" id="gSeg" style="--i:${Math.max(0,P.findIndex(x=>x[0]===per))}">${P.map(([k,n])=>`<button data-p="${k}" class="${k===per?"on":""}">${n}</button>`).join("")}<i class="thumb"></i></div>`+
    (gErr?`<p class="empty-msg">${esc(gErr)}</p><div class="acts" style="grid-template-columns:1fr"><button class="glass" id="gRetry">다시 시도</button></div>`
    :!loaded?`<p class="empty-msg">참여자를 불러오는 중…</p>`
    :R.length?R.map((r,i)=>{const sc=score(r,per),me=r.uid===L.uid,o=openU===r.uid,pc=sc/top*100;
@@ -1407,14 +1482,15 @@ function drawG(anim=true){
       (o?`<div class="rc">${(Array.isArray(r.recent)?r.recent:[]).length?r.recent.map(s=>{const d=new Date(s.t);return `<div><span>${d.getMonth()+1}/${d.getDate()}</span><span>${+s.n||0}회 · ${+s.sec||0}초</span></div>`}).join(""):`<div><span>아직 기록이 없어요</span></div>`}</div>`:"")+`</button>`}).join("")
    :`<p class="empty-msg">아직 참여자가 없어요.<br>코드를 친구에게 보내 보세요.</p>`)+
    `<button class="leave" id="gLeave">그룹 나가기</button>`;
+  {const ns=B.querySelector("#gSeg"); if(ns){   // 다시 그려도 기간 선택 막대는 그대로 두고 부드럽게 이어서 움직임
+    if(oldSeg&&oldSeg!==ns)ns.replaceWith(oldSeg); const S=oldSeg||ns; syncSeg(S); bindSeg(S);
+    const th=S.querySelector(".thumb"); if(fx!=null&&!RM){const dx=fx-th.getBoundingClientRect().left; if(Math.abs(dx)>1)th.animate([{translate:dx+"px"},{translate:"0px"}],{duration:380,easing:"cubic-bezier(.32,.72,0,1)"})}}}
   if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>B.querySelectorAll(".b i").forEach(i=>i.style.width=i.dataset.w+"%")));
   $("#gBack").onclick=()=>{leaveView();drawG(false);bkAnim($("#gbody"))};
-  $("#gCode").onclick=async()=>{const t=`pushr 그룹 ‘${g.name}’ 코드: #${cur}`;
-    try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==="AbortError")return}
-    try{await navigator.clipboard.writeText("#"+cur);toast("코드를 복사했어요")}catch{toast("#"+cur)}};
+  $("#gCode").onclick=async()=>{try{await navigator.clipboard.writeText("#"+cur);toast("코드를 복사했어요 · #"+cur)}catch{toast("#"+cur)}};
+  $("#gShare").onclick=openShare;
   $("#gLeave").onclick=leave;
   $("#gRetry")&&($("#gRetry").onclick=()=>{gErr="";loaded=false;drawG(false);push(cur).catch(()=>{}).then(()=>pull(true))});
-  B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{per=hper=L.hper=b.dataset.p;save();G_sigReset();renderSoc();drawG(false)});
   B.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.u?null:b.dataset.u;drawG(false)});
   B.querySelectorAll("[data-fu]").forEach(b=>b.onclick=e=>{e.stopPropagation();fTap(b.dataset.fu)});
 }
@@ -1517,7 +1593,7 @@ document.querySelectorAll(".sheet").forEach(S=>{
   };
   const clear=()=>{for(const e of [S,Hm,Bar])["transition","transform","opacity","filter"].forEach(k=>e.style[k]="")};
   S.addEventListener("touchstart",e=>{
-    if(!S.classList.contains("open")||e.touches.length>1||e.target.closest(".gs-dial,input,textarea")){id=null;return}
+    if(!S.classList.contains("open")||e.touches.length>1||e.target.closest(".gs-dial,.pseg,input,textarea")){id=null;return}
     const t=e.touches[0]; id=t.identifier; y0=ly=t.clientY; lt=performance.now(); dy=0; vel=0; act=false;
   },{passive:true});
   S.addEventListener("touchmove",e=>{
@@ -1545,7 +1621,7 @@ document.querySelectorAll(".sheet").forEach(S=>{
 pushAll();
 
 // ── 운동 ──
-let fl, stream, wake, running=false, manual=false, lo=null, hi=null, sm=null, st="up", lastCount=-1e9, lastT=-1, sess=0;
+let fl, stream, wake, running=false, manual=false, lo=null, hi=null, sm=null, st="up", lastCount=-1e9, lastT=-1, sess=0, shakeUntil=0, lostAt=0, lastPh=0, lastDet=0, lastFace=null, faceN=0, detErr=0, prepDone=false, modelP=null;
 let sets=[0], setAct=[0], cs=0, paused=false, ending=false, act=0, rest=0, mark=0, t0w=0, wx=null, pos=null, last=null, tmShown="";
 const v=$("#v"), W=$("#wo"), msg=t=>$("#st").textContent=t;
 const pad=n=>String(n).padStart(2,"0");
@@ -1565,6 +1641,14 @@ async function model(){
   try{face=await FaceLandmarker.createFromOptions(f,faceOpt("GPU"))}catch{face=await FaceLandmarker.createFromOptions(f,faceOpt("CPU"))}
   try{pose=await PoseLandmarker.createFromOptions(f,poseOpt("GPU"))}catch{pose=await PoseLandmarker.createFromOptions(f,poseOpt("CPU"))}
   fl={face,pose};
+}
+// 오래 걸리면 포기하고 다음으로 (무한 대기 방지)
+const withTO=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error("timeout")),ms);Promise.resolve(p).then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})});
+const LOADMSG="인식 모델을 불러오는 중이에요. 잠시만 기다려 주세요";
+const loadModel=()=>modelP??=model().catch(e=>{modelP=null;throw e});
+function abortStart(m){
+  try{cleanup()}catch{}
+  phase="idle"; const pre=$("#pre"); pre.classList.remove("on","in","hold","fade","wait"); $("#cl").innerHTML=""; W.classList.remove("on","out"); if(m)toast(m);
 }
 function ui(){
   const n=sets[cs], c=$("#cn");
@@ -1591,7 +1675,7 @@ function setWx(){$("#wT").textContent=wx?wx.t+"°C":"--";$("#wH").textContent=wx
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let phase="idle", prepP=null, prepMsg="";
 function resetRun(){
-  sets=[0];setAct=[0];cs=0;paused=false;ending=false;act=0;rest=0;lo=hi=null;resetTrack();resetRange();shakeUntil=0;lastCount=-1e9;lostAt=0;msgState="";manual=false;wx=null;pos=null;running=false;tmShown="";prepMsg="";
+  sets=[0];setAct=[0];cs=0;paused=false;ending=false;act=0;rest=0;lo=hi=null;resetTrack();resetRange();shakeUntil=0;lastCount=-1e9;lostAt=0;lastFace=null;faceN=0;lastDet=0;detErr=0;msgState="";manual=false;wx=null;pos=null;running=false;tmShown="";prepMsg="";
   W.classList.remove("out","bright");W.classList.toggle("cam",!!L.cam);$("#cam").classList.toggle("on",!!L.cam);$("#sun").classList.remove("on");$("#tmv").textContent="00:00.00";msg("");ui();
 }
 // ── 카메라: 처음 실행할 때 한 번만 권한을 묻고, 이후엔 같은 스트림을 다시 씀 ──
@@ -1611,6 +1695,12 @@ async function getCam(){
 function parkCam(){stream?.getTracks().forEach(t=>t.enabled=false);v.pause();v.srcObject=null}   // 끄지 않고 잠시 멈춤 → 다음 운동 때 다시 묻지 않음
 // 앱이 백그라운드로 가도 스트림을 끊지 않음(끊으면 돌아와서 권한을 또 물어봄). 카메라만 잠시 꺼 둠
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!running)stream?.getTracks().forEach(t=>t.enabled=false)});
+document.addEventListener("visibilitychange",async()=>{
+  if(document.hidden||!running)return;
+  try{if(stream&&!camLive()){const s=await getCam();v.srcObject=s}}catch{}
+  try{if(v.srcObject&&v.paused)await v.play()}catch{}
+  try{if(!wake||wake.released)wake=await navigator.wakeLock?.request("screen")}catch{}
+});
 async function firstCam(){
   if(L.camAsked||!navigator.mediaDevices?.getUserMedia)return;
   L.camAsked=1; save();
@@ -1618,18 +1708,28 @@ async function firstCam(){
   try{await getCam(); if(phase==="idle")parkCam()}catch{}
 }
 async function prepare(id){
-  $("#pm").textContent="카메라를 켜는 중…";
-  try{const s=await getCam();
-    if(id!==sess){if(phase==="idle")parkCam();return} v.srcObject=s; await v.play()}
-  catch{if(id!==sess)return; manual=true; prepMsg="카메라를 켤 수 없어요. 권한을 허용하고 https 또는 localhost에서 열어주세요. 숫자를 탭하면 직접 셀 수 있어요"; $("#pm").textContent=""; return}
-  if(id!==sess)return; $("#pm").textContent="인식 모델을 불러오는 중…";
-  try{await model()}
-  catch{if(id!==sess)return; manual=true; prepMsg="인식 모델을 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 숫자를 탭하면 직접 셀 수 있어요"}
-  if(id===sess)$("#pm").textContent="";
+  prepDone=false;
+  try{
+    $("#pm").textContent="카메라를 켜는 중…";
+    try{const s=await withTO(getCam(),20000);
+      if(id!==sess){if(phase==="idle")parkCam();return} v.srcObject=s; await withTO(v.play(),6000)}
+    catch{if(id!==sess)return; manual=true; prepMsg="카메라를 켤 수 없어요. 권한을 허용하고 https 또는 localhost에서 열어주세요. 숫자를 탭하면 직접 셀 수 있어요"; $("#pm").textContent=""; return}
+    if(id!==sess)return; $("#pm").textContent="";
+    // 인식 모델은 기다리지 않고 뒤에서 불러옴 → 네트워크가 느려도 화면이 멈추지 않음
+    if(!fl){
+      prepMsg=LOADMSG; if(running)msg(LOADMSG);
+      withTO(loadModel(),30000).then(()=>{if(id!==sess)return; if(prepMsg===LOADMSG)prepMsg=""; if($("#st").textContent===LOADMSG)msg("")})
+        .catch(()=>{if(id!==sess)return; manual=true; prepMsg="인식 모델을 불러오지 못했어요. 인터넷 연결을 확인해 주세요. 숫자를 탭하면 직접 셀 수 있어요"; if(running){msg(prepMsg);setTimeout(()=>{if(running)msg("")},6000)}});
+    }
+  }finally{if(id===sess)prepDone=true}
 }
 // 1단계: 홈 → 위치 안내 화면 (버튼이 아래에서 올라오며 흰색으로 변함)
 function start(){
-  if(phase!=="idle")return; phase="guide"; const id=++sess; resetRun(); armMotion(id); locate(); prepP=prepare(id);
+  if(phase!=="idle")return;
+  try{start0()}catch(e){console.error(e);abortStart("운동을 시작하지 못했어요. 다시 시도해 주세요")}
+}
+function start0(){
+  phase="guide"; const id=++sess; prepDone=false; resetRun(); armMotion(id); locate(); prepP=prepare(id).catch(()=>{});
   const pre=$("#pre"), g=$("#go"), sb=$("#start").getBoundingClientRect();
   $("#pt").textContent=(/iPhone/.test(navigator.userAgent)?"iPhone을":"기기를")+" 바닥에 놓고 위치를 잡으세요";
   pre.classList.remove("hold","fade","in"); $("#cl").innerHTML="";
@@ -1641,6 +1741,10 @@ function start(){
 }
 // 2단계: 3 → 2 → 1 카운트다운 → 운동 화면
 async function begin(){
+  if(phase!=="guide")return;
+  try{await begin0()}catch(e){console.error(e);abortStart("운동을 시작하지 못했어요. 다시 시도해 주세요")}
+}
+async function begin0(){
   if(phase!=="guide")return; phase="count"; const id=sess, pre=$("#pre"), cl=$("#cl"); pre.classList.add("hold");
   await sleep(900); if(id!==sess)return;
   let prev=null;
@@ -1652,7 +1756,11 @@ async function begin(){
     await sleep(850); if(id!==sess)return; el.querySelector(".num").classList.add("out");
     await sleep(150); if(id!==sess)return;
   }
-  await prepP; if(id!==sess)return;
+  // 카메라 준비가 늦어져도 화면이 먹통이 되지 않게: 안내를 보여 주고(취소 가능) 최대 12초만 기다림
+  if(!prepDone)pre.classList.add("wait");
+  await Promise.race([prepP,sleep(12000)]); if(id!==sess)return;
+  pre.classList.remove("wait");
+  if(!prepDone){manual=true; prepMsg="준비가 늦어져서 직접 세는 모드로 시작해요. 숫자를 탭하면 셀 수 있어요"}
   try{wake=await navigator.wakeLock?.request("screen")}catch{}
   if(id!==sess){wake?.release?.().catch(()=>{});wake=null;return}
   W.classList.add("on"); msg(prepMsg); if(manual)setTimeout(()=>{if(running)msg("")},6000);
@@ -1662,10 +1770,22 @@ async function begin(){
 function loop(){
   if(!running)return;
   flush();
-  if(!paused&&!manual&&fl&&v.currentTime!==lastT){lastT=v.currentTime;
+  if(!paused&&!manual&&fl&&v.readyState>=2&&v.currentTime!==lastT){
     const t=performance.now();
-    const faceResult=fl.face.detectForVideo(v,t), poseResult=fl.pose.detectForVideo(v,t);
-    frame(faceResult.faceLandmarks?.[0]||null,poseResult.landmarks?.[0]||null,t);
+    // 모델 두 개를 매 프레임 돌리면 메인 스레드가 막혀 터치가 먹통이 됨 → 분석 사이에 최소 간격을 두고, 얼굴은 3번에 1번만
+    if(t-lastDet>=45){
+      lastT=v.currentTime;
+      try{
+        const pr=fl.pose.detectForVideo(v,t);
+        if(++faceN%3===1){const fr=fl.face.detectForVideo(v,t);lastFace=fr.faceLandmarks?.[0]||null}
+        frame(lastFace,pr.landmarks?.[0]||null,t);
+        detErr=0;
+      }catch(e){
+        console.error(e);
+        if(++detErr>=6){manual=true;msg("인식에 문제가 생겨 직접 세는 모드로 바꿨어요. 숫자를 탭하면 셀 수 있어요");setTimeout(()=>{if(running)msg("")},6000)}
+      }
+      lastDet=performance.now();
+    }
   }
   const s=fmtT(act); if(s!==tmShown){tmShown=s;$("#tmv").textContent=s}
   requestAnimationFrame(loop);
@@ -1774,7 +1894,7 @@ function finish(){
   }
   render(); closeWo();
 }
-$("#start").onclick=start; $("#go").onclick=begin;
+$("#start").onclick=start; $("#go").onclick=begin; $("#pcx").onclick=()=>abortStart("");
 $("#pre").addEventListener("click",e=>{
   if(phase!=="guide"||e.target.closest("#go"))return;
   cleanup(); phase="idle"; const pre=$("#pre"); pre.classList.add("hold"); pre.classList.remove("in"); setTimeout(()=>{if(phase==="idle")pre.classList.remove("on")},520);
@@ -2127,8 +2247,8 @@ async function loadF(force){
     (r.incoming||[]).forEach(x=>x.uid&&(FS[x.uid]="in")); (r.outgoing||[]).forEach(x=>x.uid&&(FS[x.uid]="out")); (r.friends||[]).forEach(x=>x.uid&&(FS[x.uid]="friend"));
     setFDot(); renderSocLive();
     if(ch||force){
-      if(frOpen()&&frm!=="add")drawF();
-      if(cur&&$("#gsheet").classList.contains("open"))drawG(false);
+      if(frOpen()&&frm!=="add")idleDo("f",()=>{if(frOpen()&&frm!=="add")drawF()});
+      if(cur&&$("#gsheet").classList.contains("open"))idleDo("g",()=>{if(cur&&$("#gsheet").classList.contains("open"))drawG(false)});
     }
   }catch(e){
     if(e?.session)return;
@@ -2238,9 +2358,9 @@ function drawF(){
   if(flip&&!matchMedia("(prefers-reduced-motion:reduce)").matches)B.querySelectorAll("[data-p]").forEach(b=>{const o=old[b.dataset.p]; if(o==null)return; const d=o-b.getBoundingClientRect().top; if(Math.abs(d)>1)b.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"})});
   LVX={};LVOLD={};
   $("#fAdd").onclick=()=>{frm="add";frErr="";drawF()};
-  $("#fMe").onclick=async()=>{const t=`pushr 친구 기기 ID: ${devId(L.uid)}`;
+  $("#fMe").onclick=async()=>{const t=`pushr 친구 기기 ID: #${devId(L.uid)}`;
     try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==="AbortError")return}
-    try{await navigator.clipboard.writeText(devId(L.uid));toast("기기 ID를 복사했어요")}catch{toast(devId(L.uid))}};
+    try{await navigator.clipboard.writeText("#"+devId(L.uid));toast("기기 ID를 복사했어요")}catch{toast("#"+devId(L.uid))}};
   B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{frm="prof";fru=b.dataset.p;pfAnim=true;drawF();$("#fsheet").scrollTop=0;loadF()});   // 들어가자마자 최신으로
   const act=(sel,fn,body,msg)=>B.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{if(frBusy)return;frBusy=true;
     try{const before=relIds(); await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);vib(8);await loadF(true);nudge(before)}catch(e){toast(authErr(e))}finally{frBusy=false}});
@@ -2250,11 +2370,11 @@ function drawF(){
 }
 function drawFAdd(B){
   B.innerHTML=`<button class="back" id="fBack">${BACK}이전</button><h1>친구 추가</h1>
-    <label class="glass fld"><small>친구 기기 ID (6자리)</small><input id="fU" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="예: A1B2C3"></label>
+    <label class="glass fld"><small>친구 기기 ID (6자리)</small><input id="fU" class="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="#A1B2C3"></label>
     <p class="ferr" id="fE">${esc(frErr)}</p><button class="gs-save" id="fGo">요청 보내기</button>
     <p class="gs-hint" style="margin-top:1.1em;line-height:1.7">기기 ID는 상대의 설정 맨 아래 또는<br>친구 화면의 ‘내 기기 ID’ 버튼에서 볼 수 있어요.<br>같은 그룹에 있는 사람은 그룹 순위에서<br>친구 아이콘을 눌러 바로 추가할 수 있어요.</p>`;
   const U=$("#fU"), go=$("#fGo");
-  U.addEventListener("input",()=>{U.value=normC(U.value)});
+  hashField(U,normC,6,/#([0-9A-Fa-f]{6})(?![0-9A-Za-z])/);
   U.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go.click()}});
   $("#fBack").onclick=()=>{frm="list";frErr="";drawF();bkAnim($("#fbody"))};
   go.onclick=async()=>{
@@ -2313,15 +2433,16 @@ addEventListener("pagehide",()=>{if(liveT&&L.acct){try{fetch(SB_URL+"/rest/v1/rp
 if(L.acct){startFPoll();rtConnect();loadF();pushPub()}
 
 // ══ 홈: 그룹 순위 · 운동 중인 친구 (정사각 카드 2개) ══
-let HR=[], HRc="", hBusy=false, hper=L.hper==="custom"?"today":(L.hper||"today"); per=hper;
+let HR=[], HRc="", hPicAt=0, hBusy=false, hper=L.hper==="custom"?"today":(L.hper||"today"); per=hper;
 const HPER=[["today","오늘"],["week","주간"],["month","월간"],["total","전체"]];
 const homeGroup=()=>L.groups.length?(L.groups.find(g=>g.c===L.hg)||L.groups[0]):null;
 async function refreshHome(){
   renderSoc(); const g=homeGroup();
   if(!g||!sbOK()||hBusy)return; hBusy=true; const c=g.c;
-  try{let R;
-    try{R=await sb(`members?code=eq.${c}&select=uid,name,days,total${noPic?"":",pic"}`)}
+  try{let R; const needPic=!noPic&&(HRc!==c||Date.now()-hPicAt>120000);
+    try{R=await sb(`members?code=eq.${c}&select=uid,name,days,total${needPic?",pic":""}`)}
     catch(e){if(!noPic&&/PGRST|42703|column|pic/i.test(String(e&&e.message))){noPic=true;R=await sb(`members?code=eq.${c}&select=uid,name,days,total`)} else throw e}
+    if(needPic)hPicAt=Date.now(); else (R||[]).forEach(r=>{const o=HR.find(x=>x.uid===r.uid);if(o&&o.pic)r.pic=o.pic});
     if(homeGroup()?.c===c){HR=R||[];HRc=c}}catch{}
   finally{hBusy=false}
   renderSoc();
@@ -2429,8 +2550,148 @@ function openPerPop(btn){
   let top=goDown?r.top-a.top:r.bottom-a.top-ph, lf=goRight?r.right-a.left+gap:r.left-a.left-gap-pw;
   top=Math.min(Math.max(m,top),a.height-ph-m); lf=Math.min(Math.max(m,lf),a.width-pw-m);
   pop.style.top=top+"px"; pop.style.left=lf+"px"; pop.style.transformOrigin=(goRight?"left":"right")+" "+(goDown?"top":"bottom"); pop.style.visibility="";
-  pop.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{hper=L.hper=per=b.dataset.k; closePerPop(); save(); G_sigReset(); renderSoc()});
+  pop.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>pickPer(b.dataset.k));
   setTimeout(()=>{const off=ev=>{const el=$("#perPop"); if(!el){document.removeEventListener("pointerdown",off,true);return} if(!el.contains(ev.target)&&!btn.contains(ev.target)){closePerPop();document.removeEventListener("pointerdown",off,true)}}; document.addEventListener("pointerdown",off,true)},0);
+}
+
+// ── 기간 선택: 애플처럼 누른 채로 움직여 고르기 ──
+function pickPer(k){hper=L.hper=per=k; closePerPop(); save(); G_sigReset(); renderSoc()}
+// 홈 그룹 카드의 기간 버튼: 누르면 메뉴가 열리고, 손가락을 옮겨 놓았다 떼면 그 항목이 선택됨 (그냥 탭하면 예전처럼 메뉴가 열려 있음)
+function bindPerBtn(btn){
+  let pid=null,sx=0,sy=0,drag=false,was=false,hot=null;
+  const hit=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest("#perPop>button"):null};
+  const mark=b=>{if(b===hot)return; hot&&hot.classList.remove("hot"); hot=b; if(b){b.classList.add("hot");vib(3)}};
+  btn.addEventListener("pointerdown",e=>{
+    e.stopPropagation(); if(pid!==null||(e.pointerType==="mouse"&&e.button!==0))return;
+    pid=e.pointerId; sx=e.clientX; sy=e.clientY; drag=false; hot=null;
+    was=!!$("#perPop"); if(!was)openPerPop(btn);
+    try{btn.setPointerCapture(pid)}catch{}
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(e.pointerId!==pid)return;
+    if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)drag=true;
+    if(drag)mark(hit(e.clientX,e.clientY));
+  });
+  const end=(e,ok)=>{
+    if(e.pointerId!==pid)return; pid=null;
+    const h=hot; mark(null);
+    if(drag){ if(ok&&h)pickPer(h.dataset.k); else closePerPop() }
+    else if(was)closePerPop();
+  };
+  btn.addEventListener("pointerup",e=>end(e,true));
+  btn.addEventListener("pointercancel",e=>end(e,false));
+  btn.addEventListener("click",e=>e.stopPropagation());
+}
+// 그룹 상세의 기간 막대: 누른 채로 좌우로 움직이면 흰 막대가 따라오고, 떼면 선택
+function syncSeg(S){
+  const i=Math.max(0,HPER.findIndex(x=>x[0]===per)); S.style.setProperty("--i",i);
+  S.querySelectorAll("button").forEach((b,k)=>{b.classList.toggle("on",k===i);b.classList.remove("hot")}); S.classList.remove("drag");
+}
+function setPer(k){if(k===per&&hper===k)return; per=hper=L.hper=k; save(); G_sigReset(); renderSoc(); drawG(false)}
+function bindSeg(S){
+  if(S._b)return; S._b=1;
+  const btns=()=>[...S.querySelectorAll("button")], N=HPER.length;
+  let pid=null,idx=0,swallow=0;
+  const at=x=>{const r=S.getBoundingClientRect(); return Math.max(0,Math.min(N-1,Math.floor((x-r.left)/r.width*N)))};
+  const show=i=>{S.style.setProperty("--i",i); btns().forEach((b,k)=>b.classList.toggle("hot",k===i))};
+  S.addEventListener("pointerdown",e=>{
+    if(pid!==null||(e.pointerType==="mouse"&&e.button!==0))return;
+    pid=e.pointerId; try{S.setPointerCapture(pid)}catch{} idx=at(e.clientX); S.classList.add("drag"); show(idx); vib(3);
+  });
+  S.addEventListener("pointermove",e=>{if(e.pointerId!==pid)return; const i=at(e.clientX); if(i!==idx){idx=i;show(i);vib(3)}});
+  const end=(e,ok)=>{
+    if(e.pointerId!==pid)return; pid=null; swallow=Date.now();
+    if(ok){S.classList.remove("drag"); btns().forEach(b=>b.classList.remove("hot")); setPer(HPER[idx][0]); if(S.isConnected)syncSeg(S)}
+    else syncSeg(S);
+  };
+  S.addEventListener("pointerup",e=>end(e,true));
+  S.addEventListener("pointercancel",e=>end(e,false));
+  btns().forEach((b,i)=>b.onclick=()=>{if(Date.now()-swallow<500)return; setPer(HPER[i][0])});   // 키보드·보조기기용
+}
+
+// ── 그룹 공유: 프로그램 소개 + 그룹 소개가 담긴 이미지, 누르면 웹사이트로 이동 ──
+const SITE_URL="";   // ← 프로그램 웹사이트 주소를 넣으세요. 비워 두면 지금 열려 있는 주소를 씁니다
+const siteUrl=()=>SITE_URL||(/^https?:/.test(location.href)?location.href.split(/[?#]/)[0].replace(/index\.html$/,""):"");
+async function groupCardBlob(name,code,n,total,url){
+  try{await Promise.race([document.fonts.load("800 100px Unbounded"),sleep(1500)])}catch{}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const F="Unbounded,'Arial Black',sans-serif",S="-apple-system,'Apple SD Gothic Neo','Pretendard',sans-serif";
+  const path=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const txt=(t,X,Y,f,col,al="left")=>{x.font=f;x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+  const glass=(X,Y,w,h,r)=>{
+    x.save();path(X,Y,w,h,r);x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=50;x.shadowOffsetY=18;
+    const f=x.createLinearGradient(0,Y,0,Y+h);f.addColorStop(0,"rgba(255,255,255,.12)");f.addColorStop(1,"rgba(255,255,255,.05)");x.fillStyle=f;x.fill();x.restore();
+    x.save();path(X,Y,w,h,r);x.clip();
+    const g=x.createLinearGradient(X,Y,X+w*.55,Y+h*.55);g.addColorStop(0,"rgba(255,255,255,.15)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(X,Y,w,h);
+    x.fillStyle="rgba(255,255,255,.26)";x.fillRect(X+r*.6,Y,w-r*1.2,2);x.restore();
+    x.save();path(X,Y,w,h,r);x.strokeStyle="rgba(255,255,255,.16)";x.lineWidth=2;x.stroke();x.restore();
+  };
+  const wrap=(t,w,font,max)=>{x.font=font;const ls=[];let l="";for(const ch of Array.from(t)){if(l&&x.measureText(l+ch).width>w){ls.push(l);l=ch}else l+=ch}if(l)ls.push(l);if(ls.length>max){ls.length=max;ls[max-1]=ls[max-1].replace(/.$/,"…")}return ls};
+  // 배경
+  x.fillStyle="#000";x.fillRect(0,0,W,H);
+  [[-80,-60,900,.20],[1100,700,720,.15],[120,1380,860,.14]].forEach(([cx,cy,r,a])=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,W,H)});
+  txt("pushr",60,140,`800 68px ${F}`,"#fff");
+  txt("푸시업 카운터",1020,134,`600 30px ${S}`,"rgba(255,255,255,.55)","right");
+  // 프로그램 소개
+  glass(60,190,960,390,56);
+  txt("카메라로 세는 푸시업",110,278,`800 50px ${S}`,"#fff");
+  ["카메라가 푸시업 횟수를 자동으로 세어줘요","그룹에서 친구들과 순위를 겨뤄요","연속 기록 · 등급 · 운동 기록까지 한 번에"].forEach((t,i)=>{
+    const y=358+i*72; x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(124,y-12,7,0,Math.PI*2);x.fill();
+    txt(t,152,y,`600 35px ${S}`,"rgba(255,255,255,.82)")});
+  // 그룹 소개
+  glass(60,610,960,520,56);
+  txt("초대받은 그룹",110,695,`700 32px ${S}`,"rgba(255,255,255,.6)");
+  const nl=wrap(name,860,`800 76px ${S}`,2); nl.forEach((t,i)=>txt(t,110,790+i*88,`800 76px ${S}`,"#fff"));
+  const yc=790+(nl.length-1)*88+150;
+  txt("#"+code,106,yc,`800 112px ${F}`,"#fff");
+  txt(`참여자 ${n}명 · 함께한 푸시업 ${fmt(total)}회`,110,yc+72,`600 33px ${S}`,"rgba(255,255,255,.72)");
+  // 링크 줄
+  path(60,1170,960,130,65);x.fillStyle="#fff";x.fill();
+  if(url){
+    txt("지금 시작하기",112,1250,`800 42px ${S}`,"#000");
+    let t=url.replace(/^https?:\/\//,"").replace(/\/$/,""),fs=32;x.font=`700 ${fs}px ${S}`;while(x.measureText(t).width>500&&fs>20){fs-=2;x.font=`700 ${fs}px ${S}`}
+    txt(t+"  →",968,1248,`700 ${fs}px ${S}`,"#333","right");
+  }else txt(`앱 ▸ 그룹 ▸ 코드로 참여  ·  #${code}`,540,1250,`800 36px ${S}`,"#000","center");
+  return new Promise(r=>c.toBlob(b=>r(b),"image/png"));
+}
+let shpUrl=null;
+function closeShare(){
+  const d=$("#shp"); if(!d)return; d.removeAttribute("id"); d.classList.remove("on"); setTimeout(()=>d.remove(),450);
+  if(shpUrl){const u=shpUrl;shpUrl=null;setTimeout(()=>URL.revokeObjectURL(u),600)}
+}
+addEventListener("keydown",e=>{if(e.key==="Escape")closeShare()});
+async function openShare(){
+  if(!cur||$("#shp"))return; const c=cur, g=L.groups.find(x=>x.c===c)||{name:"그룹"};
+  const R=rows.map(r=>r.uid===L.uid?{...r,...mine(c)}:r); if(!R.some(r=>r.uid===L.uid))R.push(mine(c));
+  const n=R.length, total=R.reduce((a,r)=>a+(+r.total||0),0), url=siteUrl();
+  const text=`pushr 그룹 ‘${g.name}’에서 같이 푸시업해요!\n참여 코드 #${c}`+(url?`\n${url}`:"");
+  const d=document.createElement("div"); d.id="shp"; d.className="shp";
+  d.innerHTML=`<div class="shp-bg"></div><div class="shp-card" role="dialog" aria-modal="true" aria-label="그룹 공유">
+    <div class="shp-h"><b>그룹 공유</b><button class="shp-x" id="shpX">닫기</button></div>
+    <div class="shp-pv" id="shpPv"><span class="shp-ld">이미지를 만드는 중…</span></div>
+    <p class="shp-hint" id="shpHint"></p>
+    <div class="shp-a"><button class="pri" id="shpGo" disabled>공유하기</button><button id="shpCp">초대 문구 복사</button></div></div>`;
+  $(".app").appendChild(d); void d.offsetWidth; d.classList.add("on");
+  d.querySelector(".shp-bg").onclick=closeShare; $("#shpX").onclick=closeShare;
+  const copyT=async()=>{try{await navigator.clipboard.writeText(text);toast("초대 문구를 복사했어요")}catch{toast("복사하지 못했어요")}};
+  $("#shpCp").onclick=copyT;
+  let blob=null; try{blob=await groupCardBlob(g.name,c,n,total,url)}catch(e){console.error(e)}
+  if(!d.isConnected||d.id!=="shp")return;
+  const pv=$("#shpPv");
+  if(blob){shpUrl=URL.createObjectURL(blob);
+    const im=`<img src="${shpUrl}" alt="pushr 그룹 초대 이미지">`;
+    pv.innerHTML=url?`<a class="shp-img" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${im}</a>`:`<span class="shp-img">${im}</span>`;
+    $("#shpHint").textContent=url?"이미지를 누르면 pushr 웹사이트로 이동해요":"";
+  }else pv.innerHTML=`<span class="shp-ld">이미지를 만들지 못했어요. 초대 문구로 공유할 수 있어요</span>`;
+  const go=$("#shpGo"); go.disabled=false;
+  go.onclick=async()=>{
+    try{
+      const file=blob&&new File([blob],`pushr-${c}.png`,{type:"image/png"});
+      if(file&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file],text,title:"pushr 그룹 초대"});   // 이미지 + 코드 + 웹사이트 링크
+      else if(navigator.share)await navigator.share({text,title:"pushr 그룹 초대"});
+      else{if(blob){const a=document.createElement("a");a.href=shpUrl;a.download=`pushr-${c}.png`;a.click()} await copyT()}
+    }catch(e){if(e?.name!=="AbortError")await copyT()}
+  };
 }
 const G_sigReset=()=>{const G=$("#socG"); if(G)delete G.dataset.sig};
 function renderSoc(onlyDots){
@@ -2441,7 +2702,7 @@ function renderSoc(onlyDots){
     G.dataset.sig=sig;
     if(!g){G.innerHTML=`<div class="sh"><span class="shn"><b>그룹 순위</b></span></div><p class="soc-h">그룹을 만들고<br>친구와 겨뤄보세요</p>`;return}
     G.innerHTML=`<div class="sh"><span class="shn"><b>${esc(g.name)}</b></span><button class="hper" id="socPer">${perLabel()}</button></div><div class="hl" id="socRows"></div>`;
-    $("#socPer").onclick=e=>{e.stopPropagation(); openPerPop(e.currentTarget)};
+    bindPerBtn($("#socPer"));
   }
   if(!g)return;
   const rows=$("#socRows"); if(!rows)return;
