@@ -138,8 +138,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wo.cam video{opacity:.9}
 .wo.cam .blob::before{opacity:.35}
 .wo.cam .cnum,.wo.cam .sl{text-shadow:0 .05em .5em #000a}
-.lit{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .6s;pointer-events:none}
-.wo.bright .lit{opacity:.2}
 
 .wtop{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 1.2em);height:2.5em;display:flex;align-items:center;justify-content:space-between;padding:0 1.25em 0 1.4em;z-index:2}
 .wtop .cb{width:2.5em;height:2.5em}
@@ -964,6 +962,26 @@ html,body{background:#000;min-height:100lvh}
 .top .gear::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,#ffffff24 0,#ffffff00 45%)}
 .top .gear .ic{position:relative;width:1.3em;height:1.3em;stroke-width:1.7;filter:drop-shadow(0 1px 2px #0008)}
 .top .gear:active{transform:scale(.92);background:linear-gradient(180deg,#ffffff2b,#ffffff12)}
+
+/* ── 운동 창 라이트 · 다크: 화면 바탕과 글씨 색을 바꿈 (다크가 기본) ── */
+.wo{transition:color .4s}
+.wo.light{color:#111;background:radial-gradient(120% 72% at 50% 50%,#ffffff 0,#f6f6f9 36%,#e8e8ee 72%,#dadae2 100%)}
+.wo.light .cnum{color:#111}
+.wo.light.paused .cnum{color:#8d8d90}
+.wo.light .sl{color:#3a3a3c}
+.wo.light .pz{color:#6b6b70}
+.wo.light .blob::before{background:#e1e1e8}
+.wo.light .ind{background:linear-gradient(#000000a6,#00000000)}
+.wo.light.cam .cnum,.wo.light.cam .sl{text-shadow:0 .05em .5em #fffa}
+.wo.light .st{color:#111;background:#0000000f;border-color:#00000014;box-shadow:inset 0 1px 0 #ffffffb3,0 .5em 1.4em #0000001f}
+.wo.light .cb,.wo.light .nset{color:#111;background:linear-gradient(180deg,#ffffff,#e7e7ec);border:1px solid #0000001a;box-shadow:inset 0 1px 0 #fff,0 .4em 1em #00000026}
+.wo.light .cb:active{background:#cfcfd5}
+.wo.light .cb.pl:active,.wo.light #tm:active{background:linear-gradient(180deg,#ffffff,#e7e7ec)}
+.wo.light .cb.pl svg{color:#6b6b70}
+.wo.light #tm{color:#55555a}
+.wo.light:not(.paused) #tm{color:#1c1c1e}
+.wo.light .cb.red{color:#fff;background:#ff3b3b;border-color:#ffffff33;box-shadow:inset 0 1px 0 #ffffff55,0 .4em 1.2em #ff3b3b40}
+.wo.light .cb.red:active{background:#d92f2f}
 </style>
 
 </head>
@@ -1056,7 +1074,7 @@ html,body{background:#000;min-height:100lvh}
 
   <div class="toast glass" id="toast"></div>
 
-  <section class="wo" id="wo"><div class="lit"></div><video id="v" playsinline muted></video>
+  <section class="wo" id="wo"><video id="v" playsinline muted></video>
     <div class="wtop"><span class="pz">일시 중지됨</span>
       <button class="cb" id="cam" aria-label="카메라 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.2-2h5.6L16 7h2.500A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500z"/><circle cx="12" cy="13" r="3.300"/></svg></button></div>
     <button class="nset" id="nset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>새로운 세트</button>
@@ -1064,7 +1082,7 @@ html,body{background:#000;min-height:100lvh}
     <div class="stage" id="stage"><span class="sl" id="sl">1 설정</span><div class="blob" id="blob"><span class="num cnum" id="cn">0</span></div><div class="ind" id="ind"></div></div>
     <div class="ctl" id="ctl">
       <div class="r1">
-        <button class="cb" id="sun" aria-label="화면 밝게"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.600" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
+        <button class="cb" id="sun" aria-label="라이트 · 다크 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.600" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></button>
         <div class="cb pl" id="tot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="11" r="2"/><path d="M8 13l12 3.500M9 13.500v5M20 16.500v3"/></svg><span id="tn">0</span></div>
       </div>
       <div class="r2">
@@ -1107,7 +1125,6 @@ const tw=(el,to)=>{const from=el._v??0;el._v=to;cancelAnimationFrame(el._r);if(R
 document.addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault()});
-const vib=n=>{if(!L.noVib)try{navigator.vibrate?.(n)}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // 프로필 사진: 작은 JPEG 데이터 URL (다른 사람이 보낸 값은 형식을 확인한 뒤에만 사용)
 const okPic=p=>typeof p==="string"&&p.length<60000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p);
@@ -1140,7 +1157,7 @@ function drawRec(){
     <div class="lg"><span><i class="ok"></i>목표 달성</span><span><i class="has"></i>운동함</span></div>`;
   $("#cPrev").onclick=()=>{if(--calM<0){calM=11;calY--}drawRec()};
   $("#cNext").onclick=()=>{if(isNow)return;if(++calM>11){calM=0;calY++}drawRec()};
-  $("#cal").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{selK=selK===+b.dataset.k?null:+b.dataset.k;drawRec();vib(4)});
+  $("#cal").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{selK=selK===+b.dataset.k?null:+b.dataset.k;drawRec()});
   // 목록 (날짜를 누르면 그날만)
   let ks=Object.keys(by).sort((a,b)=>b-a); if(selK)ks=ks.filter(k=>+k===selK);
   $("#list").innerHTML=(selK?`<button class="glass calall" id="calAll">전체 기록 보기</button>`:"")+(ks.length?ks.map(k=>{const A=by[k],d=new Date(A[0].t),isT=+k===tk;
@@ -1198,7 +1215,7 @@ function gSet(v,typing,fromDial){
 function hold(btn,d){
   let t1,t2,n=0;
   const fire=()=>{n++; const st=n<12?1:n<40?gStep(gv):gStep(gv)*5;           // 길게 누를수록 빨라짐
-    gSet(d>0?gv+st:gv-st);vib(4)}, stop=()=>{clearTimeout(t1);clearInterval(t2)};
+    gSet(d>0?gv+st:gv-st)}, stop=()=>{clearTimeout(t1);clearInterval(t2)};
   btn.addEventListener("pointerdown",e=>{e.preventDefault();stop();n=0;fire();t1=setTimeout(()=>{t2=setInterval(fire,70)},380)});
   ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,stop));
 }
@@ -1210,7 +1227,7 @@ gIn.addEventListener("keydown",e=>{if(e.key==="Enter")gIn.blur()});
 document.querySelectorAll("#gPre button").forEach(b=>b.onclick=()=>gSet(+b.dataset.v));
 // 도넛 다이얼: 누른 채로 원을 따라 돌리면 목표가 바뀜 (시계 방향 = 늘리기)
 (()=>{
-  const D=$("#gDial"), A=$("#dArc"); let pid=null, lastA=0, dp=0, lastV=0, lastVib=0;
+  const D=$("#gDial"), A=$("#dArc"); let pid=null, lastA=0, dp=0, lastV=0;
   const ang=e=>{const r=D.querySelector("svg").getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
     return {a:Math.atan2(y,x)*180/Math.PI, d:Math.hypot(x,y)/(r.width/2)}};
   D.addEventListener("pointerdown",e=>{
@@ -1223,7 +1240,7 @@ document.querySelectorAll("#gPre button").forEach(b=>b.onclick=()=>gSet(+b.datas
     if(d<.22)return;                                                       // 한가운데는 방향이 불안정해서 무시
     dp=Math.max(0,Math.min(1,dp+da/270));
     A.style.strokeDasharray=`${dp*100} 200`;
-    const v=p2v(dp); if(v!==lastV){lastV=v; gSet(v,false,true); const t=performance.now(); if(t-lastVib>35){vib(3);lastVib=t}}
+    const v=p2v(dp); if(v!==lastV){lastV=v; gSet(v,false,true)}
   });
   const up=e=>{if(e.pointerId!==pid)return; pid=null; D.classList.remove("drag"); A.style.strokeDasharray=`${v2p(gv)*100} 200`};
   D.addEventListener("pointerup",up); D.addEventListener("pointercancel",up);
@@ -1460,8 +1477,8 @@ function drawSet(){
   <p class="xl">운동</p>
   <div class="glass xg">${SW("cam",!!L.cam,"카메라 화면 보기","운동할 때 내 모습을 배경에 보여줘요")}
     ${SW("noShake",!L.noShake,"기기 움직임 거르기","폰을 들고 움직이거나 흔들면 세지 않아요")}
-    ${SW("noVib",!L.noVib,"진동","한 회 셀 때마다 짧게 울려요")}
-    ${SW("noLive",!L.noLive,"운동 중 친구에게 보이기","로그인했을 때 친구 목록에 ‘운동 중’으로 떠요")}</div>
+    ${SW("noLive",!L.noLive,"운동 중 친구에게 보이기","로그인했을 때 친구 목록에 ‘운동 중’으로 떠요")}
+    ${SW("hard",!!L.hard,"하드 모드","머리만 까딱하거나 조금만 내려가는 건 세지 않아요")}</div>
   <p class="xl">데이터</p>
   <div class="glass xg"><button class="xr" id="xExp"><b>기록 사진으로 저장</b><span class="v">전체 기록 ›</span></button>
     <button class="xr" id="xImp"><b>백업 파일 가져오기</b><span class="v">파일 선택 ›</span></button>
@@ -1469,6 +1486,7 @@ function drawSet(){
   <p class="xl">앱 정보</p>
   <div class="glass xg"><div class="xr"><b>버전</b><span class="v">pushr 1.4</span></div>
     <div class="xr"><b>카메라 권한</b><span class="v" id="xCam">확인 중…</span></div>
+    <button class="xr" id="xMot"><b>움직임 센서</b><span class="v" id="xMotV">${motionStatus()}</span></button>
     <div class="xr"><b>참여 중인 그룹</b><span class="v">${L.groups.length}개</span></div>
     <div class="xr"><b>저장 공간</b><span class="v">${kb}KB</span></div>
     <div class="xr"><b>기기 ID</b><span class="v">${esc(L.uid.slice(0,6).toUpperCase())}</span></div></div>
@@ -1477,12 +1495,17 @@ function drawSet(){
     const e=$("#xCam");if(e)e.textContent=t})();
   B.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.sw, sw=b.querySelector(".sw"), on=!sw.classList.contains("on"); sw.classList.toggle("on",on);
-    if(k==="cam")L.cam=on; else L[k]=!on; commit(); if(k==="noVib"&&on)vib(15);
+    if(k==="cam"||k==="hard")L[k]=on; else L[k]=!on; commit();
   });
   bindAcct();
   const N=$("#xNick");
   N.addEventListener("keydown",e=>{if(e.key==="Enter")N.blur()});
   N.addEventListener("change",()=>{const o=L.nick;setNick(N.value);N.value=L.nick;if(o!==L.nick){pushAll();toast("닉네임을 바꿨어요")}});
+  $("#xMot").onclick=async()=>{
+    if(!motionNeedsAsk())return toast(typeof DeviceMotionEvent==="undefined"?"이 기기는 움직임 센서를 지원하지 않아요":"이 기기는 별도 권한이 필요 없어요");
+    L.motionAsked=1; try{L.motionOK=(await DeviceMotionEvent.requestPermission())==="granted"?1:0}catch{L.motionOK=0}
+    save(); $("#xMotV").textContent=motionStatus();
+  };
   $("#xExp").onclick=exportImage;
   $("#xImp").onclick=()=>$("#xFile").click();
   $("#xFile").onchange=async e=>{
@@ -1534,7 +1557,7 @@ document.querySelectorAll(".sheet").forEach(S=>{
     if(id===null)return; id=null; if(!act)return; act=false;
     if(performance.now()-lt>100)vel=0;
     const close=vel>.85||(dy>S.offsetHeight*.35&&vel>-.2);                 // 세게 튕기거나 1/3 넘게 끌면 닫힘
-    clear(); if(close){shut(S.id);vib(6)}
+    clear(); if(close)shut(S.id)
   };
   S.addEventListener("touchend",end); S.addEventListener("touchcancel",end);
 });
@@ -1587,13 +1610,16 @@ function locate(){
 }
 const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg>';
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.600"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg>';
+// 운동 창 라이트/다크: 다크일 땐 해(라이트로 바꾸기), 라이트일 땐 달(다크로 바꾸기) 아이콘
+function applyTheme(){W.classList.toggle("light",!!L.light);$("#sun").innerHTML=L.light?MOON:SUN}
 function setWx(){$("#wT").textContent=wx?wx.t+"°C":"--";$("#wH").textContent=wx?wx.h+"%":"--"}
 
+applyTheme();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let phase="idle", prepP=null, prepMsg="";
 function resetRun(){
   sets=[0];setAct=[0];cs=0;paused=false;ending=false;act=0;rest=0;lo=hi=null;resetTrack();resetRange();camReady=false;accE=0;g0=gS=null;shakeUntil=0;lastCount=-1e9;lostAt=0;msgState="";wx=null;pos=null;running=false;tmShown="";prepMsg="";
-  W.classList.remove("out","bright");W.classList.toggle("cam",!!L.cam);$("#cam").classList.toggle("on",!!L.cam);$("#sun").classList.remove("on");$("#tmv").textContent="00:00.00";msg("");ui();
+  W.classList.remove("out");W.classList.toggle("cam",!!L.cam);$("#cam").classList.toggle("on",!!L.cam);applyTheme();$("#tmv").textContent="00:00.00";msg("");ui();
 }
 // ── 카메라: 처음 실행할 때 한 번만 권한을 묻고, 이후엔 같은 스트림을 다시 씀 ──
 const CAMOPT={video:{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false};
@@ -1647,7 +1673,6 @@ async function begin(){
   let prev=null;
   for(const [n,dark,first] of [[3,1,1],[2,0,0],[1,1,0]]){
     const el=document.createElement("div"); el.className="cdl "+(dark?"dark":"light")+(first?"":" x"); el.innerHTML=`<span class="num">${n}</span>`; cl.appendChild(el);
-    vib(10);
     if(prev){const p=prev; setTimeout(()=>p.remove(),520)}
     prev=el;
     await sleep(850); if(id!==sess)return; el.querySelector(".num").classList.add("out");
@@ -1662,7 +1687,7 @@ async function begin(){
   if(await Promise.race([prepP.then(()=>0),sleep(80).then(()=>1)]))msg("카메라 준비 중…");
   await prepP; if(id!==sess)return;
   msg(prepMsg); setTimeout(()=>{if(id===sess)camReady=true},600);
-  setTimeout(()=>{if(id===sess&&running&&!L.noShake&&!motionSeen)toast("움직임 센서를 쓸 수 없어서 기기를 들고 움직이는 건 거르지 못해요")},3500);   // 화면 전환 애니메이션이 끝난 뒤 인식 시작
+  setTimeout(()=>{if(id===sess&&running&&!L.noShake&&!motionSeen)toast(motionNeedsAsk()&&!L.motionOK?"움직임 센서가 꺼져 있어요 · 설정 › 앱 정보 › 움직임 센서에서 허용해 주세요":"움직임 센서를 쓸 수 없어서 기기를 들고 움직이는 건 거르지 못해요")},3500);   // 화면 전환 애니메이션이 끝난 뒤 인식 시작
 }
 function loop(){
   if(!running)return;
@@ -1677,7 +1702,7 @@ function loop(){
 }
 function count(){
   if(!running||paused||ending)return; sets[cs]++; ui(); liveBump();
-  anim($("#cn"),"bump"); anim($("#blob"),"pulse"); vib(12);
+  anim($("#cn"),"bump"); anim($("#blob"),"pulse");
 }
 // ── 카운트 엔진 v5: 얼굴 크기 ──
 // 폰을 두 손 사이 바닥에 두면, 내려갈수록 얼굴이 카메라에 가까워져 커지고 올라오면 작아집니다.
@@ -1699,12 +1724,13 @@ function say(k,t){
 function shaken(t){shakeUntil=t+700;st="up";fRef=fSm=null;armed=true;say("shake",t)}
 const faceSize=f=>{let x0=9,x1=-9,y0=9,y1=-9;for(const p of f){if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.y<y0)y0=p.y;if(p.y>y1)y1=p.y}return (x1-x0+y1-y0)/2};
 function frame(face,t){
+  const H=!!L.hard, dIn=H?1.3:DOWN_IN, dMin=H?1.5:DOWN_MIN, minDwell=H?250:MINDWELL, minRep=H?1100:MINREP;   // 하드 모드: 더 깊이 · 더 천천히
   if(!L.noShake&&t<shakeUntil){st="up";fRef=fSm=null;armed=true;say("shake",t);return}
   if(!face||!face.length){
     if(!faceLastAt){say("lost",t);return}
     const gap=t-faceLastAt;
     // 올라와 있다가 얼굴이 커진 채로 사라짐 = 너무 가까워진 것 → 내려간 상태
-    if(st==="up"&&armed&&fRef&&faceLastS>fRef*1.1&&gap>120){st="down";downAt=t;fPeak=Math.max(fPeak,faceLastS*1.25)}
+    if(st==="up"&&armed&&fRef&&faceLastS>fRef*(H?1.3:1.1)&&gap>120){st="down";downAt=t;fPeak=Math.max(fPeak,faceLastS*1.25)}
     if(gap>LOSTMAX){st="up";fRef=fSm=null;fPeak=0;faceLastAt=0;armed=true;say("lost",t)}
     else if(st!=="down")say("lost",t);
     return;
@@ -1716,12 +1742,12 @@ function frame(face,t){
     if(fSm<fRef)fRef+=(fSm-fRef)*.25;                       // 더 멀어지면 '맨 위' 기준을 따라감
     else if(fSm<fRef*1.06)fRef+=(fSm-fRef)*.02;
     if(!armed&&(fSm<fRef*REARM||t-lastCount>2500)){armed=true; if(fSm>=fRef*REARM)fRef=fSm}   // 한 번 센 뒤엔 맨 위로 돌아와야 다시 셈
-    if(armed&&fSm>fRef*DOWN_IN){st="down";downAt=t;fPeak=fSm}
+    if(armed&&fSm>fRef*dIn){st="down";downAt=t;fPeak=fSm}
   }else{
     if(fSm>fPeak)fPeak=fSm;
     if(fSm<fRef+(fPeak-fRef)*RET){                           // 최고점에서 충분히 줄어듦 = 올라옴
       st="up";
-      if(t-downAt>=MINDWELL&&t-lastCount>=MINREP&&fPeak>fRef*DOWN_MIN){lastCount=t;armed=false;count()}
+      if(t-downAt>=minDwell&&t-lastCount>=minRep&&fPeak>fRef*dMin){lastCount=t;armed=false;count()}
       fPeak=fSm;
     }
   }
@@ -1733,7 +1759,7 @@ function frame(face,t){
 // 기기를 손에 들고 앞뒤로 움직여 얼굴 크기를 속이는 방법 막기: 가속도 · 회전 · 기울기를 함께 봄
 // (폰은 바닥에 가만히 놓여 있어야 함 — 움직임이 느껴지면 그 순간은 세지 않고 기준도 새로 잡음)
 const ACC_MOVE=.6, ROT_MOVE=30, TILT_MOVE=12, HOLD_MS=1000;   // 평균 가속 m/s² · 회전 °/s · 처음 놓은 자세에서 기울어진 각도 · 차단 유지 시간
-let motionOK=false, motionNo=false, motionSeen=false, accE=0, g0=null, gS=null, evT=0;
+let motionSeen=false, accE=0, g0=null, gS=null, evT=0;
 const onMotion=e=>{
   motionSeen=true;
   if(L.noShake||!running||paused)return;
@@ -1752,16 +1778,24 @@ const onMotion=e=>{
     if(!g0)g0=u; else if(Math.acos(Math.max(-1,Math.min(1,u[0]*g0[0]+u[1]*g0[1]+u[2]*g0[2])))*57.3>TILT_MOVE)shakeUntil=now+HOLD_MS;
   }
 };
+// iPhone의 동작 센서 권한: 처음 실행할 때(첫 탭) 딱 한 번만 묻고 결과를 저장함. 이후엔 다시 묻지 않음
+const motionNeedsAsk=()=>typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function";
+async function askMotion(){
+  if(L.motionAsked||!motionNeedsAsk())return;
+  L.motionAsked=1; save();
+  try{L.motionOK=(await DeviceMotionEvent.requestPermission())==="granted"?1:0}catch{L.motionOK=0}
+  save();
+}
+document.addEventListener("click",()=>{askMotion()},{once:true,capture:true});
+function motionStatus(){
+  if(typeof DeviceMotionEvent==="undefined")return "지원 안 됨";
+  if(!motionNeedsAsk())return "사용 중";
+  return L.motionOK?"허용됨":L.motionAsked?"꺼짐 · 눌러서 허용":"아직 묻지 않음";
+}
 async function armMotion(id){
-  if(accOn||typeof DeviceMotionEvent==="undefined"||motionNo)return;
-  try{
-    // iPhone은 동작 센서 권한이 필요함 (페이지를 새로 열 때마다 허용 상태가 풀릴 수 있어 저장하지 않고 이번 실행 동안만 기억)
-    if(typeof DeviceMotionEvent.requestPermission==="function"&&!motionOK){
-      if(await DeviceMotionEvent.requestPermission()!=="granted"){motionNo=true;return}
-      motionOK=true;
-    }
-    if(id!==sess)return; addEventListener("devicemotion",onMotion); accOn=true;
-  }catch{}
+  if(accOn||typeof DeviceMotionEvent==="undefined")return;
+  if(motionNeedsAsk()){ if(!L.motionAsked)await askMotion(); if(!L.motionOK)return }
+  if(id!==sess)return; addEventListener("devicemotion",onMotion); accOn=true;
 }
 function cleanup(){liveStop();running=false;sess++;removeEventListener("devicemotion",onMotion);accOn=false;parkCam();wake?.release?.().catch(()=>{});wake=null}
 function closeWo(){phase="idle";W.classList.add("out");setTimeout(()=>W.classList.remove("on","out"),460)}
@@ -1798,8 +1832,8 @@ $("#stage").onclick=()=>{
   // 반복 횟수는 카메라 인식으로만 자동 측정합니다.
 };
 W.addEventListener("click",e=>{if(ending&&!e.target.closest("#xb,#stage,#cam")){ending=false;ui()}});
-$("#cam").onclick=e=>{const on=W.classList.toggle("cam");e.currentTarget.classList.toggle("on",on);L.cam=on;commit();toast(on?"카메라 화면 켜짐":"카메라 화면 꺼짐")};
-$("#sun").onclick=e=>{W.classList.toggle("bright");e.currentTarget.classList.toggle("on")};
+$("#cam").onclick=e=>{const on=W.classList.toggle("cam");e.currentTarget.classList.toggle("on",on);L.cam=on;commit()};
+$("#sun").onclick=()=>{L.light=!L.light;save();applyTheme()};
 $("#next").onclick=()=>$("#sum").classList.remove("on");
 $("#shr").onclick=async()=>{
   if(!last)return; const text=`푸쉬업 ${last.tot}회 · ${last.act} · 세트 ${last.sets}`;
@@ -1824,7 +1858,7 @@ $("#ig").onclick=async()=>{
   },"image/png");
 };
 // ══ 계정 (이메일 없이 아이디 + 비밀번호) · 클라우드 저장 ══
-const CLOUD_KEYS=["sets","goal","nick","cam","noShake","noVib","noLive","groups","uid","avatar"];
+const CLOUD_KEYS=["sets","goal","nick","cam","noShake","noLive","hard","groups","uid","avatar"];
 const cloudDoc=()=>{const d={mt:L.mt||0};CLOUD_KEYS.forEach(k=>{if(L[k]!==undefined)d[k]=L[k]});return d};
 let syncT=0, syncing=false, syncAgain=false, syncErr="", am="in", aErr="", aU="", aBusy=false, outArm=0;
 const normU=s=>String(s||"").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);
@@ -1863,7 +1897,7 @@ function applyCloud(d,merge){
   if(Number.isFinite(+d.goal)&&+d.goal>0)L.goal=Math.min(10000,Math.round(+d.goal));
   if(typeof d.nick==="string"&&d.nick)L.nick=d.nick.slice(0,12);
   if(okPic(d.avatar))L.avatar=d.avatar;
-  ["cam","noShake","noVib","noLive"].forEach(k=>{if(d[k]!==undefined)L[k]=!!d[k]});
+  ["cam","noShake","noLive","hard"].forEach(k=>{if(d[k]!==undefined)L[k]=!!d[k]});
   const gs=new Map(); (merge?[...L.groups,...(d.groups||[])]:(d.groups||[])).forEach(g=>{if(g&&g.c)gs.set(String(g.c),{c:String(g.c),name:String(g.name||"그룹")})}); L.groups=[...gs.values()];
   if(typeof d.uid==="string"&&d.uid)L.uid=d.uid;
   save(); render(); if($("#xsheet").classList.contains("open"))drawSet();
@@ -1884,7 +1918,7 @@ async function syncNow(){
   finally{syncing=false; setSyncUI(); if(syncAgain){syncAgain=false;schedulePush(300)}}
 }
 function resetLocal(){
-  const keep={camAsked:L.camAsked,motionAsked:L.motionAsked};
+  const keep={camAsked:L.camAsked,motionAsked:L.motionAsked,motionOK:L.motionOK};
   leaveView(); L={sets:[],goal:30,groups:[],mt:0,...keep};
   L.uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join(""); save();
   render();
@@ -2116,7 +2150,7 @@ async function fTap(uid){
   const s=FS[uid];
   if(s==="friend")return toast("이미 친구예요");
   if(s==="out")return toast("요청을 보냈어요. 수락을 기다리고 있어요");
-  try{const r=await frpc("pushr_friend_request",{p_uid:uid}); FS[uid]=r.state; toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); vib(8); loadF(true).then(()=>nudge([uid]))}
+  try{const r=await frpc("pushr_friend_request",{p_uid:uid}); FS[uid]=r.state; toast(r.state==="friend"?"친구가 됐어요":"친구 요청을 보냈어요"); loadF(true).then(()=>nudge([uid]))}
   catch(e){toast(authErr(e))}
 }
 function setFDot(){
@@ -2249,7 +2283,7 @@ function drawF(){
     try{await navigator.clipboard.writeText(devId(L.uid));toast("기기 ID를 복사했어요")}catch{toast(devId(L.uid))}};
   B.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{frm="prof";fru=b.dataset.p;pfAnim=true;drawF();$("#fsheet").scrollTop=0;loadF()});   // 들어가자마자 최신으로
   const act=(sel,fn,body,msg)=>B.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{if(frBusy)return;frBusy=true;
-    try{const before=relIds(); await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);vib(8);await loadF(true);nudge(before)}catch(e){toast(authErr(e))}finally{frBusy=false}});
+    try{const before=relIds(); await frpc(fn,{p_user:b.dataset[sel.slice(6,-1)],...body});toast(msg);await loadF(true);nudge(before)}catch(e){toast(authErr(e))}finally{frBusy=false}});
   act("[data-acc]","pushr_friend_respond",{p_accept:true},"친구가 됐어요");
   act("[data-dec]","pushr_friend_respond",{p_accept:false},"요청을 거절했어요");
   act("[data-cancel]","pushr_friend_remove",{},"요청을 취소했어요");
